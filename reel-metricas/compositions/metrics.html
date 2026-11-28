@@ -1,27 +1,29 @@
 <template>
   <style>
     @font-face { font-family: 'Gasoek'; src: url('assets/fonts/gasoek-one-latin-400-normal.woff2'); }
-    @font-face { font-family: 'BadScript'; src: url('assets/fonts/bad-script-latin-400-normal.woff2'); }
+    @font-face { font-family: 'Jakarta'; font-weight: 700; src: url('assets/fonts/plus-jakarta-sans-latin-700-normal.woff2'); }
+    @font-face { font-family: 'Jakarta'; font-weight: 800; src: url('assets/fonts/plus-jakarta-sans-latin-800-normal.woff2'); }
+    @font-face { font-family: 'ShortStack'; src: url('assets/fonts/short-stack-latin-400-normal.woff2'); }
     #root { position: absolute; inset: 0; overflow: hidden; background-color: #BEEBEF;
       background-image: linear-gradient(#E3FAF7 4px, transparent 4px), linear-gradient(90deg, #E3FAF7 4px, transparent 4px);
       background-size: 120px 120px; background-position: -40px -20px; font-family: 'Gasoek', sans-serif; color: #2B45A0; }
     #mt-zoom { position: absolute; inset: 0; }
-    #mt-head { position: absolute; left: 80px; top: 250px; line-height: 1.1; font-family: 'BadScript', cursive; font-size: 74px; }
+    #mt-head { position: absolute; left: 80px; top: 250px; line-height: 1.1; font-family: 'ShortStack', cursive; font-size: 54px; }
     #mt-hl { position: absolute; left: 80px; top: 350px; width: 560px; height: 8px; border-radius: 4px; background: #FF6B35; transform-origin: left center; }
     .mt-row { position: absolute; left: 70px; width: 880px; height: 190px; border-radius: 40px; background: #FFF4EC; display: flex; align-items: center; gap: 30px; padding: 0 36px; }
     .mt-ic { flex: none; width: 130px; height: 130px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
     .mt-ic svg { width: 76px; height: 76px; }
     .mt-txt b { display: block; font-weight: 400; font-size: 50px; line-height: 1; }
-    .mt-txt span { display: block; font-family: 'BadScript', cursive; font-size: 54px; line-height: 1.2; margin-top: 10px; }
+    .mt-txt span { display: block; font-family: 'ShortStack', cursive; font-size: 38px; line-height: 1.2; margin-top: 12px; }
     .mt-txt i { font-style: normal; color: #D9480F; }
     #mt-sel { position: absolute; left: 56px; top: 406px; width: 908px; height: 218px; border-radius: 50px; border: 6px solid #FF6B35; }
-    #mt-coin { position: absolute; left: 860px; top: 1000px; width: 120px; height: 120px; border-radius: 50%; background: #FF6B35; border: 6px solid #FFF4EC; color: #FFF4EC; font-size: 66px; display: flex; align-items: center; justify-content: center; }
+    #mt-coin { position: absolute; left: 860px; top: 1000px; width: 120px; height: 120px; border-radius: 50%; background: #FF6B35; border: 6px solid #FFF4EC; color: #FFF4EC; font-family: 'Gasoek', sans-serif; font-size: 66px; display: flex; align-items: center; justify-content: center; }
     #mt-cursor { position: absolute; left: 860px; top: 530px; width: 100px; height: 100px; }
     .mt-star { position: absolute; width: 110px; height: 110px; }
   </style>
   <div id="root" data-composition-id="metrics" data-width="1080" data-height="1920">
     <div id="mt-zoom">
-      <svg class="mt-star" id="mt-s1" style="left:880px;top:200px" viewBox="0 0 100 100"><polygon points="50.0,0.0 58.4,29.7 85.4,14.6 70.3,41.6 100.0,50.0 70.3,58.4 85.4,85.4 58.4,70.3 50.0,100.0 41.6,70.3 14.6,85.4 29.7,58.4 0.0,50.0 29.7,41.6 14.6,14.6 41.6,29.7" fill="#FF6B35"/></svg>
+      <svg class="mt-star" id="mt-s1" style="left:900px;top:130px" viewBox="0 0 100 100"><polygon points="50.0,0.0 58.4,29.7 85.4,14.6 70.3,41.6 100.0,50.0 70.3,58.4 85.4,85.4 58.4,70.3 50.0,100.0 41.6,70.3 14.6,85.4 29.7,58.4 0.0,50.0 29.7,41.6 14.6,14.6 41.6,29.7" fill="#FF6B35"/></svg>
       <p id="mt-head">Así se traduce cada métrica</p>
       <div id="mt-hl"></div>
       <div id="mt-sel"></div>
