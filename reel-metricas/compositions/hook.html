@@ -8,28 +8,28 @@
       background-image: linear-gradient(#E3FAF7 4px, transparent 4px), linear-gradient(90deg, #E3FAF7 4px, transparent 4px);
       background-size: 120px 120px; background-position: -40px -20px; font-family: 'Gasoek', sans-serif; color: #2B45A0; }
     #hk-zoom { position: absolute; inset: 0; }
-    #hk-win { position: absolute; left: 70px; top: 230px; width: 940px; height: 640px; border-radius: 30px; background: #FFF4EC; }
+    #hk-win { position: absolute; left: 70px; top: 230px; width: 940px; height: 690px; border-radius: 30px; background: #FFF4EC; }
     .hk-dot { position: absolute; top: 30px; width: 30px; height: 30px; border-radius: 50%; }
     #hk-addr { position: absolute; right: 30px; top: 24px; width: 300px; height: 44px; border-radius: 22px; background: #D8CCC0; }
-    #hk-title { position: absolute; left: 70px; right: 40px; top: 140px; font-weight: 400; font-size: 72px; line-height: 1.12; letter-spacing: -0.01em; }
-    #hk-title2 { position: absolute; left: 70px; right: 40px; top: 420px; font-family: 'Jakarta', sans-serif; font-weight: 800; font-size: 92px; line-height: 1.12; letter-spacing: -0.03em; }
-    #hk-sel { position: relative; display: inline-block; white-space: nowrap; padding: 0 12px; margin-left: -12px; color: #6B5BB5; isolation: isolate; }
+    #hk-title { position: absolute; left: 70px; right: 40px; top: 130px; font-weight: 400; font-size: 96px; line-height: 1.08; white-space: nowrap; letter-spacing: -0.01em; }
+    #hk-title2 { position: absolute; left: 70px; right: 40px; top: 485px; font-family: 'Jakarta', sans-serif; font-weight: 700; font-size: 66px; line-height: 1.12; letter-spacing: -0.03em; }
+    #hk-sel { position: relative; display: inline-block; white-space: nowrap; padding: 0 12px; margin-left: 4px; color: #6B5BB5; isolation: isolate; }
     #hk-selbox { position: absolute; inset: 4px 0 -4px 0; background: #F8D2EE; border-left: 4px solid #E58FD0; border-right: 4px solid #E58FD0; z-index: -1; transform-origin: left center; }
     .hk-h { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #E58FD0; }
-    #hk-pill { position: absolute; left: 330px; top: 830px; display: flex; align-items: center; gap: 16px; padding: 26px 44px; border-radius: 40px 40px 6px 40px; background: #2B45A0; color: #FFF4EC; font-family: 'ShortStack', cursive; font-size: 42px; }
+    #hk-pill { position: absolute; left: 330px; top: 880px; display: flex; align-items: center; gap: 16px; padding: 26px 44px; border-radius: 40px 40px 6px 40px; background: #2B45A0; color: #FFF4EC; font-family: 'ShortStack', cursive; font-size: 42px; }
     #hk-pill svg { width: 50px; height: 50px; }
     #hk-strike { position: absolute; left: 24px; right: 24px; top: 50%; height: 10px; margin-top: -5px; border-radius: 5px; background: #FF6B35; transform-origin: left center; }
     .hk-star { position: absolute; width: 130px; height: 130px; }
-    #hk-cursor { position: absolute; left: 948px; top: 800px; width: 110px; height: 110px; }
+    #hk-cursor { position: absolute; left: 752px; top: 770px; width: 110px; height: 110px; }
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
     <div id="hk-zoom">
-      <svg class="hk-star" id="hk-s1" style="left:50px;top:1010px" viewBox="0 0 100 100"><polygon points="50.0,0.0 58.4,29.7 85.4,14.6 70.3,41.6 100.0,50.0 70.3,58.4 85.4,85.4 58.4,70.3 50.0,100.0 41.6,70.3 14.6,85.4 29.7,58.4 0.0,50.0 29.7,41.6 14.6,14.6 41.6,29.7" fill="#FF6B35"/></svg>
+      <svg class="hk-star" id="hk-s1" style="left:50px;top:1070px" viewBox="0 0 100 100"><polygon points="50.0,0.0 58.4,29.7 85.4,14.6 70.3,41.6 100.0,50.0 70.3,58.4 85.4,85.4 58.4,70.3 50.0,100.0 41.6,70.3 14.6,85.4 29.7,58.4 0.0,50.0 29.7,41.6 14.6,14.6 41.6,29.7" fill="#FF6B35"/></svg>
       <svg class="hk-star" id="hk-s2" style="left:900px;top:170px" viewBox="0 0 100 100"><polygon points="50.0,0.0 58.4,29.7 85.4,14.6 70.3,41.6 100.0,50.0 70.3,58.4 85.4,85.4 58.4,70.3 50.0,100.0 41.6,70.3 14.6,85.4 29.7,58.4 0.0,50.0 29.7,41.6 14.6,14.6 41.6,29.7" fill="#FF6B35"/></svg>
       <div id="hk-win">
         <span class="hk-dot" style="left:30px;background:#A9D5EE"></span><span class="hk-dot" style="left:74px;background:#C8FFF0"></span><span class="hk-dot" style="left:118px;background:#A9D5EE"></span>
         <div id="hk-addr"></div>
-        <h1 id="hk-title">¿Te obsesionaste con ganar seguidores?</h1>
+        <h1 id="hk-title">¿Tu norte en<br />redes es ganar<br />seguidores?</h1>
         <p id="hk-title2">Estás <span id="hk-sel">midiendo mal<span id="hk-selbox"><span class="hk-h" style="left:-11px;top:-11px"></span><span class="hk-h" style="right:-11px;bottom:-11px"></span></span></span></p>
       </div>
       <div id="hk-pill"><svg viewBox="0 0 24 24" fill="#FF6B35"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>12.480 seguidores<div id="hk-strike"></div></div>
