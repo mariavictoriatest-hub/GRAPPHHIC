@@ -1,0 +1,6 @@
+# Only the settings this project relies on. Everything else keeps Supabase defaults.
+[functions.invite-user]
+verify_jwt = true
+
+[functions.export-data]
+verify_jwt = false
