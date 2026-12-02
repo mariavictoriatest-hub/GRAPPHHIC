@@ -1,0 +1,824 @@
+[
+  {
+    "text": "En",
+    "start": 0.06,
+    "end": 0.17,
+    "id": "w0"
+  },
+  {
+    "text": "el",
+    "start": 0.17,
+    "end": 0.34,
+    "id": "w1"
+  },
+  {
+    "text": "año",
+    "start": 0.34,
+    "end": 0.58,
+    "id": "w2"
+  },
+  {
+    "text": "pasado,",
+    "start": 0.59,
+    "end": 1.27,
+    "id": "w3"
+  },
+  {
+    "text": "trabajando",
+    "start": 1.33,
+    "end": 2.09,
+    "id": "w4"
+  },
+  {
+    "text": "con",
+    "start": 2.16,
+    "end": 2.37,
+    "id": "w5"
+  },
+  {
+    "text": "la",
+    "start": 2.37,
+    "end": 2.54,
+    "id": "w6"
+  },
+  {
+    "text": "pauta",
+    "start": 2.54,
+    "end": 3,
+    "id": "w7"
+  },
+  {
+    "text": "de",
+    "start": 3,
+    "end": 3.28,
+    "id": "w8"
+  },
+  {
+    "text": "una",
+    "start": 3.35,
+    "end": 3.83,
+    "id": "w9"
+  },
+  {
+    "text": "clínica",
+    "start": 3.83,
+    "end": 5,
+    "id": "w10"
+  },
+  {
+    "text": "oftalmológica,",
+    "start": 5,
+    "end": 6.08,
+    "id": "w11"
+  },
+  {
+    "text": "descubrimos",
+    "start": 6.08,
+    "end": 6.92,
+    "id": "w12"
+  },
+  {
+    "text": "que",
+    "start": 6.92,
+    "end": 7.06,
+    "id": "w13"
+  },
+  {
+    "text": "de",
+    "start": 7.06,
+    "end": 7.15,
+    "id": "w14"
+  },
+  {
+    "text": "todos",
+    "start": 7.15,
+    "end": 7.52,
+    "id": "w15"
+  },
+  {
+    "text": "los",
+    "start": 7.52,
+    "end": 7.74,
+    "id": "w16"
+  },
+  {
+    "text": "leads",
+    "start": 7.74,
+    "end": 8.11,
+    "id": "w17"
+  },
+  {
+    "text": "que",
+    "start": 8.11,
+    "end": 8.34,
+    "id": "w18"
+  },
+  {
+    "text": "llegaban",
+    "start": 8.34,
+    "end": 8.93,
+    "id": "w19"
+  },
+  {
+    "text": "ninguno",
+    "start": 8.93,
+    "end": 9.39,
+    "id": "w20"
+  },
+  {
+    "text": "se",
+    "start": 9.51,
+    "end": 9.6,
+    "id": "w21"
+  },
+  {
+    "text": "convertía",
+    "start": 9.6,
+    "end": 10.27,
+    "id": "w22"
+  },
+  {
+    "text": "en",
+    "start": 10.35,
+    "end": 10.42,
+    "id": "w23"
+  },
+  {
+    "text": "consultas.",
+    "start": 10.42,
+    "end": 13,
+    "id": "w24"
+  },
+  {
+    "text": "Entonces",
+    "start": 13.07,
+    "end": 13.58,
+    "id": "w25"
+  },
+  {
+    "text": "analizamos",
+    "start": 13.59,
+    "end": 14.3,
+    "id": "w26"
+  },
+  {
+    "text": "en",
+    "start": 14.34,
+    "end": 14.45,
+    "id": "w27"
+  },
+  {
+    "text": "profundidad",
+    "start": 14.45,
+    "end": 15.25,
+    "id": "w28"
+  },
+  {
+    "text": "qué",
+    "start": 15.25,
+    "end": 15.39,
+    "id": "w29"
+  },
+  {
+    "text": "es",
+    "start": 15.51,
+    "end": 15.61,
+    "id": "w30"
+  },
+  {
+    "text": "lo",
+    "start": 15.61,
+    "end": 15.75,
+    "id": "w31"
+  },
+  {
+    "text": "que",
+    "start": 15.75,
+    "end": 15.97,
+    "id": "w32"
+  },
+  {
+    "text": "estaba",
+    "start": 15.97,
+    "end": 16.41,
+    "id": "w33"
+  },
+  {
+    "text": "pasando",
+    "start": 16.41,
+    "end": 17,
+    "id": "w34"
+  },
+  {
+    "text": "y",
+    "start": 17,
+    "end": 17.04,
+    "id": "w35"
+  },
+  {
+    "text": "descubrimos",
+    "start": 17.09,
+    "end": 18,
+    "id": "w36"
+  },
+  {
+    "text": "que",
+    "start": 18,
+    "end": 18.03,
+    "id": "w37"
+  },
+  {
+    "text": "el",
+    "start": 18.03,
+    "end": 18.06,
+    "id": "w38"
+  },
+  {
+    "text": "equipo",
+    "start": 18.06,
+    "end": 18.44,
+    "id": "w39"
+  },
+  {
+    "text": "de",
+    "start": 18.44,
+    "end": 18.58,
+    "id": "w40"
+  },
+  {
+    "text": "ventas",
+    "start": 18.59,
+    "end": 19.03,
+    "id": "w41"
+  },
+  {
+    "text": "que",
+    "start": 19.03,
+    "end": 19.33,
+    "id": "w42"
+  },
+  {
+    "text": "respondía",
+    "start": 19.33,
+    "end": 19.91,
+    "id": "w43"
+  },
+  {
+    "text": "a",
+    "start": 19.91,
+    "end": 19.98,
+    "id": "w44"
+  },
+  {
+    "text": "esas",
+    "start": 19.98,
+    "end": 20.28,
+    "id": "w45"
+  },
+  {
+    "text": "consultas",
+    "start": 20.28,
+    "end": 21,
+    "id": "w46"
+  },
+  {
+    "text": "no",
+    "start": 21,
+    "end": 21.09,
+    "id": "w47"
+  },
+  {
+    "text": "tenía",
+    "start": 21.1,
+    "end": 21.28,
+    "id": "w48"
+  },
+  {
+    "text": "ningún",
+    "start": 21.35,
+    "end": 21.64,
+    "id": "w49"
+  },
+  {
+    "text": "sistema",
+    "start": 21.64,
+    "end": 22,
+    "id": "w50"
+  },
+  {
+    "text": "para",
+    "start": 22,
+    "end": 22.5,
+    "id": "w51"
+  },
+  {
+    "text": "registrar",
+    "start": 22.5,
+    "end": 23,
+    "id": "w52"
+  },
+  {
+    "text": "qué",
+    "start": 23,
+    "end": 24,
+    "id": "w53"
+  },
+  {
+    "text": "estaba",
+    "start": 24.08,
+    "end": 25.15,
+    "id": "w54"
+  },
+  {
+    "text": "después",
+    "start": 25.33,
+    "end": 26.52,
+    "id": "w55"
+  },
+  {
+    "text": "que",
+    "start": 26.52,
+    "end": 27.01,
+    "id": "w56"
+  },
+  {
+    "text": "alguien",
+    "start": 27.1,
+    "end": 28.46,
+    "id": "w57"
+  },
+  {
+    "text": "preguntaba.",
+    "start": 28.46,
+    "end": 31,
+    "id": "w58"
+  },
+  {
+    "text": "Ahí",
+    "start": 31,
+    "end": 31.006,
+    "id": "w59"
+  },
+  {
+    "text": "fue",
+    "start": 31.006,
+    "end": 31.012,
+    "id": "w60"
+  },
+  {
+    "text": "que",
+    "start": 31.012,
+    "end": 31.018,
+    "id": "w61"
+  },
+  {
+    "text": "con",
+    "start": 31.018,
+    "end": 31.024,
+    "id": "w62"
+  },
+  {
+    "text": "Nati",
+    "start": 31.024,
+    "end": 31.03,
+    "id": "w63"
+  },
+  {
+    "text": "creamos",
+    "start": 31.03,
+    "end": 31.036,
+    "id": "w64"
+  },
+  {
+    "text": "un",
+    "start": 31.036,
+    "end": 31.042,
+    "id": "w65"
+  },
+  {
+    "text": "sistema",
+    "start": 31.042,
+    "end": 31.048,
+    "id": "w66"
+  },
+  {
+    "text": "y",
+    "start": 31.048,
+    "end": 31.054,
+    "id": "w67"
+  },
+  {
+    "text": "capacitamos",
+    "start": 31.054,
+    "end": 31.06,
+    "id": "w68"
+  },
+  {
+    "text": "al",
+    "start": 31.06,
+    "end": 31.15,
+    "id": "w69"
+  },
+  {
+    "text": "equipo",
+    "start": 31.15,
+    "end": 31.61,
+    "id": "w70"
+  },
+  {
+    "text": "para",
+    "start": 31.61,
+    "end": 31.91,
+    "id": "w71"
+  },
+  {
+    "text": "que",
+    "start": 31.91,
+    "end": 32.12,
+    "id": "w72"
+  },
+  {
+    "text": "puedan",
+    "start": 32.33,
+    "end": 32.6,
+    "id": "w73"
+  },
+  {
+    "text": "llevar",
+    "start": 32.6,
+    "end": 33.06,
+    "id": "w74"
+  },
+  {
+    "text": "un",
+    "start": 33.06,
+    "end": 33.19,
+    "id": "w75"
+  },
+  {
+    "text": "registro",
+    "start": 33.21,
+    "end": 33.76,
+    "id": "w76"
+  },
+  {
+    "text": "y",
+    "start": 33.82,
+    "end": 33.89,
+    "id": "w77"
+  },
+  {
+    "text": "aprendan",
+    "start": 33.89,
+    "end": 34.5,
+    "id": "w78"
+  },
+  {
+    "text": "a",
+    "start": 34.5,
+    "end": 34.57,
+    "id": "w79"
+  },
+  {
+    "text": "hacerle",
+    "start": 34.57,
+    "end": 35.09,
+    "id": "w80"
+  },
+  {
+    "text": "seguimiento",
+    "start": 35.11,
+    "end": 36,
+    "id": "w81"
+  },
+  {
+    "text": "a",
+    "start": 36,
+    "end": 36.12,
+    "id": "w82"
+  },
+  {
+    "text": "cada",
+    "start": 36.75,
+    "end": 37,
+    "id": "w83"
+  },
+  {
+    "text": "lead",
+    "start": 37,
+    "end": 37.06,
+    "id": "w84"
+  },
+  {
+    "text": "que",
+    "start": 37.06,
+    "end": 37.46,
+    "id": "w85"
+  },
+  {
+    "text": "llegaba.",
+    "start": 37.46,
+    "end": 39,
+    "id": "w86"
+  },
+  {
+    "text": "Ahí",
+    "start": 39,
+    "end": 39.18,
+    "id": "w87"
+  },
+  {
+    "text": "nos",
+    "start": 39.18,
+    "end": 39.36,
+    "id": "w88"
+  },
+  {
+    "text": "dimos",
+    "start": 39.36,
+    "end": 39.66,
+    "id": "w89"
+  },
+  {
+    "text": "cuenta",
+    "start": 39.66,
+    "end": 40.01,
+    "id": "w90"
+  },
+  {
+    "text": "de",
+    "start": 40.09,
+    "end": 40.15,
+    "id": "w91"
+  },
+  {
+    "text": "que",
+    "start": 40.15,
+    "end": 40.28,
+    "id": "w92"
+  },
+  {
+    "text": "el",
+    "start": 40.35,
+    "end": 40.45,
+    "id": "w93"
+  },
+  {
+    "text": "problema",
+    "start": 40.45,
+    "end": 41,
+    "id": "w94"
+  },
+  {
+    "text": "no",
+    "start": 41,
+    "end": 41.09,
+    "id": "w95"
+  },
+  {
+    "text": "estaban",
+    "start": 41.11,
+    "end": 41.44,
+    "id": "w96"
+  },
+  {
+    "text": "los",
+    "start": 41.44,
+    "end": 41.59,
+    "id": "w97"
+  },
+  {
+    "text": "anuncios",
+    "start": 41.59,
+    "end": 42,
+    "id": "w98"
+  },
+  {
+    "text": "ni",
+    "start": 42,
+    "end": 43,
+    "id": "w99"
+  },
+  {
+    "text": "en",
+    "start": 43,
+    "end": 43.03,
+    "id": "w100"
+  },
+  {
+    "text": "la",
+    "start": 43.03,
+    "end": 43.06,
+    "id": "w101"
+  },
+  {
+    "text": "campaña,",
+    "start": 43.06,
+    "end": 43.87,
+    "id": "w102"
+  },
+  {
+    "text": "sino",
+    "start": 43.87,
+    "end": 44.33,
+    "id": "w103"
+  },
+  {
+    "text": "en",
+    "start": 44.33,
+    "end": 44.45,
+    "id": "w104"
+  },
+  {
+    "text": "la",
+    "start": 44.45,
+    "end": 44.6,
+    "id": "w105"
+  },
+  {
+    "text": "conexión",
+    "start": 44.67,
+    "end": 45.39,
+    "id": "w106"
+  },
+  {
+    "text": "que",
+    "start": 45.49,
+    "end": 45.71,
+    "id": "w107"
+  },
+  {
+    "text": "había",
+    "start": 45.71,
+    "end": 46.2,
+    "id": "w108"
+  },
+  {
+    "text": "entre",
+    "start": 46.2,
+    "end": 46.69,
+    "id": "w109"
+  },
+  {
+    "text": "la",
+    "start": 46.69,
+    "end": 46.88,
+    "id": "w110"
+  },
+  {
+    "text": "estrategia",
+    "start": 46.88,
+    "end": 47.85,
+    "id": "w111"
+  },
+  {
+    "text": "de",
+    "start": 47.85,
+    "end": 48.04,
+    "id": "w112"
+  },
+  {
+    "text": "marketing",
+    "start": 48.04,
+    "end": 48.91,
+    "id": "w113"
+  },
+  {
+    "text": "y",
+    "start": 48.94,
+    "end": 49.01,
+    "id": "w114"
+  },
+  {
+    "text": "ventas.",
+    "start": 49.01,
+    "end": 50,
+    "id": "w115"
+  },
+  {
+    "text": "Generar",
+    "start": 50.06,
+    "end": 50.58,
+    "id": "w116"
+  },
+  {
+    "text": "consultas",
+    "start": 50.58,
+    "end": 51.33,
+    "id": "w117"
+  },
+  {
+    "text": "es",
+    "start": 51.34,
+    "end": 51.49,
+    "id": "w118"
+  },
+  {
+    "text": "muy",
+    "start": 51.49,
+    "end": 51.72,
+    "id": "w119"
+  },
+  {
+    "text": "importante,",
+    "start": 51.73,
+    "end": 52.74,
+    "id": "w120"
+  },
+  {
+    "text": "pero",
+    "start": 52.74,
+    "end": 53.01,
+    "id": "w121"
+  },
+  {
+    "text": "saber",
+    "start": 53.1,
+    "end": 53.49,
+    "id": "w122"
+  },
+  {
+    "text": "cuántas",
+    "start": 53.49,
+    "end": 54.05,
+    "id": "w123"
+  },
+  {
+    "text": "se",
+    "start": 54.09,
+    "end": 54.21,
+    "id": "w124"
+  },
+  {
+    "text": "convierten",
+    "start": 54.35,
+    "end": 55.06,
+    "id": "w125"
+  },
+  {
+    "text": "en",
+    "start": 55.06,
+    "end": 55.13,
+    "id": "w126"
+  },
+  {
+    "text": "clientes",
+    "start": 55.72,
+    "end": 56,
+    "id": "w127"
+  },
+  {
+    "text": "es",
+    "start": 56,
+    "end": 56.023,
+    "id": "w128"
+  },
+  {
+    "text": "lo",
+    "start": 56.023,
+    "end": 56.047,
+    "id": "w129"
+  },
+  {
+    "text": "que",
+    "start": 56.047,
+    "end": 56.07,
+    "id": "w130"
+  },
+  {
+    "text": "realmente",
+    "start": 56.07,
+    "end": 56.72,
+    "id": "w131"
+  },
+  {
+    "text": "te",
+    "start": 56.72,
+    "end": 56.87,
+    "id": "w132"
+  },
+  {
+    "text": "permite",
+    "start": 57.33,
+    "end": 57.44,
+    "id": "w133"
+  },
+  {
+    "text": "mejorar",
+    "start": 57.44,
+    "end": 58,
+    "id": "w134"
+  },
+  {
+    "text": "tu",
+    "start": 58,
+    "end": 58.09,
+    "id": "w135"
+  },
+  {
+    "text": "negocio.",
+    "start": 58.17,
+    "end": 59,
+    "id": "w136"
+  }
+]

@@ -1,0 +1,92 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Archivo Black", sans-serif; }
+    #f-wrap { position: absolute; inset: 0; background: #00c4cc; }
+    #f-cone { position: absolute; inset: 0; background: #9afd7f;
+      clip-path: polygon(430px 393px, 658px 393px, 957px 1920px, 131px 1920px); }
+    #f-lamp { position: absolute; left: 309px; top: 0px; width: 464px; }
+    #f-lamp img { display: block; width: 464px; }
+    .f-cut { position: absolute; filter: drop-shadow(5px 9px 7px rgba(0, 40, 40, 0.28)); }
+    .f-bub { position: relative; background: #fbf6ea; color: #016c7a; font-size: 38px; line-height: 1;
+      padding: 22px 30px 26px; border-radius: 40px 40px 40px 8px; white-space: nowrap; }
+    #f-five { left: 250px; top: 470px; width: 580px; }
+    #f-five img { display: block; width: 580px; }
+    .f-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding-top: 560px;
+      font-size: 116px; line-height: 0.98; letter-spacing: -2px; }
+    #f-text-out { color: #9afd7f; }
+    #f-text-in { color: #016c7a; clip-path: polygon(430px 393px, 658px 393px, 957px 1920px, 131px 1920px); }
+    #f-star1, #f-star2, #f-star3 { position: absolute; background: #f9d3e6;
+      clip-path: polygon(50% 0%, 58% 36%, 92% 18%, 66% 46%, 100% 56%, 62% 62%, 72% 96%, 50% 70%, 26% 96%, 36% 62%, 0% 56%, 34% 46%, 8% 18%, 42% 36%); }
+  </style>
+  <div id="root" data-composition-id="final" data-width="1080" data-height="1920">
+    <div id="f-wrap" class="clip" data-start="0" data-duration="12.3" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="f-cone"></div>
+      <div id="f-star1" style="left: 820px; top: 420px; width: 150px; height: 150px"></div>
+      <div id="f-star2" style="left: 150px; top: 610px; width: 70px; height: 70px"></div>
+      <div id="f-star3" style="left: 900px; top: 1380px; width: 90px; height: 90px"></div>
+      <div id="f-lamp"><div class="f-bb"><img src="assets/img/lamp.png" alt="lámpara" /></div></div>
+      <div id="f-bubs">
+        <div id="f-b1" class="f-cut" style="left: 300px; top: 560px"><div class="f-bub f-bb">consulta</div></div>
+        <div id="f-b2" class="f-cut" style="left: 520px; top: 660px"><div class="f-bub f-bb">info?</div></div>
+        <div id="f-b3" class="f-cut" style="left: 260px; top: 770px"><div class="f-bub f-bb">precio?</div></div>
+        <div id="f-b4" class="f-cut" style="left: 560px; top: 870px"><div class="f-bub f-bb">turno?</div></div>
+        <div id="f-b5" class="f-cut" style="left: 230px; top: 980px"><div class="f-bub f-bb">hola!</div></div>
+        <div id="f-b6" class="f-cut" style="left: 520px; top: 1060px"><div class="f-bub f-bb">consulta</div></div>
+      </div>
+      <div id="f-five" class="f-cut"><div class="f-bb"><img src="assets/img/highfive.png" alt="choque de manos" /></div></div>
+      <div id="f-text-out" class="f-text" data-layout-allow-overflow>
+        <div class="f-l1">¿cuántas</div><div class="f-l2">consultas</div><div class="f-l3">son</div><div class="f-l4">clientes?</div>
+      </div>
+      <div id="f-text-in" class="f-text" data-layout-allow-overflow>
+        <div class="f-l1">¿cuántas</div><div class="f-l2">consultas</div><div class="f-l3">son</div><div class="f-l4">clientes?</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = 12.3, FPS = 12;
+      var inner = gsap.timeline({ paused: true });
+      // back home: the lamp drops in and the light switches on
+      inner.fromTo("#f-lamp", { y: -600 }, { y: 0, duration: 0.45, ease: "back.out(1.3)" }, 0);
+      inner.fromTo("#f-cone", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      inner.set("#f-cone", { opacity: 1 }, 0.5);
+      inner.set("#f-cone", { opacity: 0 }, 0.6);
+      inner.set("#f-cone", { opacity: 1 }, 0.7);
+      ["#f-star1", "#f-star2", "#f-star3"].forEach(function (s, i) {
+        inner.fromTo(s, { scale: 0, rotation: -60 }, { scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)" }, 0.8 + i * 0.15);
+      });
+      // "generar consultas": they pile up in the light
+      var bubs = ["#f-b1", "#f-b2", "#f-b3", "#f-b4", "#f-b5", "#f-b6"], rots = [-5, 6, -3, 4, -6, 3];
+      bubs.forEach(function (b, i) {
+        inner.fromTo(b, { y: -1300, rotation: rots[i] * 3 }, { y: 0, rotation: rots[i], duration: 0.4, ease: "back.out(1.5)" }, 1.3 + i * 0.18);
+      });
+      // "cuántas se convierten": most fall out of the light
+      [0, 2, 3, 5].forEach(function (n, i) {
+        inner.to(bubs[n], { y: 2100, rotation: rots[n] * -6, duration: 0.5, ease: "power2.in" }, 4.9 + i * 0.12);
+      });
+      inner.to(["#f-b2", "#f-b5"], { scale: 0, duration: 0.2, ease: "power2.in" }, 6.3);
+      // "clientes": high five
+      inner.fromTo("#f-five", { scale: 0, rotation: -30 }, { scale: 1, rotation: -4, duration: 0.4, ease: "back.out(2)" }, 6.4);
+      inner.to("#f-five", { scale: 0, rotation: 20, duration: 0.25, ease: "power2.in" }, 9.3);
+      // end card: the hook's look comes back as a question
+      [".f-l1", ".f-l2", ".f-l3", ".f-l4"].forEach(function (l, i) {
+        inner.fromTo(l, { scale: 0, rotation: (i % 2 ? 8 : -8) }, { scale: 1, rotation: 0, duration: 0.3, ease: "back.out(1.8)" }, 9.6 + i * 0.12);
+      });
+
+      var boils = Array.prototype.slice.call(document.querySelectorAll(".f-bb"));
+      function h(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+      function paint(t) {
+        var step = Math.floor(t * FPS + 1e-6);
+        inner.seek(step / FPS);
+        var b = Math.floor(step / 2);
+        for (var i = 0; i < boils.length; i++)
+          boils[i].style.transform = "translate(" + ((h(b * 13 + i * 7) - 0.5) * 3).toFixed(1) + "px," + ((h(b * 17 + i * 3) - 0.5) * 3).toFixed(1) + "px) rotate(" + ((h(b * 5 + i * 11) - 0.5) * 1.4).toFixed(2) + "deg)";
+      }
+      paint(0);
+      var tl = gsap.timeline({ paused: true, onUpdate: function () { paint(this.time()); } });
+      tl.to({}, { duration: D, ease: "none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["final"] = tl;
+    })();
+  </script>
+</template>

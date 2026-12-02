@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Archivo Black", sans-serif; }
+    #s-wrap { position: absolute; inset: 0; }
+    #s-sheet { position: absolute; inset: 0; background: #00c4cc; }
+    .s-cut { position: absolute; filter: drop-shadow(5px 9px 7px rgba(0, 40, 40, 0.28)); }
+    #s-hand { left: 120px; top: 300px; width: 568px; }
+    #s-hand img { width: 568px; display: block; }
+    .s-bub { position: relative; background: #016c7a; color: #fbf6ea; font-size: 40px; line-height: 1;
+      padding: 24px 32px 28px; border-radius: 44px 44px 8px 44px; white-space: nowrap;
+      box-shadow: 0 0 0 10px #fbf6ea; }
+    #s-stamp { left: 150px; top: 420px; }
+    #s-stamp-in { border: 9px solid #ef5d8e; color: #ef5d8e; font-size: 52px; line-height: 1; padding: 16px 22px 20px;
+      border-radius: 10px; background: rgba(251, 246, 234, 0.35); }
+    #s-watch { left: 700px; top: 640px; width: 325px; }
+    #s-watch img { width: 325px; display: block; }
+    .s-strip { position: absolute; background: #9afd7f; }
+  </style>
+  <div id="root" data-composition-id="sinsistema" data-width="1080" data-height="1920">
+    <div id="s-wrap" class="clip" data-start="0" data-duration="10.9" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="s-sheet">
+        <div class="s-strip" style="left: 60px; top: 1280px; width: 520px; height: 46px; transform: rotate(-3deg)"></div>
+        <div class="s-strip" style="left: 980px; top: 260px; width: 42px; height: 380px; transform: rotate(4deg); background: #016c7a"></div>
+        <div id="s-hand" class="s-cut"><div class="s-bb"><img src="assets/img/paper-hand.png" alt="mano con una hoja en blanco" /></div></div>
+        <div id="s-r1" class="s-cut" style="left: 560px; top: 360px"><div class="s-bub s-bb">hola! te paso info</div></div>
+        <div id="s-r2" class="s-cut" style="left: 640px; top: 480px"><div class="s-bub s-bb">sí, hay turnos</div></div>
+        <div id="s-r3" class="s-cut" style="left: 700px; top: 870px"><div class="s-bub s-bb">te llamo?</div></div>
+        <div id="s-stamp" class="s-cut"><div id="s-stamp-in" class="s-bb">sin registro</div></div>
+        <div id="s-watch" class="s-cut"><div class="s-bb"><img id="s-watch-img" src="assets/img/stopwatch.png" alt="cronómetro" /></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = 10.9, FPS = 12;
+      var inner = gsap.timeline({ paused: true });
+      // the sales team: a hand rises holding a blank sheet
+      inner.fromTo("#s-hand", { y: 1300, rotation: 10 }, { y: 0, rotation: -3, duration: 0.6, ease: "expo.out" }, 1.4);
+      // they answer the consultas
+      inner.fromTo("#s-r1", { scale: 0, rotation: 10 }, { scale: 1, rotation: 3, duration: 0.35, ease: "back.out(2)", transformOrigin: "100% 100%" }, 2.8);
+      inner.fromTo("#s-r2", { scale: 0, rotation: -10 }, { scale: 1, rotation: -2, duration: 0.35, ease: "back.out(2)", transformOrigin: "100% 100%" }, 3.3);
+      inner.fromTo("#s-r3", { scale: 0, rotation: 8 }, { scale: 1, rotation: 4, duration: 0.35, ease: "back.out(2)", transformOrigin: "100% 100%" }, 3.8);
+      // "ningún sistema": stamp lands on the blank sheet
+      inner.fromTo("#s-stamp", { scale: 2.2, rotation: -24, opacity: 0 }, { scale: 1, rotation: -12, opacity: 1, duration: 0.2, ease: "power4.in" }, 5.15);
+      // "después": a stopwatch drops in and ticks
+      inner.fromTo("#s-watch", { y: -1500, rotation: 30 }, { y: 0, rotation: 8, duration: 0.5, ease: "back.out(1.4)" }, 7.9);
+      inner.fromTo("#s-watch-img", { rotation: 0 }, { rotation: 0, duration: 0.01 }, 0);
+      for (var i = 0; i < 6; i++) inner.to("#s-watch-img", { rotation: (i % 2 ? -6 : 6), duration: 0.08, ease: "none" }, 8.5 + i * 0.25);
+      // the answers are lost: they fly away
+      inner.to("#s-r1", { y: -1300, x: 120, rotation: 25, duration: 0.6, ease: "power2.in" }, 9.1);
+      inner.to("#s-r2", { y: -1300, x: 200, rotation: -20, duration: 0.6, ease: "power2.in" }, 9.2);
+      inner.to("#s-r3", { y: -1600, x: 60, rotation: 30, duration: 0.6, ease: "power2.in" }, 9.3);
+      // exit: the sheet is screwed up and tossed away
+      inner.fromTo("#s-sheet", { x: 0, y: 0, scale: 1, rotation: 0, filter: "drop-shadow(0px 0px 0px rgba(0,30,30,0))" },
+        { x: 420, y: 1100, scale: 0.18, rotation: 70, filter: "drop-shadow(14px 20px 16px rgba(0,30,30,.45))", duration: 0.8, ease: "power2.in" }, 10.05);
+
+      var boils = Array.prototype.slice.call(document.querySelectorAll(".s-bb"));
+      function h(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+      function paint(t) {
+        var step = Math.floor(t * FPS + 1e-6);
+        inner.seek(step / FPS);
+        var b = Math.floor(step / 2);
+        for (var i = 0; i < boils.length; i++)
+          boils[i].style.transform = "translate(" + ((h(b * 13 + i * 7) - 0.5) * 3).toFixed(1) + "px," + ((h(b * 17 + i * 3) - 0.5) * 3).toFixed(1) + "px) rotate(" + ((h(b * 5 + i * 11) - 0.5) * 1.4).toFixed(2) + "deg)";
+      }
+      paint(0);
+      var tl = gsap.timeline({ paused: true, onUpdate: function () { paint(this.time()); } });
+      tl.to({}, { duration: D, ease: "none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["sinsistema"] = tl;
+    })();
+  </script>
+</template>

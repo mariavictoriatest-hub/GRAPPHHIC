@@ -1,0 +1,102 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Archivo Black", sans-serif; }
+    #y-wrap { position: absolute; inset: 0; }
+    #y-rim { position: absolute; inset: 0; background: #fbf6ea; }
+    #y-sheet { position: absolute; inset: 0; background: #9afd7f; }
+    .y-cut { position: absolute; filter: drop-shadow(5px 9px 7px rgba(0, 40, 40, 0.28)); }
+    #y-list { left: 170px; top: 340px; width: 600px; height: 680px; }
+    #y-paper { position: absolute; inset: 0; background: #fbf6ea; border-radius: 4px; padding: 70px 60px 0; color: #016c7a; }
+    #y-paper::before { content: ""; position: absolute; inset: 0;
+      background: radial-gradient(circle, rgba(1, 108, 122, 0.12) 28%, transparent 31%) 0 0 / 10px 10px; }
+    #y-title { position: relative; font-size: 64px; line-height: 1; margin-bottom: 40px; }
+    .y-row { position: relative; height: 96px; display: flex; align-items: center; gap: 28px; }
+    .y-box { position: relative; width: 58px; height: 58px; border: 7px solid #016c7a; border-radius: 6px; flex: none; }
+    .y-line { height: 12px; width: 330px; background: #016c7a; border-radius: 6px; transform-origin: 0% 50%; }
+    .y-chk { position: absolute; left: -8px; top: -46px; font-size: 96px; color: #ef5d8e; line-height: 1;
+      -webkit-text-stroke: 10px #fbf6ea; paint-order: stroke fill; }
+    #y-clip { left: 360px; top: 210px; width: 214px; }
+    #y-clip img, #y-books img, #y-write img, #y-bulb img { display: block; width: 100%; }
+    #y-books { left: 30px; top: 850px; width: 380px; }
+    #y-write { left: 380px; top: 700px; width: 700px; }
+    #y-bulb { left: 800px; top: 300px; width: 220px; }
+  </style>
+  <div id="root" data-composition-id="sistema" data-width="1080" data-height="1920">
+    <div id="y-wrap" class="clip" data-start="0" data-duration="12.8" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="y-rim"></div>
+      <div id="y-sheet">
+        <div id="y-list" class="y-cut">
+          <div id="y-paper" class="y-bb">
+            <div id="y-title">leads</div>
+            <div class="y-row"><div class="y-box"><div class="y-chk" id="y-c1">✓</div></div><div class="y-line" id="y-l1"></div></div>
+            <div class="y-row"><div class="y-box"><div class="y-chk" id="y-c2">✓</div></div><div class="y-line" id="y-l2"></div></div>
+            <div class="y-row"><div class="y-box"><div class="y-chk" id="y-c3">✓</div></div><div class="y-line" id="y-l3"></div></div>
+            <div class="y-row"><div class="y-box"><div class="y-chk" id="y-c4">✓</div></div><div class="y-line" id="y-l4"></div></div>
+            <div class="y-row"><div class="y-box"><div class="y-chk" id="y-c5">✓</div></div><div class="y-line" id="y-l5"></div></div>
+          </div>
+        </div>
+        <div id="y-clip" class="y-cut"><div class="y-bb"><img src="assets/img/clip.png" alt="clip" /></div></div>
+        <div id="y-books" class="y-cut"><div class="y-bb"><img src="assets/img/books.png" alt="libros" /></div></div>
+        <div id="y-bulb" class="y-cut"><div class="y-bb"><img src="assets/img/bulb-hand.png" alt="mano con bombilla" /></div></div>
+        <div id="y-write" class="y-cut"><div id="y-write-b" class="y-bb"><img id="y-write-img" src="assets/img/writing-hand.png" alt="mano escribiendo" /></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = 12.8, FPS = 12;
+      var inner = gsap.timeline({ paused: true });
+      // "creamos un sistema": the checklist arrives, the clip snaps on
+      inner.fromTo("#y-list", { x: 1100, rotation: 12 }, { x: 0, rotation: -3, duration: 0.6, ease: "expo.out" }, 2.4);
+      inner.fromTo("#y-clip", { y: -700, rotation: -20 }, { y: 0, rotation: -3, duration: 0.3, ease: "power3.in" }, 3.25);
+      inner.fromTo("#y-clip", { scaleY: 1 }, { scaleY: 0.86, duration: 0.08, yoyo: true, repeat: 1, ease: "none", transformOrigin: "50% 100%" }, 3.55);
+      // "capacitamos al equipo": books
+      inner.fromTo("#y-books", { x: -700, rotation: -14 }, { x: 0, rotation: 4, duration: 0.5, ease: "back.out(1.4)" }, 4.1);
+      // "llevar un registro": the writing hand comes in and rows get filled
+      inner.fromTo("#y-write", { x: 900, y: 300, rotation: 14 }, { x: 0, y: 0, rotation: 0, duration: 0.55, ease: "expo.out" }, 7.0);
+      inner.fromTo("#y-write-img", { x: 0, y: 0 }, { x: 0, y: 0, duration: 0.01 }, 0);
+      for (var i = 0; i < 10; i++) inner.to("#y-write-img", { x: (i % 2 ? -10 : 12), y: (i % 3) * 5 - 5, duration: 0.15, ease: "none" }, 7.7 + i * 0.18);
+      ["#y-l1", "#y-l2", "#y-l3", "#y-l4", "#y-l5"].forEach(function (l, i) {
+        inner.fromTo(l, { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "none" }, 7.7 + i * 0.36);
+      });
+      // "aprendan": a light bulb idea
+      inner.fromTo("#y-bulb", { y: -900, rotation: 30 }, { y: 0, rotation: 10, duration: 0.45, ease: "back.out(1.6)" }, 8.4);
+      // "seguimiento a cada lead": every row gets its tick
+      ["#y-c1", "#y-c2", "#y-c3", "#y-c4", "#y-c5"].forEach(function (c, i) {
+        inner.fromTo(c, { scale: 0, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.25, ease: "back.out(2.4)" }, 9.6 + i * 0.32);
+      });
+      // exit: a diagonal tear runs right to left
+      var s = 0x7d11e0a5 >>> 0;
+      function r() { s = (Math.imul(1664525, s) + 1013904223) >>> 0; return s / 4294967296; }
+      var k = []; for (var i = 0; i <= 8; i++) k.push(r() * 2 - 1);
+      function wn(v) { var f = v * 8, j = Math.min(7, Math.floor(f)), u = f - j; u = u * u * (3 - 2 * u); return k[j] + (k[j + 1] - k[j]) * u; }
+      var N = 90, edge = [];
+      for (var i = 0; i <= N; i++) { var v = i / N; edge.push({ y: v * 1920, o: wn(v) * 50 + (r() * 2 - 1) * 5 + (v - 0.5) * 360, rim: 7 + r() * 9 }); }
+      var sheet = document.getElementById("y-sheet"), rim = document.getElementById("y-rim");
+      function tearAt(x) {
+        var a = [], b = [];
+        for (var i = 0; i <= N; i++) { a.push((x + edge[i].o).toFixed(1) + "px " + edge[i].y.toFixed(1) + "px"); b.push((x + edge[i].o + edge[i].rim).toFixed(1) + "px " + edge[i].y.toFixed(1) + "px"); }
+        sheet.style.clipPath = "polygon(-20px 0px," + a.join(",") + ",-20px 1920px)";
+        rim.style.clipPath = "polygon(-20px 0px," + b.join(",") + ",-20px 1920px)";
+      }
+      var tear = { x: 1350 };
+      inner.fromTo(tear, { x: 1350 }, { x: -300, duration: 0.8, ease: "power2.in" }, 11.9);
+
+      var boils = Array.prototype.slice.call(document.querySelectorAll(".y-bb"));
+      function h(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+      function paint(t) {
+        var step = Math.floor(t * FPS + 1e-6);
+        inner.seek(step / FPS);
+        tearAt(tear.x);
+        var b = Math.floor(step / 2);
+        for (var i = 0; i < boils.length; i++)
+          boils[i].style.transform = "translate(" + ((h(b * 13 + i * 7) - 0.5) * 3).toFixed(1) + "px," + ((h(b * 17 + i * 3) - 0.5) * 3).toFixed(1) + "px) rotate(" + ((h(b * 5 + i * 11) - 0.5) * 1.4).toFixed(2) + "deg)";
+      }
+      paint(0);
+      var tl = gsap.timeline({ paused: true, onUpdate: function () { paint(this.time()); } });
+      tl.to({}, { duration: D, ease: "none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["sistema"] = tl;
+    })();
+  </script>
+</template>

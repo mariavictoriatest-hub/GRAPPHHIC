@@ -1,0 +1,96 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Archivo Black", sans-serif; }
+    #l-wrap { position: absolute; inset: 0; }
+    #l-rim { position: absolute; inset: 0; background: #fbf6ea; }
+    #l-sheet { position: absolute; inset: 0; background: #9afd7f; }
+    .l-cut { position: absolute; filter: drop-shadow(5px 9px 7px rgba(0, 40, 40, 0.28)); }
+    .l-bub { position: relative; background: #fbf6ea; color: #016c7a; font-size: 44px; line-height: 1;
+      padding: 26px 34px 30px; border-radius: 46px 46px 46px 8px; white-space: nowrap; }
+    .l-bub.r { border-radius: 46px 46px 8px 46px; background: #fffdf6; }
+    .l-bub::before { content: ""; position: absolute; inset: 9px; border-radius: inherit;
+      background: radial-gradient(circle, rgba(1, 108, 122, 0.16) 30%, transparent 33%) 0 0 / 9px 9px; }
+    .l-bub span { position: relative; }
+    #l-burst { left: 160px; top: 330px; width: 761px; }
+    #l-burst img { width: 761px; display: block; }
+    #l-zero { position: absolute; left: 0; top: 150px; width: 761px; text-align: center; color: #016c7a; font-size: 300px; line-height: 1; }
+    #l-zero-lbl { position: absolute; left: 0; top: 455px; width: 761px; text-align: center; color: #016c7a; font-size: 64px; line-height: 1; }
+    .l-strip { position: absolute; background: #016c7a; }
+  </style>
+  <div id="root" data-composition-id="leads" data-width="1080" data-height="1920">
+    <div id="l-wrap" class="clip" data-start="0" data-duration="6.6" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="l-rim"></div>
+      <div id="l-sheet">
+        <div class="l-strip" style="left: 960px; top: 300px; width: 40px; height: 360px; transform: rotate(5deg)"></div>
+        <div class="l-strip" style="left: 60px; top: 1300px; width: 44px; height: 300px; transform: rotate(-4deg); background: #00c4cc"></div>
+        <div id="l-bubs">
+          <div id="l-b1" class="l-cut" style="left: 140px; top: 330px"><div class="l-bub l-bb"><span>hola! info?</span></div></div>
+          <div id="l-b2" class="l-cut" style="left: 560px; top: 420px"><div class="l-bub r l-bb"><span>precio?</span></div></div>
+          <div id="l-b3" class="l-cut" style="left: 220px; top: 540px"><div class="l-bub l-bb"><span>dan turnos?</span></div></div>
+          <div id="l-b4" class="l-cut" style="left: 640px; top: 640px"><div class="l-bub r l-bb"><span>cuánto sale?</span></div></div>
+          <div id="l-b5" class="l-cut" style="left: 130px; top: 760px"><div class="l-bub l-bb"><span>consulta</span></div></div>
+          <div id="l-b6" class="l-cut" style="left: 480px; top: 850px"><div class="l-bub r l-bb"><span>atienden hoy?</span></div></div>
+          <div id="l-b7" class="l-cut" style="left: 300px; top: 960px"><div class="l-bub l-bb"><span>info pls</span></div></div>
+        </div>
+        <div id="l-burst" class="l-cut">
+          <div class="l-bb" style="position: relative">
+            <img src="assets/img/starburst.png" alt="" />
+            <div id="l-zero">0</div>
+            <div id="l-zero-lbl">consultas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = 6.6, FPS = 12;
+      var inner = gsap.timeline({ paused: true });
+      var bubs = ["#l-b1", "#l-b2", "#l-b3", "#l-b4", "#l-b5", "#l-b6", "#l-b7"];
+      var rots = [-6, 5, -3, 7, -5, 4, -7];
+      // leads rain in while "todos los leads que llegaban" is said
+      bubs.forEach(function (b, i) {
+        inner.fromTo(b, { y: -1400, rotation: rots[i] * 3 }, { y: 0, rotation: rots[i], duration: 0.45, ease: "back.out(1.5)" }, 1.0 + i * 0.25);
+      });
+      // "ninguno": they go grey, then drop out of the frame
+      inner.fromTo("#l-bubs", { filter: "grayscale(0) brightness(1)" }, { filter: "grayscale(1) brightness(0.86)", duration: 0.2, ease: "none" }, 2.95);
+      bubs.forEach(function (b, i) {
+        inner.to(b, { y: 2100, rotation: rots[i] * -5, duration: 0.55, ease: "power2.in" }, 3.4 + (i % 4) * 0.07);
+      });
+      // the burst slams in with the zero
+      inner.fromTo("#l-burst", { scale: 2.4, rotation: -30, opacity: 0 }, { scale: 1, rotation: -4, opacity: 1, duration: 0.35, ease: "back.out(1.6)" }, 4.1);
+      // exit: a tear runs down the sheet
+      var s = 0x2c9e7713 >>> 0;
+      function r() { s = (Math.imul(1664525, s) + 1013904223) >>> 0; return s / 4294967296; }
+      var k = []; for (var i = 0; i <= 8; i++) k.push(r() * 2 - 1);
+      function wn(v) { var f = v * 8, j = Math.min(7, Math.floor(f)), u = f - j; u = u * u * (3 - 2 * u); return k[j] + (k[j + 1] - k[j]) * u; }
+      var N = 70, edge = [];
+      for (var i = 0; i <= N; i++) { var v = i / N; edge.push({ x: v * 1080, o: wn(v) * 50 + (r() * 2 - 1) * 5 + (v - 0.5) * 120, rim: 7 + r() * 9 }); }
+      var sheet = document.getElementById("l-sheet"), rim = document.getElementById("l-rim");
+      function tearAt(y) {
+        var a = [], b = [];
+        for (var i = 0; i <= N; i++) { a.push(edge[i].x.toFixed(1) + "px " + (y + edge[i].o).toFixed(1) + "px"); b.push(edge[i].x.toFixed(1) + "px " + (y + edge[i].o - edge[i].rim).toFixed(1) + "px"); }
+        sheet.style.clipPath = "polygon(" + a.join(",") + ",1080px 2100px,0px 2100px)";
+        rim.style.clipPath = "polygon(" + b.join(",") + ",1080px 2100px,0px 2100px)";
+      }
+      var tear = { y: -200 };
+      inner.fromTo(tear, { y: -200 }, { y: 2150, duration: 0.8, ease: "power2.in", onUpdate: function () { tearAt(tear.y); } }, 5.7);
+
+      var boils = Array.prototype.slice.call(document.querySelectorAll(".l-bb"));
+      function h(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+      function paint(t) {
+        var step = Math.floor(t * FPS + 1e-6);
+        inner.seek(step / FPS);
+        tearAt(tear.y);
+        var b = Math.floor(step / 2);
+        for (var i = 0; i < boils.length; i++)
+          boils[i].style.transform = "translate(" + ((h(b * 13 + i * 7) - 0.5) * 3).toFixed(1) + "px," + ((h(b * 17 + i * 3) - 0.5) * 3).toFixed(1) + "px) rotate(" + ((h(b * 5 + i * 11) - 0.5) * 1.4).toFixed(2) + "deg)";
+      }
+      paint(0);
+      var tl = gsap.timeline({ paused: true, onUpdate: function () { paint(this.time()); } });
+      tl.to({}, { duration: D, ease: "none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["leads"] = tl;
+    })();
+  </script>
+</template>

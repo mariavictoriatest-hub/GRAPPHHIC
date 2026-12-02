@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Archivo Black", sans-serif; }
+    #k-wrap { position: absolute; inset: 0; }
+    #k-sheet { position: absolute; inset: 0; background: #016c7a; backface-visibility: hidden; }
+    #k-shade { position: absolute; inset: 0; background: #002a30; opacity: 0; }
+    .k-cut { position: absolute; filter: drop-shadow(5px 9px 7px rgba(0, 20, 20, 0.35)); }
+    .k-lbl { position: relative; background: #fbf6ea; color: #016c7a; font-size: 92px; line-height: 1; padding: 24px 40px 32px; }
+    .k-strike { position: absolute; left: -20px; right: -20px; top: 50%; height: 24px; margin-top: -10px; background: #ef5d8e;
+      transform-origin: 0% 50%; border-radius: 4px; }
+    #k-shake { left: 150px; top: 430px; width: 780px; }
+    #k-shake img { display: block; width: 780px; }
+    .k-tag { position: relative; color: #016c7a; font-size: 72px; line-height: 1; padding: 20px 34px 26px; }
+  </style>
+  <div id="root" data-composition-id="conexion" data-width="1080" data-height="1920">
+    <div id="k-wrap" class="clip" data-start="0" data-duration="12.25" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="k-sheet">
+        <div style="position: absolute; left: 80px; top: 1290px; width: 46px; height: 330px; background: #00c4cc; transform: rotate(-4deg)"></div>
+        <div id="k-a" class="k-cut" style="left: 200px; top: 450px"><div class="k-lbl k-bb">anuncios<div class="k-strike" id="k-sa"></div></div></div>
+        <div id="k-c" class="k-cut" style="left: 250px; top: 700px"><div class="k-lbl k-bb">campaña<div class="k-strike" id="k-sc"></div></div></div>
+        <div id="k-shake" class="k-cut"><div class="k-bb"><img src="assets/img/handshake.png" alt="apretón de manos" /></div></div>
+        <div id="k-m" class="k-cut" style="left: 90px; top: 330px"><div class="k-tag k-bb" style="background: #9afd7f">marketing</div></div>
+        <div id="k-v" class="k-cut" style="left: 610px; top: 960px"><div class="k-tag k-bb" style="background: #fdd3cb">ventas</div></div>
+        <div id="k-shade"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = 12.25, FPS = 12;
+      var inner = gsap.timeline({ paused: true });
+      // "no estaba en los anuncios / ni en la campaña": slapped on, then crossed out
+      inner.fromTo("#k-a", { scale: 1.8, rotation: -20, opacity: 0 }, { scale: 1, rotation: -5, opacity: 1, duration: 0.25, ease: "power4.in" }, 3.4);
+      inner.fromTo("#k-sa", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "none" }, 4.0);
+      inner.fromTo("#k-c", { scale: 1.8, rotation: 20, opacity: 0 }, { scale: 1, rotation: 4, opacity: 1, duration: 0.25, ease: "power4.in" }, 4.9);
+      inner.fromTo("#k-sc", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "none" }, 5.45);
+      // "sino": both drop out
+      inner.to("#k-a", { y: 2100, rotation: -40, duration: 0.55, ease: "power2.in" }, 6.0);
+      inner.to("#k-c", { y: 2100, rotation: 35, duration: 0.55, ease: "power2.in" }, 6.08);
+      // "en la conexión": the handshake
+      inner.fromTo("#k-shake", { scale: 0, rotation: -25, x: 300, y: 200 }, { scale: 1, rotation: -4, x: 0, y: 0, duration: 0.45, ease: "back.out(1.7)" }, 6.55);
+      // "marketing y ventas": a tag on each hand
+      inner.fromTo("#k-m", { scale: 0, rotation: -30 }, { scale: 1, rotation: -7, duration: 0.3, ease: "back.out(2.2)" }, 9.9);
+      inner.fromTo("#k-v", { scale: 0, rotation: 30 }, { scale: 1, rotation: 5, duration: 0.3, ease: "back.out(2.2)" }, 10.9);
+      // exit: the page folds up and over
+      inner.fromTo("#k-sheet", { rotationX: 0, transformPerspective: 1800 }, { rotationX: -100, duration: 0.65, ease: "power2.in", transformOrigin: "50% 0%" }, 11.55);
+      inner.fromTo("#k-shade", { opacity: 0 }, { opacity: 0.55, duration: 0.65, ease: "power2.in" }, 11.55);
+
+      var boils = Array.prototype.slice.call(document.querySelectorAll(".k-bb"));
+      function h(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+      function paint(t) {
+        var step = Math.floor(t * FPS + 1e-6);
+        inner.seek(step / FPS);
+        var b = Math.floor(step / 2);
+        for (var i = 0; i < boils.length; i++)
+          boils[i].style.transform = "translate(" + ((h(b * 13 + i * 7) - 0.5) * 3).toFixed(1) + "px," + ((h(b * 17 + i * 3) - 0.5) * 3).toFixed(1) + "px) rotate(" + ((h(b * 5 + i * 11) - 0.5) * 1.4).toFixed(2) + "deg)";
+      }
+      paint(0);
+      var tl = gsap.timeline({ paused: true, onUpdate: function () { paint(this.time()); } });
+      tl.to({}, { duration: D, ease: "none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["conexion"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,104 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Archivo Black", sans-serif; }
+    #c-wrap { position: absolute; inset: 0; }
+    #c-sheet { position: absolute; inset: 0; background: #00c4cc; }
+    .c-cut { position: absolute; filter: drop-shadow(5px 9px 7px rgba(0, 40, 40, 0.28)); }
+    .c-strip { position: absolute; background: #016c7a; }
+    /* eye chart */
+    #c-chart { left: 150px; top: 330px; width: 520px; height: 690px; }
+    #c-chart-paper { position: absolute; inset: 0; background: #fbf6ea; border-radius: 4px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; color: #016c7a; }
+    .c-row { letter-spacing: 0.18em; line-height: 1; }
+    #c-tape { position: absolute; left: 140px; top: -40px; width: 240px; }
+    /* paper eye */
+    #c-eye { left: 520px; top: 640px; width: 430px; height: 300px; }
+    #c-eye-paper { position: absolute; inset: 0; }
+    .c-eye-white { position: absolute; left: 0; top: 0; width: 430px; height: 300px; background: #fffdf6;
+      clip-path: ellipse(50% 34% at 50% 50%); }
+    .c-eye-border { position: absolute; left: -14px; top: -14px; width: 458px; height: 328px; background: #fbf6ea;
+      clip-path: ellipse(50% 36% at 50% 50%); }
+    #c-iris { position: absolute; left: 125px; top: 60px; width: 180px; height: 180px; border-radius: 50%;
+      background: #8fddf5 radial-gradient(circle, #016c7a 32%, transparent 34%) 0 0 / 11px 11px; }
+    #c-pupil { position: absolute; left: 175px; top: 110px; width: 80px; height: 80px; border-radius: 50%; background: #013a44; }
+    #c-glint { position: absolute; left: 228px; top: 112px; width: 26px; height: 26px; border-radius: 50%; background: #fffdf6; }
+    #c-lid { position: absolute; left: -14px; top: -14px; width: 458px; height: 328px; background: #9afd7f;
+      clip-path: ellipse(50% 36% at 50% 50%); transform-origin: 50% 0%; }
+    #c-star1, #c-star2 { position: absolute; width: 70px; height: 70px; background: #f9d3e6;
+      clip-path: polygon(50% 0%, 60% 38%, 100% 50%, 60% 62%, 50% 100%, 40% 62%, 0% 50%, 40% 38%); }
+  </style>
+  <div id="root" data-composition-id="clinica" data-width="1080" data-height="1920">
+    <div id="c-wrap" class="clip" data-start="0" data-duration="6.6" data-track-index="0" data-layout-allow-overflow>
+      <div id="c-sheet">
+        <div class="c-strip" style="left: 70px; top: 250px; width: 46px; height: 520px; transform: rotate(-3deg)"></div>
+        <div class="c-strip" style="left: 930px; top: 1060px; width: 40px; height: 420px; transform: rotate(4deg); background: #9afd7f"></div>
+        <div id="c-star1" style="left: 860px; top: 380px"></div>
+        <div id="c-star2" style="left: 110px; top: 1010px; width: 46px; height: 46px"></div>
+
+        <div id="c-chart" class="c-cut">
+          <div id="c-chart-b" style="position: absolute; inset: 0">
+            <div id="c-chart-paper">
+              <div class="c-row" style="font-size: 200px">E</div>
+              <div class="c-row" style="font-size: 92px">F P</div>
+              <div class="c-row" style="font-size: 64px">T O Z</div>
+              <div class="c-row" style="font-size: 44px">L P E D</div>
+              <div class="c-row" style="font-size: 30px">P E C F D</div>
+            </div>
+            <img id="c-tape" src="assets/img/tape-1.png" alt="" />
+          </div>
+        </div>
+
+        <div id="c-eye" class="c-cut">
+          <div id="c-eye-b" style="position: absolute; inset: 0">
+            <div id="c-eye-paper">
+              <div class="c-eye-border"></div>
+              <div class="c-eye-white"></div>
+              <div style="position: absolute; inset: 0; clip-path: ellipse(50% 34% at 50% 50%)">
+                <div id="c-iris"></div>
+                <div id="c-pupil"></div>
+                <div id="c-glint"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var D = 6.6, FPS = 12;
+      var inner = gsap.timeline({ paused: true });
+      // chart drops in (stop-motion), the eye pops when "oftalmológica" is said (local 3.9)
+      inner.fromTo("#c-chart", { y: -1300, rotation: 8 }, { y: 0, rotation: -4, duration: 0.7, ease: "back.out(1.4)" }, 0.5);
+      inner.fromTo("#c-eye", { scale: 0, rotation: -20 }, { scale: 1, rotation: 6, duration: 0.5, ease: "back.out(1.8)" }, 3.2);
+      // blink twice (the eye squashes shut)
+      inner.fromTo("#c-eye-paper", { scaleY: 1 }, { scaleY: 0.08, duration: 0.12, ease: "none", transformOrigin: "50% 50%" }, 4.1);
+      inner.to("#c-eye-paper", { scaleY: 1, duration: 0.14, ease: "none" }, 4.25);
+      inner.to("#c-eye-paper", { scaleY: 0.08, duration: 0.12, ease: "none" }, 4.9);
+      inner.to("#c-eye-paper", { scaleY: 1, duration: 0.14, ease: "none" }, 5.05);
+      // pupil looks around
+      inner.fromTo(["#c-pupil", "#c-glint"], { x: 0, y: 0 }, { x: -30, y: 8, duration: 0.3, ease: "power2.inOut" }, 3.8);
+      inner.to(["#c-pupil", "#c-glint"], { x: 26, y: -4, duration: 0.3, ease: "power2.inOut" }, 4.5);
+      inner.fromTo("#c-star1", { scale: 0, rotation: 0 }, { scale: 1, rotation: 45, duration: 0.4, ease: "back.out(2)" }, 1.4);
+      inner.fromTo("#c-star2", { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 3.5);
+      // exit: the sheet is lifted away from the bottom-right corner
+      inner.fromTo("#c-sheet", { x: 0, y: 0, rotation: 0, filter: "drop-shadow(0px 0px 0px rgba(0,30,30,0))" },
+        { x: -260, y: -2300, rotation: -16, filter: "drop-shadow(10px 24px 18px rgba(0,30,30,.4))", duration: 0.8, ease: "power2.in", transformOrigin: "0% 0%" }, 5.7);
+
+      var boils = ["c-chart-b", "c-eye-b"].map(function (id) { return document.getElementById(id); });
+      function h(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+      function paint(t) {
+        var step = Math.floor(t * FPS + 1e-6);
+        inner.seek(step / FPS);
+        var b = Math.floor(step / 2);
+        for (var i = 0; i < boils.length; i++)
+          boils[i].style.transform = "translate(" + ((h(b * 13 + i * 7) - 0.5) * 3).toFixed(1) + "px," + ((h(b * 17 + i * 3) - 0.5) * 3).toFixed(1) + "px) rotate(" + ((h(b * 5 + i * 11) - 0.5) * 1.4).toFixed(2) + "deg)";
+      }
+      paint(0);
+      var tl = gsap.timeline({ paused: true, onUpdate: function () { paint(this.time()); } });
+      tl.to({}, { duration: D, ease: "none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["clinica"] = tl;
+    })();
+  </script>
+</template>
