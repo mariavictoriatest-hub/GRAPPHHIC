@@ -17,7 +17,7 @@
     #a-blue { position: absolute; left: 700px; top: 330px; width: 300px; height: 300px; border-radius: 50%; background: #c3eefd; }
   </style>
   <div id="root" data-composition-id="analisis" data-width="1080" data-height="1920">
-    <div id="a-wrap" class="clip" data-start="0" data-duration="5.5" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="a-wrap" class="clip" data-start="0" data-duration="4.911" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap>
       <div id="a-sheet">
         <div id="a-blue"></div>
         <div id="a-board" class="a-cut">
@@ -33,7 +33,7 @@
   </div>
   <script>
     (function () {
-      var D = 5.5, FPS = 12;
+      var S = 1.12, D = 5.5 / S, FPS = 12;
       var inner = gsap.timeline({ paused: true });
       inner.fromTo("#a-board", { y: 500 }, { y: 0, duration: 0.5, ease: "expo.out" }, 0.9);
       inner.fromTo("#a-blue", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 1.0);
@@ -54,7 +54,7 @@
       function h(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
       function paint(t) {
         var step = Math.floor(t * FPS + 1e-6);
-        inner.seek(step / FPS);
+        inner.seek(step / FPS * S);
         var b = Math.floor(step / 2);
         for (var i = 0; i < boils.length; i++)
           boils[i].style.transform = "translate(" + ((h(b * 13 + i * 7) - 0.5) * 3).toFixed(1) + "px," + ((h(b * 17 + i * 3) - 0.5) * 3).toFixed(1) + "px) rotate(" + ((h(b * 5 + i * 11) - 0.5) * 1.4).toFixed(2) + "deg)";

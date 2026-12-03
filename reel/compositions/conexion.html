@@ -13,7 +13,7 @@
     .k-tag { position: relative; color: #016c7a; font-size: 72px; line-height: 1; padding: 20px 34px 26px; }
   </style>
   <div id="root" data-composition-id="conexion" data-width="1080" data-height="1920">
-    <div id="k-wrap" class="clip" data-start="0" data-duration="12.25" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="k-wrap" class="clip" data-start="0" data-duration="10.937" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap>
       <div id="k-sheet">
         <div style="position: absolute; left: 80px; top: 1290px; width: 46px; height: 330px; background: #00c4cc; transform: rotate(-4deg)"></div>
         <div id="k-a" class="k-cut" style="left: 200px; top: 450px"><div class="k-lbl k-bb">anuncios<div class="k-strike" id="k-sa"></div></div></div>
@@ -27,7 +27,7 @@
   </div>
   <script>
     (function () {
-      var D = 12.25, FPS = 12;
+      var S = 1.12, D = 12.25 / S, FPS = 12;
       var inner = gsap.timeline({ paused: true });
       // "no estaba en los anuncios / ni en la campaña": slapped on, then crossed out
       inner.fromTo("#k-a", { scale: 1.8, rotation: -20, opacity: 0 }, { scale: 1, rotation: -5, opacity: 1, duration: 0.25, ease: "power4.in" }, 3.4);
@@ -50,7 +50,7 @@
       function h(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
       function paint(t) {
         var step = Math.floor(t * FPS + 1e-6);
-        inner.seek(step / FPS);
+        inner.seek(step / FPS * S);
         var b = Math.floor(step / 2);
         for (var i = 0; i < boils.length; i++)
           boils[i].style.transform = "translate(" + ((h(b * 13 + i * 7) - 0.5) * 3).toFixed(1) + "px," + ((h(b * 17 + i * 3) - 0.5) * 3).toFixed(1) + "px) rotate(" + ((h(b * 5 + i * 11) - 0.5) * 1.4).toFixed(2) + "deg)";

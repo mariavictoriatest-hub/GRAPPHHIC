@@ -50,64 +50,62 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="65.4"
+      data-duration="58.393"
       data-width="1080"
       data-height="1920"
     >
       <!-- Scenes: later scenes sit underneath, each exit (tear, peel, slide, toss, fold) reveals the next -->
       <div id="placa" data-composition-id="placa" data-composition-src="compositions/placa.html"
-        data-start="0" data-duration="5.3" data-track-index="1" data-track-kind="graphics"
+        data-start="0" data-duration="4.732" data-track-index="1" data-track-kind="graphics"
         data-width="1080" data-height="1920" style="z-index: 90"></div>
       <div id="clinica" data-composition-id="clinica" data-composition-src="compositions/clinica.html"
-        data-start="4.3" data-duration="6.6" data-track-index="2" data-track-kind="graphics"
+        data-start="3.839" data-duration="5.893" data-track-index="2" data-track-kind="graphics"
         data-width="1080" data-height="1920" style="z-index: 80"></div>
       <div id="leads" data-composition-id="leads" data-composition-src="compositions/leads.html"
-        data-start="9.8" data-duration="6.6" data-track-index="1" data-track-kind="graphics"
+        data-start="8.75" data-duration="5.893" data-track-index="1" data-track-kind="graphics"
         data-width="1080" data-height="1920" style="z-index: 70"></div>
       <div id="analisis" data-composition-id="analisis" data-composition-src="compositions/analisis.html"
-        data-start="15.4" data-duration="5.5" data-track-index="2" data-track-kind="graphics"
+        data-start="13.75" data-duration="4.911" data-track-index="2" data-track-kind="graphics"
         data-width="1080" data-height="1920" style="z-index: 60"></div>
       <div id="sinsistema" data-composition-id="sinsistema" data-composition-src="compositions/sinsistema.html"
-        data-start="20.1" data-duration="10.9" data-track-index="1" data-track-kind="graphics"
+        data-start="17.946" data-duration="9.732" data-track-index="1" data-track-kind="graphics"
         data-width="1080" data-height="1920" style="z-index: 50"></div>
       <div id="sistema" data-composition-id="sistema" data-composition-src="compositions/sistema.html"
-        data-start="30.0" data-duration="12.8" data-track-index="2" data-track-kind="graphics"
+        data-start="26.786" data-duration="11.429" data-track-index="2" data-track-kind="graphics"
         data-width="1080" data-height="1920" style="z-index: 40"></div>
       <div id="conexion" data-composition-id="conexion" data-composition-src="compositions/conexion.html"
-        data-start="41.8" data-duration="12.25" data-track-index="1" data-track-kind="graphics"
+        data-start="37.321" data-duration="10.937" data-track-index="1" data-track-kind="graphics"
         data-width="1080" data-height="1920" style="z-index: 30"></div>
       <div id="final" data-composition-id="final" data-composition-src="compositions/final.html"
-        data-start="53.1" data-duration="12.3" data-track-index="2" data-track-kind="graphics"
+        data-start="47.411" data-duration="10.982" data-track-index="2" data-track-kind="graphics"
         data-width="1080" data-height="1920" style="z-index: 20"></div>
 
       <!-- Captions -->
       <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html"
-        data-start="4.3" data-duration="58.6" data-track-index="3" data-track-kind="captions"
+        data-start="3.839" data-duration="52.321" data-track-index="3" data-track-kind="captions"
         data-width="1080" data-height="1920" style="z-index: 200"></div>
 
       <!-- Fabric texture from the placa, over everything -->
       <img id="fabric" class="clip" src="assets/img/fabric.png" alt=""
-        data-start="0" data-duration="65.4" data-track-index="4" data-layout-ignore />
+        data-start="0" data-duration="58.393" data-track-index="4" data-layout-ignore />
 
       <!-- Voice over -->
-      <audio id="vo1" class="clip" src="assets/voice/vo1.m4a" data-start="0" data-media-start="1.2"
-        data-duration="4.3" data-track-index="10" data-volume="1"></audio>
-      <audio id="vo2" class="clip" src="assets/voice/vo2.m4a" data-start="3.7"
-        data-duration="58.93" data-track-index="11" data-volume="1"></audio>
+      <audio id="vo1" class="clip" src="assets/voice/vo1_fx.wav" data-start="0" data-duration="3.89" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo2" class="clip" src="assets/voice/vo2_fx.wav" data-start="3.304" data-duration="52.6" data-track-index="11" data-volume="1"></audio>
 
       <!-- Paper sound effects -->
-      <audio id="sfx-rip1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="4.45" data-duration="1" data-track-index="12" data-volume="0.55"></audio>
-      <audio id="sfx-peel" class="clip" src="assets/sfx/whoosh.mp3" data-start="10.0" data-duration="1.2" data-track-index="12" data-volume="0.4"></audio>
-      <audio id="sfx-pop1" class="clip" src="assets/sfx/pop.mp3" data-start="13.95" data-duration="0.8" data-track-index="12" data-volume="0.6"></audio>
-      <audio id="sfx-rip2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="15.5" data-duration="1" data-track-index="12" data-volume="0.5"></audio>
-      <audio id="sfx-slide" class="clip" src="assets/sfx/whoosh.mp3" data-start="20.2" data-duration="1.2" data-track-index="12" data-volume="0.4"></audio>
-      <audio id="sfx-stamp" class="clip" src="assets/sfx/pop.mp3" data-start="25.45" data-duration="0.8" data-track-index="12" data-volume="0.6"></audio>
-      <audio id="sfx-toss" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="30.15" data-duration="1" data-track-index="12" data-volume="0.5"></audio>
-      <audio id="sfx-clip" class="clip" src="assets/sfx/click-soft.mp3" data-start="33.55" data-duration="0.6" data-track-index="12" data-volume="0.7"></audio>
-      <audio id="sfx-rip3" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="41.9" data-duration="1" data-track-index="12" data-volume="0.5"></audio>
-      <audio id="sfx-shake" class="clip" src="assets/sfx/pop.mp3" data-start="48.6" data-duration="0.8" data-track-index="12" data-volume="0.55"></audio>
-      <audio id="sfx-fold" class="clip" src="assets/sfx/whoosh.mp3" data-start="53.35" data-duration="1.2" data-track-index="12" data-volume="0.4"></audio>
-      <audio id="sfx-five" class="clip" src="assets/sfx/pop.mp3" data-start="59.6" data-duration="0.8" data-track-index="12" data-volume="0.6"></audio>
+      <audio id="sfx-rip1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="3.973" data-duration="0.893" data-track-index="12" data-volume="0.55"></audio>
+      <audio id="sfx-peel" class="clip" src="assets/sfx/whoosh.mp3" data-start="8.929" data-duration="1.071" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="sfx-pop1" class="clip" src="assets/sfx/pop.mp3" data-start="12.455" data-duration="0.714" data-track-index="12" data-volume="0.6"></audio>
+      <audio id="sfx-rip2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="13.839" data-duration="0.893" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="sfx-slide" class="clip" src="assets/sfx/whoosh.mp3" data-start="18.036" data-duration="1.071" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="sfx-stamp" class="clip" src="assets/sfx/pop.mp3" data-start="22.723" data-duration="0.714" data-track-index="12" data-volume="0.6"></audio>
+      <audio id="sfx-toss" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="26.92" data-duration="0.893" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="sfx-clip" class="clip" src="assets/sfx/click-soft.mp3" data-start="29.955" data-duration="0.536" data-track-index="12" data-volume="0.7"></audio>
+      <audio id="sfx-rip3" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="37.411" data-duration="0.893" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="sfx-shake" class="clip" src="assets/sfx/pop.mp3" data-start="43.393" data-duration="0.714" data-track-index="12" data-volume="0.55"></audio>
+      <audio id="sfx-fold" class="clip" src="assets/sfx/whoosh.mp3" data-start="47.634" data-duration="1.071" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="sfx-five" class="clip" src="assets/sfx/pop.mp3" data-start="53.214" data-duration="0.714" data-track-index="12" data-volume="0.6"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};

@@ -1,0 +1,687 @@
+[
+{
+"text": "En",
+"start": 3.839,
+"end": 3.893
+},
+{
+"text": "el",
+"start": 3.893,
+"end": 3.946
+},
+{
+"text": "año",
+"start": 3.946,
+"end": 4.0
+},
+{
+"text": "pasado,",
+"start": 4.0,
+"end": 4.491
+},
+{
+"text": "trabajando",
+"start": 4.491,
+"end": 5.147
+},
+{
+"text": "con",
+"start": 5.147,
+"end": 5.375
+},
+{
+"text": "la",
+"start": 5.375,
+"end": 5.549
+},
+{
+"text": "pauta",
+"start": 5.549,
+"end": 5.982
+},
+{
+"text": "de",
+"start": 5.982,
+"end": 6.371
+},
+{
+"text": "una",
+"start": 6.371,
+"end": 6.656
+},
+{
+"text": "clínica",
+"start": 6.656,
+"end": 7.362
+},
+{
+"text": "oftalmológica,",
+"start": 7.362,
+"end": 8.165
+},
+{
+"text": "descubrimos",
+"start": 8.25,
+"end": 9.054
+},
+{
+"text": "que",
+"start": 9.214,
+"end": 9.607
+},
+{
+"text": "de",
+"start": 9.607,
+"end": 9.737
+},
+{
+"text": "todos",
+"start": 9.737,
+"end": 10.04
+},
+{
+"text": "los",
+"start": 10.04,
+"end": 10.237
+},
+{
+"text": "leads",
+"start": 10.237,
+"end": 10.567
+},
+{
+"text": "que",
+"start": 10.567,
+"end": 10.835
+},
+{
+"text": "llegaban",
+"start": 10.835,
+"end": 11.33
+},
+{
+"text": "ninguno",
+"start": 11.33,
+"end": 11.79
+},
+{
+"text": "se",
+"start": 11.79,
+"end": 11.911
+},
+{
+"text": "convertía",
+"start": 11.911,
+"end": 12.531
+},
+{
+"text": "en",
+"start": 12.531,
+"end": 12.665
+},
+{
+"text": "consultas.",
+"start": 12.665,
+"end": 13.469
+},
+{
+"text": "Entonces",
+"start": 14.786,
+"end": 15.179
+},
+{
+"text": "analizamos",
+"start": 15.179,
+"end": 15.732
+},
+{
+"text": "en",
+"start": 15.732,
+"end": 15.92
+},
+{
+"text": "profundidad",
+"start": 15.92,
+"end": 16.455
+},
+{
+"text": "qué",
+"start": 16.455,
+"end": 16.67
+},
+{
+"text": "es",
+"start": 16.67,
+"end": 16.723
+},
+{
+"text": "lo",
+"start": 16.723,
+"end": 16.83
+},
+{
+"text": "que",
+"start": 16.83,
+"end": 16.991
+},
+{
+"text": "estaba",
+"start": 16.991,
+"end": 17.321
+},
+{
+"text": "pasando.",
+"start": 17.321,
+"end": 18.125
+},
+{
+"text": "y",
+"start": 18.277,
+"end": 18.33
+},
+{
+"text": "descubrimos",
+"start": 18.33,
+"end": 18.991
+},
+{
+"text": "que",
+"start": 18.991,
+"end": 19.205
+},
+{
+"text": "el",
+"start": 19.205,
+"end": 19.321
+},
+{
+"text": "equipo",
+"start": 19.321,
+"end": 19.714
+},
+{
+"text": "de",
+"start": 19.714,
+"end": 19.848
+},
+{
+"text": "ventas",
+"start": 19.848,
+"end": 20.366
+},
+{
+"text": "que",
+"start": 20.366,
+"end": 20.455
+},
+{
+"text": "respondía",
+"start": 20.455,
+"end": 20.964
+},
+{
+"text": "a",
+"start": 20.964,
+"end": 21.098
+},
+{
+"text": "esas",
+"start": 21.098,
+"end": 21.429
+},
+{
+"text": "consultas",
+"start": 21.429,
+"end": 22.232
+},
+{
+"text": "no",
+"start": 22.232,
+"end": 22.286
+},
+{
+"text": "tenía",
+"start": 22.286,
+"end": 22.562
+},
+{
+"text": "ningún",
+"start": 22.562,
+"end": 22.92
+},
+{
+"text": "sistema",
+"start": 22.92,
+"end": 23.411
+},
+{
+"text": "para",
+"start": 23.411,
+"end": 23.598
+},
+{
+"text": "registrar",
+"start": 23.598,
+"end": 24.179
+},
+{
+"text": "qué",
+"start": 24.179,
+"end": 24.545
+},
+{
+"text": "pasaba,",
+"start": 24.545,
+"end": 25.277
+},
+{
+"text": "después",
+"start": 25.277,
+"end": 25.643
+},
+{
+"text": "que",
+"start": 25.643,
+"end": 25.915
+},
+{
+"text": "alguien",
+"start": 25.915,
+"end": 26.187
+},
+{
+"text": "preguntaba.",
+"start": 26.187,
+"end": 26.991
+},
+{
+"text": "Ahí",
+"start": 27.857,
+"end": 28.134
+},
+{
+"text": "fue",
+"start": 28.134,
+"end": 28.268
+},
+{
+"text": "que",
+"start": 28.268,
+"end": 28.518
+},
+{
+"text": "con",
+"start": 28.518,
+"end": 28.768
+},
+{
+"text": "Nati",
+"start": 28.768,
+"end": 29.098
+},
+{
+"text": "creamos",
+"start": 29.098,
+"end": 29.679
+},
+{
+"text": "un",
+"start": 29.679,
+"end": 29.92
+},
+{
+"text": "sistema",
+"start": 29.92,
+"end": 30.446
+},
+{
+"text": "y",
+"start": 30.446,
+"end": 30.536
+},
+{
+"text": "capacitamos",
+"start": 30.536,
+"end": 31.277
+},
+{
+"text": "al",
+"start": 31.277,
+"end": 31.812
+},
+{
+"text": "equipo",
+"start": 31.812,
+"end": 32.411
+},
+{
+"text": "para",
+"start": 32.411,
+"end": 32.687
+},
+{
+"text": "que",
+"start": 32.687,
+"end": 32.786
+},
+{
+"text": "puedan",
+"start": 32.786,
+"end": 33.312
+},
+{
+"text": "llevar",
+"start": 33.312,
+"end": 33.589
+},
+{
+"text": "un",
+"start": 33.589,
+"end": 33.723
+},
+{
+"text": "registro",
+"start": 33.723,
+"end": 34.286
+},
+{
+"text": "y",
+"start": 34.286,
+"end": 34.473
+},
+{
+"text": "aprendan",
+"start": 34.473,
+"end": 34.911
+},
+{
+"text": "a",
+"start": 34.911,
+"end": 34.964
+},
+{
+"text": "hacerle",
+"start": 34.964,
+"end": 35.366
+},
+{
+"text": "seguimiento",
+"start": 35.366,
+"end": 35.946
+},
+{
+"text": "a",
+"start": 35.946,
+"end": 36.366
+},
+{
+"text": "cada",
+"start": 36.366,
+"end": 36.482
+},
+{
+"text": "lead",
+"start": 36.482,
+"end": 36.786
+},
+{
+"text": "que",
+"start": 36.786,
+"end": 37.027
+},
+{
+"text": "llegaba.",
+"start": 37.027,
+"end": 37.83
+},
+{
+"text": "Ahí",
+"start": 38.304,
+"end": 38.464
+},
+{
+"text": "nos",
+"start": 38.464,
+"end": 38.625
+},
+{
+"text": "dimos",
+"start": 38.625,
+"end": 38.893
+},
+{
+"text": "cuenta",
+"start": 38.893,
+"end": 39.277
+},
+{
+"text": "de",
+"start": 39.277,
+"end": 39.33
+},
+{
+"text": "que",
+"start": 39.33,
+"end": 39.509
+},
+{
+"text": "el",
+"start": 39.509,
+"end": 39.598
+},
+{
+"text": "problema",
+"start": 39.598,
+"end": 40.089
+},
+{
+"text": "no",
+"start": 40.089,
+"end": 40.187
+},
+{
+"text": "estaba en",
+"start": 40.187,
+"end": 40.482
+},
+{
+"text": "los",
+"start": 40.482,
+"end": 40.616
+},
+{
+"text": "anuncios",
+"start": 40.616,
+"end": 40.982
+},
+{
+"text": "ni",
+"start": 40.982,
+"end": 41.786
+},
+{
+"text": "en",
+"start": 41.875,
+"end": 41.929
+},
+{
+"text": "la",
+"start": 41.929,
+"end": 41.982
+},
+{
+"text": "campaña,",
+"start": 41.982,
+"end": 42.652
+},
+{
+"text": "sino",
+"start": 42.652,
+"end": 43.062
+},
+{
+"text": "en",
+"start": 43.062,
+"end": 43.17
+},
+{
+"text": "la",
+"start": 43.17,
+"end": 43.366
+},
+{
+"text": "conexión",
+"start": 43.366,
+"end": 44.098
+},
+{
+"text": "que",
+"start": 44.098,
+"end": 44.295
+},
+{
+"text": "había",
+"start": 44.295,
+"end": 44.732
+},
+{
+"text": "entre",
+"start": 44.732,
+"end": 45.17
+},
+{
+"text": "la",
+"start": 45.17,
+"end": 45.339
+},
+{
+"text": "estrategia",
+"start": 45.339,
+"end": 46.143
+},
+{
+"text": "de",
+"start": 46.205,
+"end": 46.375
+},
+{
+"text": "marketing",
+"start": 46.375,
+"end": 47.179
+},
+{
+"text": "y",
+"start": 47.179,
+"end": 47.241
+},
+{
+"text": "ventas.",
+"start": 47.241,
+"end": 48.045
+},
+{
+"text": "Generar",
+"start": 48.179,
+"end": 48.643
+},
+{
+"text": "consultas",
+"start": 48.643,
+"end": 49.321
+},
+{
+"text": "es",
+"start": 49.321,
+"end": 49.455
+},
+{
+"text": "muy",
+"start": 49.455,
+"end": 49.67
+},
+{
+"text": "importante,",
+"start": 49.67,
+"end": 50.473
+},
+{
+"text": "pero",
+"start": 50.571,
+"end": 50.893
+},
+{
+"text": "saber",
+"start": 50.893,
+"end": 51.241
+},
+{
+"text": "cuántas",
+"start": 51.241,
+"end": 51.777
+},
+{
+"text": "se",
+"start": 51.777,
+"end": 52.009
+},
+{
+"text": "convierten",
+"start": 52.009,
+"end": 52.643
+},
+{
+"text": "en",
+"start": 52.643,
+"end": 53.232
+},
+{
+"text": "clientes",
+"start": 53.232,
+"end": 53.482
+},
+{
+"text": "es",
+"start": 53.482,
+"end": 53.536
+},
+{
+"text": "lo",
+"start": 53.536,
+"end": 53.589
+},
+{
+"text": "que",
+"start": 53.589,
+"end": 53.643
+},
+{
+"text": "realmente",
+"start": 53.643,
+"end": 54.125
+},
+{
+"text": "te",
+"start": 54.125,
+"end": 54.67
+},
+{
+"text": "permite",
+"start": 54.67,
+"end": 54.768
+},
+{
+"text": "mejorar",
+"start": 54.768,
+"end": 55.268
+},
+{
+"text": "tu",
+"start": 55.268,
+"end": 55.42
+},
+{
+"text": "negocio.",
+"start": 55.42,
+"end": 55.955
+}
+]

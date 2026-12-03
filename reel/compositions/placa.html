@@ -1,36 +1,78 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; }
-    .pl-img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
     .pl-piece { position: absolute; inset: 0; }
     .pl-rim { position: absolute; inset: 0; background: #fbf6ea; }
     .pl-clip { position: absolute; inset: 0; }
+    .pl-stack { position: absolute; inset: 0; background: #00c4cc; overflow: hidden; }
+    .pl-stars { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .pl-cone { position: absolute; inset: 0; background: #9afd7f; }
+    .pl-text { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+      -webkit-mask-image: url(assets/img/placa-text-mask.png); mask-image: url(assets/img/placa-text-mask.png);
+      -webkit-mask-size: 1080px 1920px; mask-size: 1080px 1920px; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+    .pl-text-out { background: #9afd7f; }
+    .pl-text-in { background: #016c7a; }
+    .pl-lamp { position: absolute; left: 310px; top: 0px; width: 465px; transform-origin: 230px 0px; }
+    .pl-lamp img { display: block; width: 465px; }
+    .pl-lamp-cord { position: absolute; left: 228px; top: -400px; width: 5px; height: 410px; background: #f4f1ea; }
     #pl-dim { position: absolute; inset: 0; background: #013a44; opacity: 0; mix-blend-mode: multiply; }
   </style>
   <div id="root" data-composition-id="placa" data-width="1080" data-height="1920">
-    <div id="pl-stage" data-hold class="clip" data-start="0" data-duration="5.3" data-track-index="0" data-layout-allow-overflow>
+    <div id="pl-stage" class="clip" data-start="0" data-duration="4.732" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap>
       <div id="pl-L" class="pl-piece">
         <div id="pl-L-rim" class="pl-rim"></div>
-        <div id="pl-L-clip" class="pl-clip"><img class="pl-img" src="assets/img/placa.jpg" alt="" /></div>
+        <div id="pl-L-clip" class="pl-clip"></div>
       </div>
       <div id="pl-R" class="pl-piece">
         <div id="pl-R-rim" class="pl-rim"></div>
-        <div id="pl-R-clip" class="pl-clip"><img class="pl-img" src="assets/img/placa.jpg" alt="" /></div>
+        <div id="pl-R-clip" class="pl-clip"></div>
       </div>
-      <div id="pl-full" class="pl-piece"><img class="pl-img" src="assets/img/placa.jpg" alt="Tus anuncios generan clientes o solamente consultas?" /></div>
+      <div id="pl-full" class="pl-piece">
+        <div class="pl-stack">
+          <img class="pl-stars" src="assets/img/placa-stars.png" alt="" />
+          <div class="pl-cone"></div>
+          <div class="pl-text pl-text-out"></div>
+          <div class="pl-text pl-text-in" aria-label="Tus anuncios generan clientes o solamente consultas?"></div>
+          <div class="pl-lamp"><div class="pl-lamp-cord"></div><img src="assets/img/lamp.png" alt="lámpara" /></div>
+        </div>
+      </div>
       <div id="pl-dim"></div>
     </div>
   </div>
   <script>
     (function () {
-      var D = 5.3, FPS = 12;
+      var S = 1.12, D = 5.3 / S, FPS = 12;
+      // the same placa stack in the two torn halves
+      var stack = document.querySelector("#pl-full .pl-stack");
+      document.getElementById("pl-L-clip").appendChild(stack.cloneNode(true));
+      document.getElementById("pl-R-clip").appendChild(stack.cloneNode(true));
+      var cones = Array.prototype.slice.call(document.querySelectorAll("#root .pl-cone, #root .pl-text-in"));
+      var lamps = Array.prototype.slice.call(document.querySelectorAll("#root .pl-lamp"));
+
+      // light cone at rest (matches the original placa), extended well past the frame
+      var PX = 540, PY = 0;
+      var CONE = [[442, 330], [646, 330], [1110, 2700], [-22, 2700]];
+      function swing(t) {
+        // pendulum from the cord: two full swings, crossing the centre when the rip starts (t = 4.4)
+        return 12 * Math.sin((2 * Math.PI * t) / 2.2);
+      }
+      function setAngle(deg) {
+        var r = (deg * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
+        var pts = CONE.map(function (p) {
+          var dx = p[0] - PX, dy = p[1] - PY;
+          return (PX + dx * c - dy * s).toFixed(1) + "px " + (PY + dx * s + dy * c).toFixed(1) + "px";
+        }).join(",");
+        for (var i = 0; i < cones.length; i++) cones[i].style.clipPath = "polygon(" + pts + ")";
+        for (var j = 0; j < lamps.length; j++) lamps[j].style.transform = "rotate(" + deg.toFixed(3) + "deg)";
+      }
+
       // deterministic torn edge (vertical, around x = 540)
-      var s = 0x51ab3c7d >>> 0;
-      function r() { s = (Math.imul(1664525, s) + 1013904223) >>> 0; return s / 4294967296; }
-      var k = []; for (var i = 0; i <= 8; i++) k.push(r() * 2 - 1);
+      var sd = 0x51ab3c7d >>> 0;
+      function rnd() { sd = (Math.imul(1664525, sd) + 1013904223) >>> 0; return sd / 4294967296; }
+      var k = []; for (var i = 0; i <= 8; i++) k.push(rnd() * 2 - 1);
       function wn(v) { var f = v * 8, j = Math.min(7, Math.floor(f)), u = f - j; u = u * u * (3 - 2 * u); return k[j] + (k[j + 1] - k[j]) * u; }
       var N = 90, edge = [];
-      for (var i = 0; i <= N; i++) { var v = i / N; edge.push({ y: v * 1920, x: 540 + wn(v) * 46 + (r() * 2 - 1) * 5 + (v - 0.5) * 40, rim: 7 + r() * 9 }); }
+      for (var i = 0; i <= N; i++) { var v = i / N; edge.push({ y: v * 1920, x: 540 + wn(v) * 46 + (rnd() * 2 - 1) * 5 + (v - 0.5) * 40, rim: 7 + rnd() * 9 }); }
       function poly(side, rimMul) {
         var pts = [];
         if (side === "L") { pts.push("0px 0px"); for (var i = 0; i <= N; i++) pts.push((edge[i].x + edge[i].rim * rimMul).toFixed(1) + "px " + edge[i].y.toFixed(1) + "px"); pts.push("0px 1920px"); }
@@ -57,13 +99,10 @@
       inner.to("#pl-L", { x: -900, y: 120, rotation: -14, duration: 0.6, ease: "power2.in" }, 4.65);
       inner.to("#pl-R", { x: 920, y: -80, rotation: 12, duration: 0.6, ease: "power2.in" }, 4.65);
 
-      var board = document.getElementById("pl-full");
-      function h(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
       function paint(t) {
-        var step = Math.floor(t * FPS + 1e-6);
-        inner.seek(step / FPS);
-        var b = Math.floor(step / 2);
-        board.style.transform = "translate(" + ((h(b * 13) - 0.5) * 2).toFixed(1) + "px," + ((h(b * 17) - 0.5) * 2).toFixed(1) + "px)";
+        var ts = t * S; // scene time, sped up with the voice
+        setAngle(swing(ts)); // the swing runs smooth, every frame
+        inner.seek(Math.floor(ts * FPS + 1e-6) / FPS); // the paper rip runs in stop-motion steps
       }
       paint(0);
       var tl = gsap.timeline({ paused: true, onUpdate: function () { paint(this.time()); } });

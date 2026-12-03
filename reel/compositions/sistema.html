@@ -22,7 +22,7 @@
     #y-bulb { left: 800px; top: 300px; width: 220px; }
   </style>
   <div id="root" data-composition-id="sistema" data-width="1080" data-height="1920">
-    <div id="y-wrap" class="clip" data-start="0" data-duration="12.8" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="y-wrap" class="clip" data-start="0" data-duration="11.429" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap>
       <div id="y-rim"></div>
       <div id="y-sheet">
         <div id="y-list" class="y-cut">
@@ -44,7 +44,7 @@
   </div>
   <script>
     (function () {
-      var D = 12.8, FPS = 12;
+      var S = 1.12, D = 12.8 / S, FPS = 12;
       var inner = gsap.timeline({ paused: true });
       // "creamos un sistema": the checklist arrives, the clip snaps on
       inner.fromTo("#y-list", { x: 1100, rotation: 12 }, { x: 0, rotation: -3, duration: 0.6, ease: "expo.out" }, 2.4);
@@ -86,7 +86,7 @@
       function h(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
       function paint(t) {
         var step = Math.floor(t * FPS + 1e-6);
-        inner.seek(step / FPS);
+        inner.seek(step / FPS * S);
         tearAt(tear.x);
         var b = Math.floor(step / 2);
         for (var i = 0; i < boils.length; i++)

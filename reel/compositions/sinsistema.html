@@ -17,11 +17,11 @@
     .s-strip { position: absolute; background: #9afd7f; }
   </style>
   <div id="root" data-composition-id="sinsistema" data-width="1080" data-height="1920">
-    <div id="s-wrap" class="clip" data-start="0" data-duration="10.9" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="s-wrap" class="clip" data-start="0" data-duration="9.732" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap>
       <div id="s-sheet">
         <div class="s-strip" style="left: 60px; top: 1280px; width: 520px; height: 46px; transform: rotate(-3deg)"></div>
         <div class="s-strip" style="left: 980px; top: 260px; width: 42px; height: 380px; transform: rotate(4deg); background: #016c7a"></div>
-        <div id="s-hand" class="s-cut"><div class="s-bb"><img src="assets/img/paper-hand.png" alt="mano con una hoja en blanco" /></div></div>
+        <div id="s-hand" class="s-cut" data-layout-allow-occlusion><div class="s-bb"><img src="assets/img/paper-hand.png" alt="mano con una hoja en blanco" /></div></div>
         <div id="s-r1" class="s-cut" style="left: 560px; top: 360px"><div class="s-bub s-bb">hola! te paso info</div></div>
         <div id="s-r2" class="s-cut" style="left: 640px; top: 480px"><div class="s-bub s-bb">sí, hay turnos</div></div>
         <div id="s-r3" class="s-cut" style="left: 700px; top: 870px"><div class="s-bub s-bb">te llamo?</div></div>
@@ -32,7 +32,7 @@
   </div>
   <script>
     (function () {
-      var D = 10.9, FPS = 12;
+      var S = 1.12, D = 10.9 / S, FPS = 12;
       var inner = gsap.timeline({ paused: true });
       // the sales team: a hand rises holding a blank sheet
       inner.fromTo("#s-hand", { y: 1300, rotation: 10 }, { y: 0, rotation: -3, duration: 0.6, ease: "expo.out" }, 1.4);
@@ -58,7 +58,7 @@
       function h(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
       function paint(t) {
         var step = Math.floor(t * FPS + 1e-6);
-        inner.seek(step / FPS);
+        inner.seek(step / FPS * S);
         var b = Math.floor(step / 2);
         for (var i = 0; i < boils.length; i++)
           boils[i].style.transform = "translate(" + ((h(b * 13 + i * 7) - 0.5) * 3).toFixed(1) + "px," + ((h(b * 17 + i * 3) - 0.5) * 3).toFixed(1) + "px) rotate(" + ((h(b * 5 + i * 11) - 0.5) * 1.4).toFixed(2) + "deg)";

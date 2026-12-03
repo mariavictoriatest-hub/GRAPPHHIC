@@ -28,7 +28,7 @@
       clip-path: polygon(50% 0%, 60% 38%, 100% 50%, 60% 62%, 50% 100%, 40% 62%, 0% 50%, 40% 38%); }
   </style>
   <div id="root" data-composition-id="clinica" data-width="1080" data-height="1920">
-    <div id="c-wrap" class="clip" data-start="0" data-duration="6.6" data-track-index="0" data-layout-allow-overflow>
+    <div id="c-wrap" class="clip" data-start="0" data-duration="5.893" data-track-index="0" data-layout-allow-overflow>
       <div id="c-sheet">
         <div class="c-strip" style="left: 70px; top: 250px; width: 46px; height: 520px; transform: rotate(-3deg)"></div>
         <div class="c-strip" style="left: 930px; top: 1060px; width: 40px; height: 420px; transform: rotate(4deg); background: #9afd7f"></div>
@@ -66,7 +66,7 @@
   </div>
   <script>
     (function () {
-      var D = 6.6, FPS = 12;
+      var S = 1.12, D = 6.6 / S, FPS = 12;
       var inner = gsap.timeline({ paused: true });
       // chart drops in (stop-motion), the eye pops when "oftalmológica" is said (local 3.9)
       inner.fromTo("#c-chart", { y: -1300, rotation: 8 }, { y: 0, rotation: -4, duration: 0.7, ease: "back.out(1.4)" }, 0.5);
@@ -89,7 +89,7 @@
       function h(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
       function paint(t) {
         var step = Math.floor(t * FPS + 1e-6);
-        inner.seek(step / FPS);
+        inner.seek(step / FPS * S);
         var b = Math.floor(step / 2);
         for (var i = 0; i < boils.length; i++)
           boils[i].style.transform = "translate(" + ((h(b * 13 + i * 7) - 0.5) * 3).toFixed(1) + "px," + ((h(b * 17 + i * 3) - 0.5) * 3).toFixed(1) + "px) rotate(" + ((h(b * 5 + i * 11) - 0.5) * 1.4).toFixed(2) + "deg)";
