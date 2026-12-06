@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Jakarta"; src: url("assets/fonts/plus-jakarta-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Jakarta"; src: url("assets/fonts/plus-jakarta-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+      @font-face { font-family: "Jakarta"; src: url("assets/fonts/plus-jakarta-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+      @font-face { font-family: "Jakarta"; src: url("assets/fonts/plus-jakarta-sans-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+      @font-face { font-family: "ArchivoW"; src: url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+      :root { --line: #5a5d5a; --pink: #ee8ad3; --pink-soft: #f3a6dd; --bar: #eeb6db; --panel: #fff3fc; --win: #fafcfe; --ink: #3f403f; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1350px; overflow: hidden; background: #000; }
+      #root { width: 100%; height: 100%; position: relative; overflow: hidden; background: #000; }
+      #scene { position: absolute; inset: 0; overflow: hidden; }
+      .layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+      .bg { width: 1080px; height: 1350px; }
+
+      #win { position: absolute; left: 100px; top: 300px; width: 880px; height: 860px; background: var(--win);
+             border: 3px solid var(--line); border-radius: 12px; overflow: hidden; z-index: 20;
+             filter: drop-shadow(0 18px 30px rgba(0,0,0,.28)); transform-origin: 50% 50%; }
+      .bar { height: 100px; background: var(--bar); border-bottom: 3px solid var(--line); position: relative; }
+      .bar .title { position: absolute; left: 46px; top: 30px; font: 400 34px/1 "Jakarta", sans-serif; color: #4a4a4a; }
+      .btns { position: absolute; right: 26px; top: 20px; display: flex; gap: 20px; }
+      .b { width: 60px; height: 60px; border: 3px solid var(--line); border-radius: 6px; background: var(--win); position: relative; }
+      .b.min::after { content: ""; position: absolute; left: 13px; right: 13px; bottom: 14px; height: 3px; background: var(--line); }
+      .b.max::after { content: ""; position: absolute; left: 15px; top: 14px; width: 24px; height: 18px; border: 3px solid var(--line); border-radius: 3px; }
+      .b.cls::before, .b.cls::after { content: ""; position: absolute; left: 12px; top: 26px; width: 30px; height: 3px; background: var(--line); transform: rotate(45deg); }
+      .b.cls::after { transform: rotate(-45deg); }
+
+      .panel { position: absolute; left: 32px; right: 32px; top: 130px; bottom: 32px; background: var(--panel);
+               border: 2.5px solid var(--line); border-radius: 6px; overflow: hidden; }
+      h1 { position: absolute; left: 0; right: 0; top: 62px; text-align: center; font-family: "ArchivoW", sans-serif;
+           font-weight: 800; font-stretch: 118%; font-size: 45px; letter-spacing: .01em; color: var(--pink); white-space: nowrap; }
+      h1 .ch { opacity: 0; }
+      #caret { display: inline-block; width: 5px; height: 44px; background: var(--pink); vertical-align: -6px; margin-left: 4px; }
+      .lead { position: absolute; left: 60px; right: 60px; top: 148px; text-align: center; font: 400 32px/1.35 "Jakarta", sans-serif; color: var(--pink); }
+      .rows { position: absolute; left: 0; right: 0; top: 282px; }
+      .row { position: relative; height: 88px; }
+      .row .dash { position: absolute; left: 0; right: 0; top: 0; border-top: 2.5px dashed var(--pink-soft); transform-origin: 0 50%; }
+      .row .txt { position: absolute; left: 0; right: 0; top: 24px; text-align: center; font: 800 31px/1.2 "Jakarta", sans-serif; color: var(--pink); }
+      .row.last .dash2 { position: absolute; left: 0; right: 0; top: 88px; border-top: 2.5px dashed var(--pink-soft); transform-origin: 0 50%; }
+      #cta { position: absolute; left: 50%; top: 576px; width: 500px; height: 96px; margin-left: -250px; border-radius: 14px;
+             background: var(--pink); border: 3px solid var(--line); box-shadow: 7px 7px 0 var(--line);
+             font: 800 35px/90px "Jakarta", sans-serif; color: var(--ink); text-align: center; letter-spacing: .01em; }
+      #cta .arrow { display: inline-block; margin-left: 10px; }
+      #ring { transform-origin: 50% 50% !important; position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 4px solid #fff; opacity: 0; z-index: 49; }
+
+      #cursor { width: 48px; height: 76px; image-rendering: pixelated; z-index: 50; filter: drop-shadow(2px 3px 0 rgba(0,0,0,.25)); }
+      .screen-fx { position: absolute; inset: 0; pointer-events: none; z-index: 80;
+        background:
+          linear-gradient(115deg, rgba(255,255,255,.10) 0%, transparent 32%),
+          repeating-linear-gradient(0deg, rgba(0,0,0,.11) 0 1px, transparent 1px 3px),
+          repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 1px, transparent 1px 4px);
+        box-shadow: inset 0 0 140px rgba(0,0,0,.45), inset 0 0 10px rgba(0,0,0,.55); }
+      .screen-rgb { position: absolute; inset: 0; pointer-events: none; z-index: 79; mix-blend-mode: multiply; opacity: .10;
+        background: repeating-linear-gradient(90deg, #ff4d4d 0 1px, #4dff6a 1px 2px, #4d6bff 2px 3px); }
+      #band { position: absolute; left: 0; top: 0; width: 1080px; height: 260px; z-index: 81; pointer-events: none;
+        background: linear-gradient(180deg, transparent, rgba(255,255,255,.07) 50%, transparent); }
+      .bezel { position: absolute; inset: 0; z-index: 82; pointer-events: none; border-radius: 26px; box-shadow: 0 0 0 40px #000; }
+      #black { position: absolute; inset: 0; background: #000; z-index: 100; opacity: 0; }
+      #win { opacity: 0; }
+      #lead, .row .txt, #cta, .bar .title { opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1350">
+      <div id="scene" class="clip" data-start="0" data-duration="10" data-track-index="0">
+        <img class="layer bg" src="assets/layers/fondo-escritorio.jpg" alt="" />
+        <img class="layer" src="assets/layers/carpeta-paid-escritorio.png" style="left:128px;top:210px" alt="" />
+        <img class="layer" src="assets/layers/carpeta-dis-escritorio.png" style="left:405px;top:365px" alt="" />
+        <img class="layer" src="assets/layers/carpeta-auto-escritorio.png" style="left:384px;top:650px" alt="" />
+        <img class="layer" src="assets/layers/carpeta-smm-escritorio.png" style="left:740px;top:80px" alt="" />
+        <img class="layer" src="assets/layers/carpeta-dmm-escritorio.png" style="left:779px;top:520px" alt="" />
+
+        <div id="win">
+          <div class="bar"><div class="title">Contacto</div>
+            <div class="btns"><div class="b min"></div><div class="b max"></div><div class="b cls"></div></div>
+          </div>
+          <div class="panel">
+            <h1 id="head"></h1>
+            <p class="lead" id="lead">Contame qué necesita tu marca y armamos juntos la estrategia para hacerla crecer.</p>
+            <div class="rows">
+              <div class="row" id="r1"><div class="dash"></div><div class="txt">Escribime por mensaje directo</div></div>
+              <div class="row" id="r2"><div class="dash"></div><div class="txt">Contame sobre tu negocio y tus objetivos</div></div>
+              <div class="row last" id="r3"><div class="dash"></div><div class="txt">Te propongo el servicio ideal para vos</div><div class="dash2"></div></div>
+            </div>
+            <div id="cta">Escribime por DM<span class="arrow">→</span></div>
+          </div>
+        </div>
+
+        <div id="ring" class="layer"></div>
+        <img id="cursor" class="layer" src="assets/layers/cursor.png" alt="" />
+        <div class="screen-rgb"></div>
+        <div class="screen-fx"></div>
+        <div id="band" class="layer"></div>
+        <div class="bezel"></div>
+        <div id="black"></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const HEAD = "¿TRABAJAMOS JUNTOS?";
+      const h = document.getElementById("head");
+      HEAD.split("").forEach((c) => { const s = document.createElement("span"); s.className = "ch"; s.textContent = c; h.appendChild(s); });
+      const caret = document.createElement("span"); caret.id = "caret"; h.appendChild(caret);
+
+      const tl = gsap.timeline({ paused: true });
+      const T = (t, el, from, to) => tl.fromTo(el, from, Object.assign({ immediateRender: false }, to), t);
+
+      // estado inicial
+      tl.set("#win", { opacity: 0, scale: 0.86 }, 0);
+      tl.set(["#lead", "#r1 .txt", "#r2 .txt", "#r3 .txt", "#cta", "#caret", ".bar .title"], { opacity: 0 }, 0);
+      tl.set([".dash", ".dash2"], { scaleX: 0 }, 0);
+      tl.set("#cursor", { x: 972, y: 275, scale: 1 }, 0);
+
+      // la ventana se abre
+      T(0.9, "#win", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)" });
+      T(1.2, ".bar .title", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3 });
+
+      // titular tipeado
+      tl.set("#caret", { opacity: 1 }, 1.45);
+      gsap.utils.toArray("#head .ch").forEach((el, i) => tl.set(el, { opacity: 1 }, 1.5 + i * 0.055));
+      const typed = 1.5 + HEAD.length * 0.055;
+      for (let k = 0; k < 6; k++) {
+        tl.set("#caret", { opacity: 0 }, typed + 0.1 + k * 0.5);
+        tl.set("#caret", { opacity: 1 }, typed + 0.35 + k * 0.5);
+      }
+      tl.set("#caret", { opacity: 0 }, typed + 3.2);
+
+      T(typed + 0.15, "#lead", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" });
+      ["#r1", "#r2", "#r3"].forEach((r, i) => {
+        const t = typed + 0.6 + i * 0.3;
+        T(t, r + " .dash", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.inOut" });
+        T(t + 0.15, r + " .txt", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" });
+      });
+      T(typed + 1.35, "#r3 .dash2", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.inOut" });
+
+      // botón CTA
+      const tb = typed + 1.7;
+      T(tb, "#cta", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" });
+
+      // cursor va al botón, hover y click
+      const bx = 540 + 150, by = 300 + 3 + 130 + 576 + 58; // centro del botón
+      T(tb + 0.3, "#cursor", { x: 972, y: 275 }, { x: bx, y: by, duration: 1.2, ease: "power2.inOut" });
+      T(tb + 1.5, "#cta", { backgroundColor: "#ee8ad3" }, { backgroundColor: "#f4a9df", duration: 0.2 });
+      const tc = tb + 1.95;
+      T(tc, "#cursor", { scale: 1 }, { scale: 0.86, duration: 0.06 });
+      T(tc + 0.09, "#cursor", { scale: 0.86 }, { scale: 1, duration: 0.07 });
+      T(tc, "#cta", { x: 0, y: 0, boxShadow: "7px 7px 0 #5a5d5a" }, { x: 6, y: 6, boxShadow: "1px 1px 0 #5a5d5a", duration: 0.07 });
+      T(tc + 0.14, "#cta", { x: 6, y: 6, boxShadow: "1px 1px 0 #5a5d5a" }, { x: 0, y: 0, boxShadow: "7px 7px 0 #5a5d5a", duration: 0.18, ease: "back.out(2)" });
+      T(tc + 0.02, "#ring", { x: bx, y: by, scale: 0.4, opacity: 0.9 }, { scale: 3, opacity: 0, duration: 0.55, ease: "power2.out" });
+      // flecha que invita
+      T(tc + 0.4, "#cta .arrow", { x: 0 }, { x: 10, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 5 });
+
+      // banda de barrido del monitor
+      T(0, "#band", { y: -260 }, { y: 1350, duration: 5, ease: "none", repeat: 1 });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
