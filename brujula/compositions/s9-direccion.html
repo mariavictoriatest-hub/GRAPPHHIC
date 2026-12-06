@@ -1,0 +1,54 @@
+<template>
+  <style>
+    @font-face { font-family: "Brand Display"; src: url("assets/fonts/anybody-900-150.woff2") format("woff2"); font-weight: 900; font-stretch: 150%; }
+    @font-face { font-family: "DM Sans"; src: url("assets/fonts/dmsans.woff2") format("woff2"); font-weight: 100 1000; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #root .bg { position: absolute; inset: 0; }
+    #root .blk { position: absolute; left: 120px; width: 768px; text-align: center; }
+    #root .disp { font-family: "Brand Display", sans-serif; font-weight: 900; font-stretch: 150%;
+      text-transform: uppercase; line-height: 1; letter-spacing: 0; }
+    #root .sans { font-family: "DM Sans", sans-serif; font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; }
+    #root .w { display: inline-block; }
+
+    #root .bg { background: #9afd7f; }
+    #root .l { font-size: 66px; color: #016c7a; font-weight: 800; }
+    #root .hero { font-size: 92px; color: #016c7a; }
+  </style>
+  <div id="root" data-composition-id="s9" data-width="1080" data-height="1920">
+    <div class="bg"></div>
+    <svg id="s9-c" style="position:absolute; left:404px; top:340px; width:200px; height:200px; overflow:visible" viewBox="-50 -50 100 100">
+      <circle id="s9-c-ring" r="44" fill="none" stroke="#016c7a" stroke-width="3.5" pathLength="1" stroke-dasharray="1 1"/>
+      <g stroke="#016c7a" stroke-width="2.5" stroke-linecap="round" id="s9-c-ticks">
+        <line x1="0" y1="-44" x2="0" y2="-37"/><line x1="44" y1="0" x2="37" y2="0"/><line x1="0" y1="44" x2="0" y2="37"/><line x1="-44" y1="0" x2="-37" y2="0"/>
+      </g>
+      <g id="s9-c-needle"><polygon points="0,-33 8,0 -8,0" fill="#016c7a"/><polygon points="0,33 8,0 -8,0" fill="#ffffff"/><circle r="3.6" fill="#fff"/></g>
+    </svg>
+    <div class="blk sans l" style="top:600px"><span class="w" id="s9a0">¡Queremos</span> <span class="w" id="s9a1">ayudarte</span><br><span class="w" id="s9b0">a</span> <span class="w" id="s9b1">empezar</span> <span class="w" id="s9b2">el</span> <span class="w" id="s9b3">2027</span> <span class="w" id="s9b4">con</span></div>
+    <div class="blk disp" style="top:800px"><span class="w hero" id="s9-hero">dirección!</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // word-by-word blur-in, voice-over pace
+    function words(ids, t, gap) {
+      ids.forEach((s, i) => tl.fromTo(s, { opacity: 0, filter: "blur(6px)", y: 10 },
+        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, t + i * gap));
+    }
+    function pop(s, t, from) {
+      const f = Object.assign({ opacity: 0, scale: 1.6, filter: "blur(10px)" }, from || {});
+      const toRot = f.toRot || 0; delete f.toRot;
+      tl.fromTo(s, f, { opacity: 1, scale: 1, rotation: toRot, filter: "blur(0px)", duration: 0.32, ease: "back.out(1.9)" }, t);
+    }
+    function out(sel, t) {
+      tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, t);
+    }
+    tl.fromTo("#s9-c-ring", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, 0.0);
+    tl.fromTo("#s9-c-ticks", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.35);
+    tl.fromTo("#s9-c-needle", { rotation: -300, scale: 0, transformOrigin: "50% 50%" },
+      { rotation: 0, scale: 1, duration: 1.1, ease: "elastic.out(1, 0.55)" }, 0.2);
+    words(['#s9a0', '#s9a1'], 0.15, 0.2);
+    words(['#s9b0', '#s9b1', '#s9b2', '#s9b3', '#s9b4'], 0.6, 0.17);
+    pop("#s9-hero", 1.55);
+    tl.to("#s9-c-needle", { rotation: 720, duration: 0.6, ease: "power3.in" }, 2.6);
+    window.__timelines["s9"] = tl;
+  </script>
+</template>

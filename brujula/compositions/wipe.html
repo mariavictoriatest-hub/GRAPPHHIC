@@ -1,0 +1,32 @@
+<html data-composition-variables='[{"id":"panel","type":"color","label":"Panel","default":"#016c7a"},{"id":"needle","type":"color","label":"Aguja","default":"#9afd7f"}]'>
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #root .wrap { position: absolute; inset: 0; }
+    #root .panel { position: absolute; inset: 0; background: var(--panel, #016c7a); }
+    #root .needle { position: absolute; left: 390px; top: 810px; width: 300px; height: 300px; }
+  </style>
+  <div id="root" data-composition-id="wipe" data-width="1080" data-height="1920" data-layout-ignore>
+    <div class="wrap" id="wipe-wrap">
+      <div class="panel" id="wipe-panel"></div>
+      <svg class="needle" id="wipe-needle" viewBox="-50 -50 100 100">
+        <circle r="44" fill="none" stroke="var(--needle, #9afd7f)" stroke-width="5"/>
+        <polygon points="0,-36 9,0 -9,0" fill="var(--needle, #9afd7f)"/>
+        <polygon points="0,36 9,0 -9,0" fill="#ffe0ea" opacity="0.9"/>
+        <circle r="4.5" fill="#ffffff"/>
+      </svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#wipe-panel", { clipPath: "circle(0% at 50% 50%)" },
+      { clipPath: "circle(75% at 50% 50%)", duration: 0.3, ease: "power3.in" }, 0);
+    tl.fromTo("#wipe-needle", { scale: 0, rotation: -220, opacity: 1 },
+      { scale: 1, rotation: 0, duration: 0.3, ease: "power3.out" }, 0.02);
+    tl.fromTo("#wipe-wrap", { clipPath: "inset(0% 0% 0% 0%)" },
+      { clipPath: "inset(0% 0% 100% 0%)", duration: 0.3, ease: "power3.inOut" }, 0.32);
+    tl.to("#wipe-needle", { rotation: 90, scale: 0.6, duration: 0.3, ease: "power3.in" }, 0.32);
+    window.__timelines["wipe"] = tl;
+  </script>
+</template>
+</html>
