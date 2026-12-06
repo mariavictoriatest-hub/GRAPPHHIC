@@ -1,27 +1,31 @@
 <template>
   <style>
     @font-face { font-family: "Brand Display"; src: url("assets/fonts/anybody-900-150.woff2") format("woff2"); font-weight: 900; font-stretch: 150%; }
+    @font-face { font-family: "DM Serif Display"; src: url("assets/fonts/dmserif.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+    @font-face { font-family: "DM Serif Display"; src: url("assets/fonts/dmserif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
     @font-face { font-family: "DM Sans"; src: url("assets/fonts/dmsans.woff2") format("woff2"); font-weight: 100 1000; }
     #root { position: absolute; inset: 0; overflow: hidden; }
     #root .bg { position: absolute; inset: 0; }
-    #root .blk { position: absolute; left: 120px; width: 768px; text-align: center; }
+    #root .blk { position: absolute; left: 120px; right: 120px; text-align: center; }
+    #root .serif { font-family: "DM Serif Display", serif; font-weight: 400; line-height: 1.02; letter-spacing: -0.01em; }
+    #root .it { font-style: italic; }
     #root .disp { font-family: "Brand Display", sans-serif; font-weight: 900; font-stretch: 150%;
       text-transform: uppercase; line-height: 1; letter-spacing: 0; }
     #root .sans { font-family: "DM Sans", sans-serif; font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; }
     #root .w { display: inline-block; }
 
     #root .bg { background: #016c7a; }
-    #root .ghost { position: absolute; left: 0; right: 0; top: 1200px; text-align: center; font-size: 250px;
+    #root .ghost { position: absolute; left: 0; right: 0; top: 1130px; text-align: center; font-size: 300px;
       color: transparent; -webkit-text-stroke: 4px #00c4cc; opacity: 0.55; }
     #root .l { font-size: 70px; color: #fff; }
-    #root .hero { font-size: 104px; color: #9afd7f; }
+    #root .hero { font-size: 150px; color: #9afd7f; }
     #root .spark { position: absolute; width: 60px; height: 60px; }
   </style>
   <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
     <div class="bg"></div>
-    <div class="ghost disp" id="s4-ghost" data-layout-ignore>2027</div>
+    <div class="ghost serif" id="s4-ghost" data-layout-ignore>2027</div>
     <div class="blk sans l" style="top:430px"><span class="w" id="s4a0">Por</span> <span class="w" id="s4a1">eso</span> <span class="w" id="s4a2">decidimos</span><br><span class="w" id="s4b0">hacer</span> <span class="w" id="s4b1">algo</span></div>
-    <div class="blk disp hero" style="top:640px"><span class="w" id="s4-hero">especial</span></div>
+    <div class="blk serif it hero" style="top:615px"><span class="w" id="s4-hero">especial</span></div>
     <svg class="spark" id="s4-sp1" style="left:150px; top:600px" viewBox="-10 -10 20 20"><path d="M0-10 2.5-2.5 10 0 2.5 2.5 0 10-2.5 2.5-10 0-2.5-2.5Z" fill="#ffe0ea"/></svg>
     <svg class="spark" id="s4-sp2" style="left:820px; top:770px" viewBox="-10 -10 20 20"><path d="M0-10 2.5-2.5 10 0 2.5 2.5 0 10-2.5 2.5-10 0-2.5-2.5Z" fill="#90e2ff"/></svg>
     <div class="blk sans l" style="top:820px"><span class="w" id="s4c0">antes</span> <span class="w" id="s4c1">de</span> <span class="w" id="s4c2">empezar</span><br><span class="w" id="s4d0">el</span> <span class="w" id="s4d1">próximo</span> <span class="w" id="s4d2">año.</span></div>
@@ -29,9 +33,10 @@
   <script>
     const tl = gsap.timeline({ paused: true });
     // word-by-word blur-in, voice-over pace
+    // a line enters whole (stays centred): quick word stagger, blur to sharp
     function words(ids, t, gap) {
       ids.forEach((s, i) => tl.fromTo(s, { opacity: 0, filter: "blur(6px)", y: 10 },
-        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, t + i * gap));
+        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.18, ease: "power3.out" }, t + i * 0.05));
     }
     function pop(s, t, from) {
       const f = Object.assign({ opacity: 0, scale: 1.6, filter: "blur(10px)" }, from || {});

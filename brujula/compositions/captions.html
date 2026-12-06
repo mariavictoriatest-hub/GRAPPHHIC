@@ -1,10 +1,11 @@
 <template>
   <style>
-    @font-face { font-family: "Brand Display"; src: url("assets/fonts/anybody-900-150.woff2") format("woff2"); font-weight: 900; font-stretch: 150%; }
+    @font-face { font-family: "DM Serif Display"; src: url("assets/fonts/dmserif.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+    @font-face { font-family: "DM Serif Display"; src: url("assets/fonts/dmserif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
     @font-face { font-family: "DM Sans"; src: url("assets/fonts/dmsans.woff2") format("woff2"); font-weight: 100 1000; }
     #root { position: absolute; inset: 0; pointer-events: none; }
     #root .grp {
-      position: absolute; left: 120px; right: 192px; bottom: 690px;
+      position: absolute; left: 120px; right: 120px; bottom: 690px;
       text-align: center; opacity: 0; overflow: visible;
     }
     #root .line {
@@ -12,10 +13,10 @@
       letter-spacing: -0.01em; color: #ffffff;
       text-shadow: 0 3px 0 rgba(1,108,122,0.55), 0 6px 22px rgba(0,0,0,0.45);
     }
-    #root .w { display: inline-block; opacity: 0; }
+    #root .w { display: inline-block; opacity: 0.6; }
     #root .w.key {
-      font-family: "Brand Display", "DM Sans", sans-serif; font-weight: 900; font-stretch: 150%;
-      text-transform: uppercase; font-size: 54px; color: #9afd7f; letter-spacing: 0;
+      font-family: "DM Serif Display", serif; font-weight: 400; font-style: italic;
+      font-size: 84px; line-height: 1; color: #9afd7f; letter-spacing: -0.01em;
       text-shadow: 0 3px 0 #016c7a, 0 6px 22px rgba(0,0,0,0.45);
     }
   </style>
@@ -45,14 +46,14 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
+    // Words sit in place at 60% from the group's start (line stays centred), then light up when spoken.
     function word(sel, t, key) {
-      tl.fromTo(sel,
-        { opacity: 0, y: key ? 0 : 14, scale: key ? 1.35 : 1, filter: "blur(6px)" },
-        { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: key ? 0.22 : 0.14,
-          ease: key ? "back.out(2.2)" : "power3.out" }, t);
+      tl.fromTo(sel, { opacity: 0.6, scale: key ? 0.9 : 1 },
+        { opacity: 1, scale: 1, duration: key ? 0.22 : 0.12, ease: key ? "back.out(2.2)" : "power2.out" }, t);
     }
     function group(sel, start, end) {
-      tl.set(sel, { opacity: 1, visibility: "visible" }, start);
+      tl.fromTo(sel, { opacity: 0, y: 18, filter: "blur(6px)", visibility: "visible" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, start);
       tl.to(sel, { opacity: 0, duration: 0.1, ease: "power2.in" }, end - 0.1);
       tl.set(sel, { opacity: 0, visibility: "hidden" }, end);
     }

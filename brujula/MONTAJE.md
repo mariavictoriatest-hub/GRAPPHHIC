@@ -17,4 +17,6 @@
 - Las escenas animadas están cronometradas a un ritmo estimado de voz en off (~2.8 palabras/s). Cuando llegue la locución, se re-cronometran en `tools/build_scenes.py`.
 - Subtítulos: `tools/build_captions.py` (tiempos por palabra de la transcripción, corregidos a mano).
 - Tipografía de títulos: **Anybody Black Expanded** como reemplazo provisorio de *Extenda 100 Yotta* (licencia comercial). Para usar la original, poner el .woff2 en `assets/fonts/` y cambiar el `src` del `@font-face "Brand Display"`.
+- Voz en cámara procesada "con micrófono" con `tools/voice_mic.sh` (limpieza de ruido, EQ, compresión, −16 LUFS): `assets/voice/*-mic.wav`; los videos van muteados.
+- Tipografías: DM Sans (texto), DM Serif Display (títulos y resaltados), Anybody Black Expanded solo en las píldoras.
 - Pendiente: voz en off, música, fecha a confirmar (en cámara dice 14/12, texto final 13/12).

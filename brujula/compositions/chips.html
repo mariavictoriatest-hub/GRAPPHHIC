@@ -3,18 +3,20 @@
     @font-face { font-family: "Brand Display"; src: url("assets/fonts/anybody-900-150.woff2") format("woff2"); font-weight: 900; font-stretch: 150%; }
     @font-face { font-family: "DM Sans"; src: url("assets/fonts/dmsans.woff2") format("woff2"); font-weight: 100 1000; }
     #root { position: absolute; inset: 0; pointer-events: none; }
-    #root .chip {
-      position: absolute; padding: 18px 34px 20px; border-radius: 999px;
+    #root .stack { position: absolute; left: 0; right: 0; top: 320px; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+    #root .chip { padding: 18px 34px 20px; border-radius: 999px;
       font-family: "Brand Display", sans-serif; font-weight: 900; font-stretch: 150%;
       font-size: 44px; text-transform: uppercase; color: #016c7a; white-space: nowrap;
       box-shadow: 0 10px 0 rgba(1,108,122,0.9);
     }
   </style>
   <div id="root" data-composition-id="chips" data-width="1080" data-height="1920">
-    <div class="chip" id="chip1" style="left:130px; top:320px; background:#9afd7f">Vender</div>
-    <div class="chip" id="chip2" style="left:380px; top:430px; background:#90e2ff">Comunicar</div>
-    <div class="chip" id="chip3" style="left:150px; top:540px; background:#ffe0ea">Administrar</div>
-    <div class="chip" id="chip4" style="left:130px; top:650px; background:#00c4cc; color:#ffffff">Resolver problemas</div>
+    <div class="stack">
+    <div class="chip" id="chip1" style="background:#9afd7f">Vender</div>
+    <div class="chip" id="chip2" style="background:#90e2ff">Comunicar</div>
+    <div class="chip" id="chip3" style="background:#ffe0ea">Administrar</div>
+    <div class="chip" id="chip4" style="background:#00c4cc; color:#ffffff">Resolver problemas</div>
+    </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });

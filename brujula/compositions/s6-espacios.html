@@ -1,43 +1,52 @@
 <template>
   <style>
     @font-face { font-family: "Brand Display"; src: url("assets/fonts/anybody-900-150.woff2") format("woff2"); font-weight: 900; font-stretch: 150%; }
+    @font-face { font-family: "DM Serif Display"; src: url("assets/fonts/dmserif.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+    @font-face { font-family: "DM Serif Display"; src: url("assets/fonts/dmserif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
     @font-face { font-family: "DM Sans"; src: url("assets/fonts/dmsans.woff2") format("woff2"); font-weight: 100 1000; }
     #root { position: absolute; inset: 0; overflow: hidden; }
     #root .bg { position: absolute; inset: 0; }
-    #root .blk { position: absolute; left: 120px; width: 768px; text-align: center; }
+    #root .blk { position: absolute; left: 120px; right: 120px; text-align: center; }
+    #root .serif { font-family: "DM Serif Display", serif; font-weight: 400; line-height: 1.02; letter-spacing: -0.01em; }
+    #root .it { font-style: italic; }
     #root .disp { font-family: "Brand Display", sans-serif; font-weight: 900; font-stretch: 150%;
       text-transform: uppercase; line-height: 1; letter-spacing: 0; }
     #root .sans { font-family: "DM Sans", sans-serif; font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; }
     #root .w { display: inline-block; }
 
     #root .bg { background: #90e2ff; }
-    #root .t { font-size: 76px; color: #016c7a; }
+    #root .t { font-size: 120px; color: #016c7a; }
     #root .card { position: absolute; top: 560px; width: 340px; height: 200px; border-radius: 34px; background: #fff;
       box-shadow: 0 12px 0 #016c7a; display: flex; align-items: center; justify-content: center; gap: 18px; }
-    #root .card .n { font-size: 96px; color: #00c4cc; }
+    #root .card .n { font-size: 120px; color: #00c4cc; font-style: italic; }
     #root .s { font-size: 50px; color: #016c7a; }
-    #root .row { position: absolute; left: 150px; display: flex; align-items: center; gap: 26px; }
+    #root .list { position: absolute; left: 0; right: 0; top: 930px; display: flex; justify-content: center; }
+    #root .list > div { display: flex; flex-direction: column; gap: 30px; }
+    #root .row { display: flex; align-items: center; gap: 26px; }
     #root .chk { width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
       box-shadow: 0 6px 0 #016c7a; flex: none; }
     #root .rt { font-size: 58px; font-weight: 800; color: #016c7a; }
   </style>
   <div id="root" data-composition-id="s6" data-width="1080" data-height="1920">
     <div class="bg"></div>
-    <div class="blk disp t" style="top:330px"><span class="w" id="s6-t">2 espacios</span></div>
+    <div class="blk serif t" style="top:310px"><span class="w" id="s6-t">2 espacios</span></div>
     <div class="blk sans s" style="top:450px; font-size:44px"><span class="w" id="s6g0">para</span> <span class="w" id="s6g1">acompañar</span> <span class="w" id="s6g2">a</span> <span class="w" id="s6g3">dos</span> <span class="w" id="s6g4">emprendimientos</span></div>
-    <div class="card" id="s6-c1" style="left:140px"><span class="disp n">01</span></div>
-    <div class="card" id="s6-c2" style="left:528px"><span class="disp n">02</span></div>
+    <div class="card" id="s6-c1" style="left:176px"><span class="serif n">01</span></div>
+    <div class="card" id="s6-c2" style="left:564px"><span class="serif n">02</span></div>
     <div class="blk sans s" style="top:830px"><span class="w" id="s6h0">que</span> <span class="w" id="s6h1">hoy</span> <span class="w" id="s6h2">necesitan</span></div>
-    <div class="row" id="s6-r0" style="top:930px"><span class="chk" style="background:#9afd7f"><svg viewBox="0 0 24 24" width="44" height="44"><path id="s6-ck0" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#016c7a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/></svg></span><span class="sans rt">Claridad</span></div>
-    <div class="row" id="s6-r1" style="top:1042px"><span class="chk" style="background:#ffe0ea"><svg viewBox="0 0 24 24" width="44" height="44"><path id="s6-ck1" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#016c7a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/></svg></span><span class="sans rt">Dirección</span></div>
-    <div class="row" id="s6-r2" style="top:1154px"><span class="chk" style="background:#ffffff"><svg viewBox="0 0 24 24" width="44" height="44"><path id="s6-ck2" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#016c7a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/></svg></span><span class="sans rt">Un plan para avanzar</span></div>
+    <div class="list"><div>
+    <div class="row" id="s6-r0"><span class="chk" style="background:#9afd7f"><svg viewBox="0 0 24 24" width="44" height="44"><path id="s6-ck0" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#016c7a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/></svg></span><span class="sans rt">Claridad</span></div>
+    <div class="row" id="s6-r1"><span class="chk" style="background:#ffe0ea"><svg viewBox="0 0 24 24" width="44" height="44"><path id="s6-ck1" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#016c7a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/></svg></span><span class="sans rt">Dirección</span></div>
+    <div class="row" id="s6-r2"><span class="chk" style="background:#ffffff"><svg viewBox="0 0 24 24" width="44" height="44"><path id="s6-ck2" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#016c7a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/></svg></span><span class="sans rt">Un plan para avanzar</span></div>
+    </div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     // word-by-word blur-in, voice-over pace
+    // a line enters whole (stays centred): quick word stagger, blur to sharp
     function words(ids, t, gap) {
       ids.forEach((s, i) => tl.fromTo(s, { opacity: 0, filter: "blur(6px)", y: 10 },
-        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, t + i * gap));
+        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.18, ease: "power3.out" }, t + i * 0.05));
     }
     function pop(s, t, from) {
       const f = Object.assign({ opacity: 0, scale: 1.6, filter: "blur(10px)" }, from || {});

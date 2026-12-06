@@ -1,10 +1,14 @@
 <template>
   <style>
     @font-face { font-family: "Brand Display"; src: url("assets/fonts/anybody-900-150.woff2") format("woff2"); font-weight: 900; font-stretch: 150%; }
+    @font-face { font-family: "DM Serif Display"; src: url("assets/fonts/dmserif.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+    @font-face { font-family: "DM Serif Display"; src: url("assets/fonts/dmserif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
     @font-face { font-family: "DM Sans"; src: url("assets/fonts/dmsans.woff2") format("woff2"); font-weight: 100 1000; }
     #root { position: absolute; inset: 0; overflow: hidden; }
     #root .bg { position: absolute; inset: 0; }
-    #root .blk { position: absolute; left: 120px; width: 768px; text-align: center; }
+    #root .blk { position: absolute; left: 120px; right: 120px; text-align: center; }
+    #root .serif { font-family: "DM Serif Display", serif; font-weight: 400; line-height: 1.02; letter-spacing: -0.01em; }
+    #root .it { font-style: italic; }
     #root .disp { font-family: "Brand Display", sans-serif; font-weight: 900; font-stretch: 150%;
       text-transform: uppercase; line-height: 1; letter-spacing: 0; }
     #root .sans { font-family: "DM Sans", sans-serif; font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; }
@@ -12,8 +16,8 @@
 
     #root .bg { background: #016c7a; }
     #root .flood { position: absolute; inset: 0; background: #9afd7f; }
-    #root .t1 { font-size: 96px; color: #9afd7f; }
-    #root .t2 { font-size: 96px; color: #fff; }
+    #root .t1 { font-size: 140px; color: #9afd7f; }
+    #root .t2 { font-size: 110px; color: #fff; font-style: italic; }
     #root .l { font-size: 54px; color: #fff; font-weight: 800; }
     #root .s { font-size: 44px; color: #90e2ff; font-weight: 600; }
     #root .pill { display: inline-block; padding: 20px 38px 24px; border-radius: 999px; background: #ffe0ea; color: #016c7a;
@@ -22,24 +26,25 @@
   <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
     <div class="bg"></div>
     <div class="flood" id="s10-flood"></div>
-    <svg id="s10-c" style="position:absolute; left:409px; top:305px; width:190px; height:190px; overflow:visible" viewBox="-50 -50 100 100">
+    <svg id="s10-c" style="position:absolute; left:445px; top:305px; width:190px; height:190px; overflow:visible" viewBox="-50 -50 100 100">
       <circle id="s10-c-ring" r="44" fill="none" stroke="#00c4cc" stroke-width="3.5" pathLength="1" stroke-dasharray="1 1"/>
       <g stroke="#00c4cc" stroke-width="2.5" stroke-linecap="round" id="s10-c-ticks">
         <line x1="0" y1="-44" x2="0" y2="-37"/><line x1="44" y1="0" x2="37" y2="0"/><line x1="0" y1="44" x2="0" y2="37"/><line x1="-44" y1="0" x2="-37" y2="0"/>
       </g>
       <g id="s10-c-needle"><polygon points="0,-33 8,0 -8,0" fill="#9afd7f"/><polygon points="0,33 8,0 -8,0" fill="#ffe0ea"/><circle r="3.6" fill="#fff"/></g>
     </svg>
-    <div class="blk disp" style="top:540px"><span class="w t1" id="s10-t1">Brújula</span><br><span class="w t2" id="s10-t2">al 2027</span></div>
-    <div class="blk sans l" style="top:770px"><span class="w" id="s10-l1">2 becas completas.</span></div>
-    <div class="blk sans s" style="top:860px"><span class="w" id="s10-l2">Postulaciones abiertas hasta el 13/12.</span></div>
+    <div class="blk serif" style="top:520px"><span class="w t1" id="s10-t1">Brújula</span><br><span class="w t2" id="s10-t2">al 2027</span></div>
+    <div class="blk sans l" style="top:790px"><span class="w" id="s10-l1">2 becas completas.</span></div>
+    <div class="blk sans s" style="top:875px"><span class="w" id="s10-l2">Postulaciones abiertas hasta el 13/12.</span></div>
     <div class="blk sans" style="top:1000px"><span class="pill" id="s10-pill">Postulate desde el link de nuestra bio.</span></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     // word-by-word blur-in, voice-over pace
+    // a line enters whole (stays centred): quick word stagger, blur to sharp
     function words(ids, t, gap) {
       ids.forEach((s, i) => tl.fromTo(s, { opacity: 0, filter: "blur(6px)", y: 10 },
-        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, t + i * gap));
+        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.18, ease: "power3.out" }, t + i * 0.05));
     }
     function pop(s, t, from) {
       const f = Object.assign({ opacity: 0, scale: 1.6, filter: "blur(10px)" }, from || {});

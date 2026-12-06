@@ -1,10 +1,14 @@
 <template>
   <style>
     @font-face { font-family: "Brand Display"; src: url("assets/fonts/anybody-900-150.woff2") format("woff2"); font-weight: 900; font-stretch: 150%; }
+    @font-face { font-family: "DM Serif Display"; src: url("assets/fonts/dmserif.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+    @font-face { font-family: "DM Serif Display"; src: url("assets/fonts/dmserif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
     @font-face { font-family: "DM Sans"; src: url("assets/fonts/dmsans.woff2") format("woff2"); font-weight: 100 1000; }
     #root { position: absolute; inset: 0; overflow: hidden; }
     #root .bg { position: absolute; inset: 0; }
-    #root .blk { position: absolute; left: 120px; width: 768px; text-align: center; }
+    #root .blk { position: absolute; left: 120px; right: 120px; text-align: center; }
+    #root .serif { font-family: "DM Serif Display", serif; font-weight: 400; line-height: 1.02; letter-spacing: -0.01em; }
+    #root .it { font-style: italic; }
     #root .disp { font-family: "Brand Display", sans-serif; font-weight: 900; font-stretch: 150%;
       text-transform: uppercase; line-height: 1; letter-spacing: 0; }
     #root .sans { font-family: "DM Sans", sans-serif; font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; }
@@ -12,36 +16,36 @@
 
     #root .bg { background: #ffe0ea; }
     #root .k { font-size: 56px; color: #016c7a; }
-    #root .t1 { font-size: 96px; color: #016c7a; }
-    #root .t2 { font-size: 96px; color: #00c4cc; }
+    #root .t1 { font-size: 130px; color: #016c7a; }
+    #root .t2 { font-size: 110px; color: #00c4cc; font-style: italic; }
     #root .pill { display: inline-block; padding: 22px 48px 26px; border-radius: 999px; background: #9afd7f;
       color: #016c7a; font-size: 92px; box-shadow: 0 12px 0 #016c7a; }
-    #root .stamp { position: absolute; left: 620px; top: 1060px; width: 250px; height: 250px; border-radius: 50%;
-      background: #00c4cc; color: #fff; display: flex; align-items: center; justify-content: center; text-align: center;
-      font-size: 44px; line-height: 1.02; box-shadow: 0 10px 0 #016c7a; }
+    #root .pill2 { display: inline-block; padding: 16px 40px 20px; border-radius: 999px; background: #00c4cc;
+      color: #fff; font-size: 54px; box-shadow: 0 9px 0 #016c7a; }
   </style>
   <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
     <div class="bg"></div>
-    <svg id="s5-c" style="position:absolute; left:389px; top:305px; width:230px; height:230px; overflow:visible" viewBox="-50 -50 100 100">
+    <svg id="s5-c" style="position:absolute; left:440px; top:230px; width:200px; height:200px; overflow:visible" viewBox="-50 -50 100 100">
       <circle id="s5-c-ring" r="44" fill="none" stroke="#016c7a" stroke-width="3.5" pathLength="1" stroke-dasharray="1 1"/>
       <g stroke="#016c7a" stroke-width="2.5" stroke-linecap="round" id="s5-c-ticks">
         <line x1="0" y1="-44" x2="0" y2="-37"/><line x1="44" y1="0" x2="37" y2="0"/><line x1="0" y1="44" x2="0" y2="37"/><line x1="-44" y1="0" x2="-37" y2="0"/>
       </g>
       <g id="s5-c-needle"><polygon points="0,-33 8,0 -8,0" fill="#00c4cc"/><polygon points="0,33 8,0 -8,0" fill="#9afd7f"/><circle r="3.6" fill="#fff"/></g>
     </svg>
-    <div class="blk sans k" style="top:560px"><span class="w" id="s5-k">Creamos</span></div>
-    <div class="blk disp" style="top:640px"><span class="w t1" id="s5-t1">Brújula</span><br><span class="w t2" id="s5-t2">al 2027</span></div>
-    <div class="blk sans k" style="top:860px; font-size:50px"><span class="w" id="s5e0">y</span> <span class="w" id="s5e1">vamos</span> <span class="w" id="s5e2">a</span> <span class="w" id="s5e3">otorgar</span></div>
-    <div class="blk disp" style="top:940px"><span class="pill" id="s5-pill">2 becas</span></div>
-    <div class="blk sans k" style="top:1120px; left:120px; width:480px; text-align:left; font-size:46px"><span class="w" id="s5f0">para</span> <span class="w" id="s5f1">realizar</span> <span class="w" id="s5f2">una</span> <span class="w" id="s5f3">Sesión</span> <span class="w" id="s5f4">Brújula</span> <span class="w" id="s5f5">completa</span></div>
-    <div class="stamp disp" id="s5-stamp">sin<br>costo</div>
+    <div class="blk sans k" style="top:450px"><span class="w" id="s5-k">Creamos</span></div>
+    <div class="blk serif" style="top:515px"><span class="w t1" id="s5-t1">Brújula</span><br><span class="w t2" id="s5-t2">al 2027</span></div>
+    <div class="blk sans k" style="top:775px; font-size:50px"><span class="w" id="s5e0">y</span> <span class="w" id="s5e1">vamos</span> <span class="w" id="s5e2">a</span> <span class="w" id="s5e3">otorgar</span></div>
+    <div class="blk disp" style="top:850px"><span class="pill" id="s5-pill">2 becas</span></div>
+    <div class="blk sans k" style="top:1015px; font-size:46px"><span class="w" id="s5f0">para</span> <span class="w" id="s5f1">realizar</span> <span class="w" id="s5f2">una</span> <span class="w" id="s5f3">Sesión</span> <span class="w" id="s5f4">Brújula</span> <span class="w" id="s5f5">completa</span></div>
+    <div class="blk disp" style="top:1140px"><span class="pill2" id="s5-stamp">sin costo</span></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     // word-by-word blur-in, voice-over pace
+    // a line enters whole (stays centred): quick word stagger, blur to sharp
     function words(ids, t, gap) {
       ids.forEach((s, i) => tl.fromTo(s, { opacity: 0, filter: "blur(6px)", y: 10 },
-        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, t + i * gap));
+        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.18, ease: "power3.out" }, t + i * 0.05));
     }
     function pop(s, t, from) {
       const f = Object.assign({ opacity: 0, scale: 1.6, filter: "blur(10px)" }, from || {});
@@ -59,8 +63,8 @@
     pop("#s5-t1", 0.6); pop("#s5-t2", 0.95);
     words(['#s5e0', '#s5e1', '#s5e2', '#s5e3'], 2.0, 0.17);
     pop("#s5-pill", 2.75, { rotation: -10, toRot: -3 });
-    words(['#s5f0', '#s5f1', '#s5f2', '#s5f3', '#s5f4', '#s5f5'], 3.5, 0.17);
-    pop("#s5-stamp", 5.0, { scale: 2.4, rotation: 30, toRot: 8 });
+    words(['#s5f0', '#s5f1', '#s5f2', '#s5f3', '#s5f4', '#s5f5'], 3.4, 0.17);
+    pop("#s5-stamp", 4.9, { scale: 2.2, rotation: 12, toRot: 2 });
     window.__timelines["s5"] = tl;
   </script>
 </template>

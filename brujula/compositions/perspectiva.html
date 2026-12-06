@@ -1,15 +1,16 @@
 <template>
   <style>
-    @font-face { font-family: "Brand Display"; src: url("assets/fonts/anybody-900-150.woff2") format("woff2"); font-weight: 900; font-stretch: 150%; }
+    @font-face { font-family: "DM Serif Display"; src: url("assets/fonts/dmserif.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+    @font-face { font-family: "DM Serif Display"; src: url("assets/fonts/dmserif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
     @font-face { font-family: "DM Sans"; src: url("assets/fonts/dmsans.woff2") format("woff2"); font-weight: 100 1000; }
     #root { position: absolute; inset: 0; pointer-events: none; }
-    #root .kick { position: absolute; left: 120px; right: 192px; top: 330px; text-align: center;
+    #root .kick { position: absolute; left: 120px; right: 120px; top: 330px; text-align: center;
       font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 56px; color: #ffffff;
       text-shadow: 0 4px 20px rgba(0,0,0,0.55); }
-    #root .big { position: absolute; left: 120px; right: 192px; top: 410px; text-align: center;
-      font-family: "Brand Display", sans-serif; font-weight: 900; font-stretch: 150%;
-      font-size: 70px; line-height: 1.05; text-transform: uppercase; color: #9afd7f;
-      text-shadow: 0 6px 0 #016c7a, 0 10px 30px rgba(0,0,0,0.45); }
+    #root .big { position: absolute; left: 120px; right: 120px; top: 400px; text-align: center;
+      font-family: "DM Serif Display", serif; font-weight: 400; font-style: italic;
+      font-size: 120px; line-height: 0.95; color: #9afd7f;
+      text-shadow: 0 4px 0 #016c7a, 0 0 26px rgba(1,108,122,0.95), 0 0 60px rgba(0,0,0,0.5); }
     #root .big span { display: inline-block; }
   </style>
   <div id="root" data-composition-id="perspectiva" data-width="1080" data-height="1920">

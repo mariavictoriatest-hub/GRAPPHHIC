@@ -1,15 +1,16 @@
 <template>
   <style>
-    @font-face { font-family: "Brand Display"; src: url("assets/fonts/anybody-900-150.woff2") format("woff2"); font-weight: 900; font-stretch: 150%; }
+    @font-face { font-family: "DM Serif Display"; src: url("assets/fonts/dmserif.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+    @font-face { font-family: "DM Serif Display"; src: url("assets/fonts/dmserif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
     @font-face { font-family: "DM Sans"; src: url("assets/fonts/dmsans.woff2") format("woff2"); font-weight: 100 1000; }
     #root { position: absolute; inset: 0; pointer-events: none; }
-    #root .card { position: absolute; left: 254px; top: 300px; width: 500px; height: 330px;
+    #root .card { position: absolute; left: 290px; top: 300px; width: 500px; height: 330px;
       border-radius: 36px; background: #ffe0ea; box-shadow: 0 14px 0 #016c7a; overflow: hidden; }
     #root .top { height: 92px; background: #00c4cc; color: #fff; text-align: center;
       font-family: "DM Sans", sans-serif; font-weight: 800; font-size: 40px; line-height: 92px;
       letter-spacing: 0.06em; text-transform: uppercase; }
-    #root .num { text-align: center; font-family: "Brand Display", sans-serif; font-weight: 900;
-      font-stretch: 150%; font-size: 150px; line-height: 220px; color: #016c7a; }
+    #root .num { text-align: center; font-family: "DM Serif Display", serif; font-weight: 400;
+      font-size: 190px; line-height: 230px; color: #016c7a; }
   </style>
   <div id="root" data-composition-id="fecha" data-width="1080" data-height="1920">
     <div class="card" id="f-card"><div class="top">Diciembre</div><div class="num" id="f-num">14</div></div>

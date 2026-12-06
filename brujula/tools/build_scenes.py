@@ -7,10 +7,14 @@ TEAL, CYAN, SKY, LIME, ROSE = "#016c7a", "#00c4cc", "#90e2ff", "#9afd7f", "#ffe0
 HEAD = """<template>
   <style>
     @font-face { font-family: "Brand Display"; src: url("assets/fonts/anybody-900-150.woff2") format("woff2"); font-weight: 900; font-stretch: 150%; }
+    @font-face { font-family: "DM Serif Display"; src: url("assets/fonts/dmserif.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+    @font-face { font-family: "DM Serif Display"; src: url("assets/fonts/dmserif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
     @font-face { font-family: "DM Sans"; src: url("assets/fonts/dmsans.woff2") format("woff2"); font-weight: 100 1000; }
     #root { position: absolute; inset: 0; overflow: hidden; }
     #root .bg { position: absolute; inset: 0; }
-    #root .blk { position: absolute; left: 120px; width: 768px; text-align: center; }
+    #root .blk { position: absolute; left: 120px; right: 120px; text-align: center; }
+    #root .serif { font-family: "DM Serif Display", serif; font-weight: 400; line-height: 1.02; letter-spacing: -0.01em; }
+    #root .it { font-style: italic; }
     #root .disp { font-family: "Brand Display", sans-serif; font-weight: 900; font-stretch: 150%;
       text-transform: uppercase; line-height: 1; letter-spacing: 0; }
     #root .sans { font-family: "DM Sans", sans-serif; font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; }
@@ -23,9 +27,10 @@ HEAD = """<template>
   <script>
     const tl = gsap.timeline({ paused: true });
     // word-by-word blur-in, voice-over pace
+    // a line enters whole (stays centred): quick word stagger, blur to sharp
     function words(ids, t, gap) {
       ids.forEach((s, i) => tl.fromTo(s, { opacity: 0, filter: "blur(6px)", y: 10 },
-        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.16, ease: "power3.out" }, t + i * gap));
+        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.18, ease: "power3.out" }, t + i * 0.05));
     }
     function pop(s, t, from) {
       const f = Object.assign({ opacity: 0, scale: 1.6, filter: "blur(10px)" }, from || {});
@@ -74,15 +79,15 @@ c, ic = wspans("s4c", "antes de empezar")
 d, id_ = wspans("s4d", "el próximo año.")
 write("s4", "s4-especial.html", f"""
     #root .bg {{ background: {TEAL}; }}
-    #root .ghost {{ position: absolute; left: 0; right: 0; top: 1200px; text-align: center; font-size: 250px;
+    #root .ghost {{ position: absolute; left: 0; right: 0; top: 1130px; text-align: center; font-size: 300px;
       color: transparent; -webkit-text-stroke: 4px {CYAN}; opacity: 0.55; }}
     #root .l {{ font-size: 70px; color: #fff; }}
-    #root .hero {{ font-size: 104px; color: {LIME}; }}
+    #root .hero {{ font-size: 150px; color: {LIME}; }}
     #root .spark {{ position: absolute; width: 60px; height: 60px; }}""",
 f"""    <div class="bg"></div>
-    <div class="ghost disp" id="s4-ghost" data-layout-ignore>2027</div>
+    <div class="ghost serif" id="s4-ghost" data-layout-ignore>2027</div>
     <div class="blk sans l" style="top:430px">{a}<br>{b}</div>
-    <div class="blk disp hero" style="top:640px"><span class="w" id="s4-hero">especial</span></div>
+    <div class="blk serif it hero" style="top:615px"><span class="w" id="s4-hero">especial</span></div>
     <svg class="spark" id="s4-sp1" style="left:150px; top:600px" viewBox="-10 -10 20 20"><path d="M0-10 2.5-2.5 10 0 2.5 2.5 0 10-2.5 2.5-10 0-2.5-2.5Z" fill="{ROSE}"/></svg>
     <svg class="spark" id="s4-sp2" style="left:820px; top:770px" viewBox="-10 -10 20 20"><path d="M0-10 2.5-2.5 10 0 2.5 2.5 0 10-2.5 2.5-10 0-2.5-2.5Z" fill="{SKY}"/></svg>
     <div class="blk sans l" style="top:820px">{c}<br>{d}</div>""",
@@ -101,52 +106,55 @@ f_, if_ = wspans("s5f", "para realizar una Sesión Brújula completa")
 write("s5", "s5-brujula.html", f"""
     #root .bg {{ background: {ROSE}; }}
     #root .k {{ font-size: 56px; color: {TEAL}; }}
-    #root .t1 {{ font-size: 96px; color: {TEAL}; }}
-    #root .t2 {{ font-size: 96px; color: {CYAN}; }}
+    #root .t1 {{ font-size: 130px; color: {TEAL}; }}
+    #root .t2 {{ font-size: 110px; color: {CYAN}; font-style: italic; }}
     #root .pill {{ display: inline-block; padding: 22px 48px 26px; border-radius: 999px; background: {LIME};
       color: {TEAL}; font-size: 92px; box-shadow: 0 12px 0 {TEAL}; }}
-    #root .stamp {{ position: absolute; left: 620px; top: 1060px; width: 250px; height: 250px; border-radius: 50%;
-      background: {CYAN}; color: #fff; display: flex; align-items: center; justify-content: center; text-align: center;
-      font-size: 44px; line-height: 1.02; box-shadow: 0 10px 0 {TEAL}; }}""",
+    #root .pill2 {{ display: inline-block; padding: 16px 40px 20px; border-radius: 999px; background: {CYAN};
+      color: #fff; font-size: 54px; box-shadow: 0 9px 0 {TEAL}; }}""",
 f"""    <div class="bg"></div>
-    {compass("s5-c", 230, TEAL, CYAN, LIME, 504, 420)}
-    <div class="blk sans k" style="top:560px"><span class="w" id="s5-k">Creamos</span></div>
-    <div class="blk disp" style="top:640px"><span class="w t1" id="s5-t1">Brújula</span><br><span class="w t2" id="s5-t2">al 2027</span></div>
-    <div class="blk sans k" style="top:860px; font-size:50px">{e}</div>
-    <div class="blk disp" style="top:940px"><span class="pill" id="s5-pill">2 becas</span></div>
-    <div class="blk sans k" style="top:1120px; left:120px; width:480px; text-align:left; font-size:46px">{f_}</div>
-    <div class="stamp disp" id="s5-stamp">sin<br>costo</div>""",
+    {compass("s5-c", 200, TEAL, CYAN, LIME, 540, 330)}
+    <div class="blk sans k" style="top:450px"><span class="w" id="s5-k">Creamos</span></div>
+    <div class="blk serif" style="top:515px"><span class="w t1" id="s5-t1">Brújula</span><br><span class="w t2" id="s5-t2">al 2027</span></div>
+    <div class="blk sans k" style="top:775px; font-size:50px">{e}</div>
+    <div class="blk disp" style="top:850px"><span class="pill" id="s5-pill">2 becas</span></div>
+    <div class="blk sans k" style="top:1015px; font-size:46px">{f_}</div>
+    <div class="blk disp" style="top:1140px"><span class="pill2" id="s5-stamp">sin costo</span></div>""",
 compass_js("s5-c", 0.05) + f"""
     words(["#s5-k"], 0.3, 0);
     pop("#s5-t1", 0.6); pop("#s5-t2", 0.95);
     words({ie}, 2.0, 0.17);
     pop("#s5-pill", 2.75, {{ rotation: -10, toRot: -3 }});
-    words({if_}, 3.5, 0.17);
-    pop("#s5-stamp", 5.0, {{ scale: 2.4, rotation: 30, toRot: 8 }});""")
+    words({if_}, 3.4, 0.17);
+    pop("#s5-stamp", 4.9, {{ scale: 2.2, rotation: 12, toRot: 2 }});""")
 
 # ---------- S6 · "Dos espacios para acompañar a dos emprendimientos que hoy necesitan claridad, dirección y un plan para avanzar" (6.2 s)
 g, ig = wspans("s6g", "para acompañar a dos emprendimientos")
 h, ih = wspans("s6h", "que hoy necesitan")
 items = [("Claridad", LIME), ("Dirección", ROSE), ("Un plan para avanzar", "#ffffff")]
-rows = "\n".join(f"""    <div class="row" id="s6-r{i}" style="top:{930+i*112}px"><span class="chk" style="background:{c}"><svg viewBox="0 0 24 24" width="44" height="44"><path id="s6-ck{i}" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="{TEAL}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/></svg></span><span class="sans rt">{t}</span></div>""" for i, (t, c) in enumerate(items))
+rows = "\n".join(f"""    <div class="row" id="s6-r{i}"><span class="chk" style="background:{c}"><svg viewBox="0 0 24 24" width="44" height="44"><path id="s6-ck{i}" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="{TEAL}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/></svg></span><span class="sans rt">{t}</span></div>""" for i, (t, c) in enumerate(items))
 write("s6", "s6-espacios.html", f"""
     #root .bg {{ background: {SKY}; }}
-    #root .t {{ font-size: 76px; color: {TEAL}; }}
+    #root .t {{ font-size: 120px; color: {TEAL}; }}
     #root .card {{ position: absolute; top: 560px; width: 340px; height: 200px; border-radius: 34px; background: #fff;
       box-shadow: 0 12px 0 {TEAL}; display: flex; align-items: center; justify-content: center; gap: 18px; }}
-    #root .card .n {{ font-size: 96px; color: {CYAN}; }}
+    #root .card .n {{ font-size: 120px; color: {CYAN}; font-style: italic; }}
     #root .s {{ font-size: 50px; color: {TEAL}; }}
-    #root .row {{ position: absolute; left: 150px; display: flex; align-items: center; gap: 26px; }}
+    #root .list {{ position: absolute; left: 0; right: 0; top: 930px; display: flex; justify-content: center; }}
+    #root .list > div {{ display: flex; flex-direction: column; gap: 30px; }}
+    #root .row {{ display: flex; align-items: center; gap: 26px; }}
     #root .chk {{ width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
       box-shadow: 0 6px 0 {TEAL}; flex: none; }}
     #root .rt {{ font-size: 58px; font-weight: 800; color: {TEAL}; }}""",
 f"""    <div class="bg"></div>
-    <div class="blk disp t" style="top:330px"><span class="w" id="s6-t">2 espacios</span></div>
+    <div class="blk serif t" style="top:310px"><span class="w" id="s6-t">2 espacios</span></div>
     <div class="blk sans s" style="top:450px; font-size:44px">{g}</div>
-    <div class="card" id="s6-c1" style="left:140px"><span class="disp n">01</span></div>
-    <div class="card" id="s6-c2" style="left:528px"><span class="disp n">02</span></div>
+    <div class="card" id="s6-c1" style="left:176px"><span class="serif n">01</span></div>
+    <div class="card" id="s6-c2" style="left:564px"><span class="serif n">02</span></div>
     <div class="blk sans s" style="top:830px">{h}</div>
-{rows}""",
+    <div class="list"><div>
+{rows}
+    </div></div>""",
 f"""    pop("#s6-t", 0.15);
     words({ig}, 0.7, 0.16);
     tl.fromTo("#s6-c1", {{ opacity: 0, y: 120, rotation: -8 }}, {{ opacity: 1, y: 0, rotation: -3, duration: 0.5, ease: "back.out(1.6)" }}, 1.2);
@@ -162,21 +170,21 @@ p3, ip3 = wspans("s7c", "para arrancar el 2027?")
 write("s7", "s7-conocerte.html", f"""
     #root .bg {{ background: {TEAL}; }}
     #root .q {{ font-size: 68px; color: #fff; }}
-    #root .hl {{ font-size: 50px; color: {LIME}; }}
-    #root .big {{ font-size: 88px; color: {LIME}; }}
-    #root .rose {{ font-size: 100px; color: {ROSE}; }}""",
+    #root .hl {{ font-size: 96px; color: {LIME}; }}
+    #root .big {{ font-size: 130px; color: {LIME}; }}
+    #root .rose {{ font-size: 110px; color: {ROSE}; }}""",
 f"""    <div class="bg"></div>
     <div id="s7-g1">
       <div class="blk sans q" style="top:560px">{p1}</div>
-      <div class="blk disp hl" style="top:660px"><span class="w" id="s7-emp">emprendimiento?</span></div>
+      <div class="blk serif it hl" style="top:650px"><span class="w" id="s7-emp">emprendimiento?</span></div>
     </div>
     <div id="s7-g2">
-      {compass("s7-c", 210, CYAN, LIME, ROSE, 504, 430)}
+      {compass("s7-c", 210, CYAN, LIME, ROSE, 540, 430)}
       <div class="blk sans q" style="top:580px; font-size:58px">{p2}</div>
-      <div class="blk disp" style="top:670px"><span class="w big" id="s7-bru">brújula</span></div>
-      <div class="blk sans q" style="top:800px; font-size:58px">{p3}</div>
+      <div class="blk serif it" style="top:650px"><span class="w big" id="s7-bru">brújula</span></div>
+      <div class="blk sans q" style="top:810px; font-size:58px">{p3}</div>
     </div>
-    <div class="blk disp" style="top:600px"><span class="w rose" id="s7-q1">queremos</span><br><span class="w big" id="s7-q2" style="font-size:76px">conocerte</span></div>""",
+    <div class="blk serif" style="top:580px"><span class="w rose" id="s7-q1">queremos</span><br><span class="w big" id="s7-q2" style="font-size:130px; font-style:italic">conocerte</span></div>""",
 f"""    words({ip1}, 0.2, 0.2);
     pop("#s7-emp", 0.65);
     out("#s7-g1", 1.85);
@@ -193,11 +201,11 @@ q2, iq2 = wspans("s9b", "a empezar el 2027 con")
 write("s9", "s9-direccion.html", f"""
     #root .bg {{ background: {LIME}; }}
     #root .l {{ font-size: 66px; color: {TEAL}; font-weight: 800; }}
-    #root .hero {{ font-size: 92px; color: {TEAL}; }}""",
+    #root .hero {{ font-size: 140px; color: {TEAL}; }}""",
 f"""    <div class="bg"></div>
-    {compass("s9-c", 200, TEAL, TEAL, "#ffffff", 504, 440)}
+    {compass("s9-c", 200, TEAL, TEAL, "#ffffff", 540, 440)}
     <div class="blk sans l" style="top:600px">{q1}<br>{q2}</div>
-    <div class="blk disp" style="top:800px"><span class="w hero" id="s9-hero">dirección!</span></div>""",
+    <div class="blk serif it" style="top:780px"><span class="w hero" id="s9-hero">dirección!</span></div>""",
 compass_js("s9-c", 0.0, 0) + f"""
     words({iq1}, 0.15, 0.2);
     words({iq2}, 0.6, 0.17);
@@ -208,18 +216,18 @@ compass_js("s9-c", 0.0, 0) + f"""
 write("s10", "s10-cierre.html", f"""
     #root .bg {{ background: {TEAL}; }}
     #root .flood {{ position: absolute; inset: 0; background: {LIME}; }}
-    #root .t1 {{ font-size: 96px; color: {LIME}; }}
-    #root .t2 {{ font-size: 96px; color: #fff; }}
+    #root .t1 {{ font-size: 140px; color: {LIME}; }}
+    #root .t2 {{ font-size: 110px; color: #fff; font-style: italic; }}
     #root .l {{ font-size: 54px; color: #fff; font-weight: 800; }}
     #root .s {{ font-size: 44px; color: {SKY}; font-weight: 600; }}
     #root .pill {{ display: inline-block; padding: 20px 38px 24px; border-radius: 999px; background: {ROSE}; color: {TEAL};
       font-size: 34px; font-weight: 800; white-space: nowrap; box-shadow: 0 9px 0 {CYAN}; }}""",
 f"""    <div class="bg"></div>
     <div class="flood" id="s10-flood"></div>
-    {compass("s10-c", 190, CYAN, LIME, ROSE, 504, 400)}
-    <div class="blk disp" style="top:540px"><span class="w t1" id="s10-t1">Brújula</span><br><span class="w t2" id="s10-t2">al 2027</span></div>
-    <div class="blk sans l" style="top:770px"><span class="w" id="s10-l1">2 becas completas.</span></div>
-    <div class="blk sans s" style="top:860px"><span class="w" id="s10-l2">Postulaciones abiertas hasta el 13/12.</span></div>
+    {compass("s10-c", 190, CYAN, LIME, ROSE, 540, 400)}
+    <div class="blk serif" style="top:520px"><span class="w t1" id="s10-t1">Brújula</span><br><span class="w t2" id="s10-t2">al 2027</span></div>
+    <div class="blk sans l" style="top:790px"><span class="w" id="s10-l1">2 becas completas.</span></div>
+    <div class="blk sans s" style="top:875px"><span class="w" id="s10-l2">Postulaciones abiertas hasta el 13/12.</span></div>
     <div class="blk sans" style="top:1000px"><span class="pill" id="s10-pill">Postulate desde el link de nuestra bio.</span></div>""",
 f"""    tl.fromTo("#s10-flood", {{ clipPath: "circle(100% at 50% 50%)" }}, {{ clipPath: "circle(0% at 50% 50%)", duration: 0.45, ease: "power2.inOut" }}, 0);
 """ + compass_js("s10-c", 0.25, 30) + f"""
