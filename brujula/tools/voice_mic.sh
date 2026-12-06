@@ -14,12 +14,12 @@ highshelf=f=9000:g=1.5,\
 deesser=i=0.35,\
 acompressor=threshold=-22dB:ratio=3.5:attack=6:release=90:makeup=4,\
 loudnorm=I=-16:TP=-1.5:LRA=7"
-for n in IMG_2130 IMG_2138 IMG_2148; do
+for n in IMG_2130 IMG_2138 IMG_2142 IMG_2148; do
   ffmpeg -v error -y -i "assets/raw/$n.mp4" -vn -ac 1 -ar 48000 -af "$FX" "assets/voice/$n-mic.wav"
   echo "$n listo"
 done
 # Segunda pasada: ganancia exacta a -16 LUFS con limitador de picos.
-for n in IMG_2130 IMG_2138 IMG_2148; do
+for n in IMG_2130 IMG_2138 IMG_2142 IMG_2148; do
   f="assets/voice/$n-mic.wav"
   I=$(ffmpeg -v info -i "$f" -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1 | awk '{print $2}')
   G=$(python3 -c "print(round(-16 - ($I), 2))")
