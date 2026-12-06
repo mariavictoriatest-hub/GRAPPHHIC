@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1350px; overflow: hidden; background: #000; }
+      #root { width: 100%; height: 100%; position: relative; overflow: hidden; background: #000; }
+      #scene { position: absolute; inset: 0; overflow: hidden; }
+      .layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; }
+      .bg { width: 1080px; height: 1350px; }
+      .win { width: 880px; height: 980px; filter: drop-shadow(0 18px 30px rgba(0,0,0,.28)); }
+      #sel { width: 10px; height: 10px; border-radius: 14px; background: rgba(255,255,255,.38);
+             border: 2px solid rgba(255,255,255,.75); opacity: 0; }
+      #cursor { width: 40px; height: 65px; image-rendering: pixelated; z-index: 50;
+                filter: drop-shadow(2px 3px 0 rgba(0,0,0,.25)); }
+      /* --- Monitor texture (yt-screen-warp fx, siempre visible) --- */
+      .screen-fx { position: absolute; inset: 0; pointer-events: none; z-index: 80;
+        background:
+          linear-gradient(115deg, rgba(255,255,255,.10) 0%, transparent 32%),
+          repeating-linear-gradient(0deg, rgba(0,0,0,.11) 0 1px, transparent 1px 3px),
+          repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 1px, transparent 1px 4px);
+        box-shadow: inset 0 0 140px rgba(0,0,0,.45), inset 0 0 10px rgba(0,0,0,.55); }
+      .screen-rgb { position: absolute; inset: 0; pointer-events: none; z-index: 79; mix-blend-mode: multiply; opacity: .10;
+        background: repeating-linear-gradient(90deg, #ff4d4d 0 1px, #4dff6a 1px 2px, #4d6bff 2px 3px); }
+      #band { position: absolute; left: 0; top: 0; width: 1080px; height: 260px; z-index: 81; pointer-events: none;
+        background: linear-gradient(180deg, transparent, rgba(255,255,255,.07) 50%, transparent); }
+      .bezel { position: absolute; inset: 0; z-index: 82; pointer-events: none; border-radius: 26px;
+        box-shadow: 0 0 0 40px #000, inset 0 0 0 2px rgba(255,255,255,.05); }
+      #black { position: absolute; inset: 0; background: #000; z-index: 100; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="64.3" data-width="1080" data-height="1350">
+      <div id="scene" class="clip" data-start="0" data-duration="64.3" data-track-index="0">
+        <img id="bgA" class="layer bg" src="assets/layers/fondo-escritorio.jpg" alt="" />
+        <img id="bgB" class="layer bg" src="assets/layers/fondo-ventanas.jpg" alt="" />
+        <div id="sel" class="layer"></div>
+        <img id="d-paid" class="layer" src="assets/layers/carpeta-paid-escritorio.png" alt="" />
+        <img id="d-dis" class="layer" src="assets/layers/carpeta-dis-escritorio.png" alt="" />
+        <img id="d-auto" class="layer" src="assets/layers/carpeta-auto-escritorio.png" alt="" />
+        <img id="d-smm" class="layer" src="assets/layers/carpeta-smm-escritorio.png" alt="" />
+        <img id="d-dmm" class="layer" src="assets/layers/carpeta-dmm-escritorio.png" alt="" />
+        <img id="r-paid" class="layer" src="assets/layers/carpeta-paid-fila.png" alt="" />
+        <img id="r-dis" class="layer" src="assets/layers/carpeta-dis-fila.png" alt="" />
+        <img id="r-auto" class="layer" src="assets/layers/carpeta-auto-fila.png" alt="" />
+        <img id="r-smm" class="layer" src="assets/layers/carpeta-smm-fila.png" alt="" />
+        <img id="r-dmm" class="layer" src="assets/layers/carpeta-dmm-fila.png" alt="" />
+        <img id="w-dmm" class="layer win" src="assets/layers/ventana-dmm.png" alt="" />
+        <img id="w-smm" class="layer win" src="assets/layers/ventana-smm.png" alt="" />
+        <img id="w-paid" class="layer win" src="assets/layers/ventana-paid.png" alt="" />
+        <img id="w-auto" class="layer win" src="assets/layers/ventana-auto.png" alt="" />
+        <img id="w-dis" class="layer win" src="assets/layers/ventana-dis.png" alt="" />
+        <img id="cursor" class="layer" src="assets/layers/cursor.png" alt="" />
+        <div class="screen-rgb"></div>
+        <div class="screen-fx"></div>
+        <div id="band" class="layer"></div>
+        <div class="bezel"></div>
+        <div id="black"></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const KEYS = ["paid", "dis", "auto", "smm", "dmm"];
+      const SR = 160 / 212; // escala fila / escritorio
+      // posición del ícono (esquina sup-izq) y offset del ícono dentro del recorte
+      const DESK = { paid: [128, 210], dis: [411, 365], auto: [411, 650], smm: [741, 80], dmm: [779, 520] };
+      const DOFF = { paid: [0, 0], dis: [6, 0], auto: [27, 0], smm: [1, 0], dmm: [0, 0] };
+      const ROFF = { paid: [0, 0], dis: [1, 0], auto: [22, 0], smm: [0, 0], dmm: [16, 0] };
+      const ROWS = {
+        5: { smm: [115, 65], paid: [344, 65], auto: [571, 65], dis: [803, 64] },
+        6: { dmm: [115, 64], paid: [344, 65], auto: [571, 65], dis: [803, 64] },
+        7: { smm: [115, 65], dmm: [345, 64], auto: [571, 65], dis: [803, 64] },
+        8: { paid: [117, 65], dmm: [340, 63], smm: [572, 65], dis: [803, 64] },
+        9: { auto: [121, 65], paid: [348, 65], dmm: [571, 63], smm: [803, 65] },
+      };
+      const WIN = { 5: "dmm", 6: "smm", 7: "paid", 8: "auto", 9: "dis" };
+      const WX = 100, WY = 277, WW = 880;
+      const $ = (id) => document.getElementById(id);
+
+      const S = (t, el, v) => tl.set(el, v, t);
+      const T = (t, el, from, to) => tl.fromTo(el, from, Object.assign({ immediateRender: false }, to), t);
+
+      // transform para poner el ícono de un recorte en (X,Y) con escala sc
+      const dPos = (k, X, Y, sc) => ({ x: X - DOFF[k][0] * sc, y: Y - DOFF[k][1] * sc, scale: sc });
+      const rPos = (k, X, Y, sc) => ({ x: X - ROFF[k][0] * sc, y: Y - ROFF[k][1] * sc, scale: sc });
+      const winFrom = (X, Y, w) => ({ x: X, y: Y, scale: w / WW });
+      const winFull = { x: WX, y: WY, scale: 1 };
+      const lerpWin = (a, p) => ({ x: a.x + (WX - a.x) * p, y: a.y + (WY - a.y) * p, scale: a.scale + (1 - a.scale) * p });
+
+      function state(t, piece, win) {
+        S(t, "#bgA", { opacity: 1, x: 0, y: 0 });
+        S(t, "#bgB", { opacity: piece === 4 ? 0 : 1, x: 0, y: 0 });
+        S(t, "#sel", { opacity: 0 });
+        KEYS.forEach((k) => {
+          const d = DESK[k];
+          S(t, "#d-" + k, Object.assign(dPos(k, d[0], d[1], 1), { opacity: piece === 4 ? 1 : 0, filter: "brightness(1)" }));
+          const r = piece !== 4 && ROWS[piece][k];
+          S(t, "#r-" + k, Object.assign(r ? rPos(k, r[0], r[1], 1) : rPos(k, d[0], d[1], 1), { opacity: r ? 1 : 0, filter: "brightness(1)" }));
+          S(t, "#w-" + k, Object.assign({}, winFull, { opacity: k === win ? 1 : 0, zIndex: k === win ? 20 : 10 }));
+        });
+      }
+
+      function moveCursor(t, from, to, dur) {
+        T(t, "#cursor", { x: from[0], y: from[1] }, { x: to[0], y: to[1], duration: dur || 1.1, ease: "power2.inOut" });
+      }
+      function press(t) {
+        T(t, "#cursor", { scale: 1 }, { scale: 0.86, duration: 0.05, ease: "power1.out" });
+        T(t + 0.07, "#cursor", { scale: 0.86 }, { scale: 1, duration: 0.06, ease: "power1.out" });
+      }
+      function dblclick(t, img, box) {
+        S(t, "#sel", { x: box[0] - 10, y: box[1] - 8, width: box[2] + 20, height: box[3] + 16, opacity: 1 });
+        press(t); press(t + 0.2);
+        T(t, img, { filter: "brightness(1)" }, { filter: "brightness(0.8)", duration: 0.05 });
+      }
+
+      // ---------- CLIP 1 (pieza 4 -> 5) ----------
+      const C = [0, 15, 27.7, 40.4, 53.1];
+      {
+        const t0 = C[0];
+        state(t0, 4, null);
+        S(t0, "#cursor", { x: 972, y: 275, scale: 1, opacity: 1 });
+        T(t0, "#black", { opacity: 1 }, { opacity: 0, duration: 0.3 });
+        const dc = [DESK.dmm[0] + 106, DESK.dmm[1] + 74];
+        moveCursor(t0 + 0.6, [972, 275], dc, 1.2);
+        dblclick(t0 + 1.9, "#d-dmm", [DESK.dmm[0], DESK.dmm[1], 212, 148]);
+        const to = t0 + 2.3;
+        S(to, "#w-dmm", { zIndex: 20 });
+        T(to, "#w-dmm", winFrom(DESK.dmm[0], DESK.dmm[1], 212), Object.assign({}, winFull, { duration: 0.9, ease: "power3.out" }));
+        T(to, "#w-dmm", { opacity: 0 }, { opacity: 1, duration: 0.22 });
+        T(to, "#d-dmm", { opacity: 1 }, { opacity: 0, duration: 0.2 });
+        T(to + 0.1, "#sel", { opacity: 1 }, { opacity: 0, duration: 0.2 });
+        T(to, "#bgB", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power1.inOut" });
+        ["smm", "paid", "auto", "dis"].forEach((k, i) => {
+          const d = DESK[k], r = ROWS[5][k], st = to + 0.05 + i * 0.06;
+          T(st, "#d-" + k, Object.assign(dPos(k, d[0], d[1], 1), { opacity: 1 }),
+            Object.assign(dPos(k, r[0], r[1], SR), { opacity: 0, duration: 0.95, ease: "power3.inOut" }));
+          T(st, "#r-" + k, Object.assign(rPos(k, d[0], d[1], 1 / SR), { opacity: 0 }),
+            Object.assign(rPos(k, r[0], r[1], 1), { opacity: 1, duration: 0.95, ease: "power3.inOut" }));
+        });
+        // el cursor se aparta de la ventana durante la espera
+        moveCursor(to + 1.2, dc, [1012, 760], 1.4);
+      }
+
+      // ---------- CLIPS 2-5 ----------
+      function clip(i) {
+        const t0 = C[i - 1];
+        const prevPiece = 3 + i, piece = 4 + i;
+        const prevKey = WIN[prevPiece], key = WIN[piece];
+        const src = ROWS[prevPiece][key];
+        const start = winFrom(src[0], src[1], 160);
+        const partial = lerpWin(start, 0.35);
+        const clickPt = [src[0] + 80, src[1] + 56];
+        state(t0, prevPiece, prevKey);
+        S(t0, "#w-" + key, { zIndex: 30 });
+        S(t0, "#r-" + key, { opacity: 0.5 });
+        S(t0, "#cursor", { x: clickPt[0], y: clickPt[1], scale: 1, opacity: 1 });
+        T(t0, "#black", { opacity: 1 }, { opacity: 0, duration: 0.25 });
+        // termina de abrirse la ventana clickeada
+        T(t0, "#w-" + key, Object.assign({}, partial, { opacity: 1 }), Object.assign({}, winFull, { duration: 0.85, ease: "power3.out" }));
+        T(t0, "#r-" + key, { opacity: 0.5 }, { opacity: 0, duration: 0.2 });
+        // la ventana anterior se minimiza a su nueva carpeta
+        const dst = ROWS[piece][prevKey];
+        T(t0 + 0.05, "#w-" + prevKey, winFull, Object.assign(winFrom(dst[0], dst[1], 160), { duration: 0.8, ease: "power3.inOut" }));
+        T(t0 + 0.6, "#w-" + prevKey, { opacity: 1 }, { opacity: 0, duration: 0.25 });
+        S(t0, "#r-" + prevKey, rPos(prevKey, dst[0], dst[1], 1));
+        T(t0 + 0.6, "#r-" + prevKey, { opacity: 0 }, { opacity: 1, duration: 0.3 });
+        // reordenamiento de la fila superior
+        KEYS.forEach((k) => {
+          const a = ROWS[prevPiece][k], b = ROWS[piece][k];
+          if (k === key || k === prevKey || !a || !b) return;
+          if (a[0] === b[0] && a[1] === b[1]) return;
+          T(t0 + 0.05, "#r-" + k, rPos(k, a[0], a[1], 1), Object.assign(rPos(k, b[0], b[1], 1), { duration: 0.8, ease: "power3.inOut" }));
+        });
+        return { t0, key, clickPt };
+      }
+
+      function nextOpen(t, piece, fromPt) {
+        // doble click en la siguiente carpeta y empieza a abrirse -> corte
+        const nKey = WIN[piece + 1], r = ROWS[piece][nKey];
+        const target = [r[0] + 80, r[1] + 56];
+        moveCursor(t - 1.3, fromPt, target, 1.1);
+        dblclick(t, "#r-" + nKey, [r[0], r[1], 160, 112]);
+        const start = winFrom(r[0], r[1], 160);
+        S(t + 0.4, "#w-" + nKey, { zIndex: 30 });
+        T(t + 0.4, "#w-" + nKey, Object.assign({}, start, { opacity: 0 }), Object.assign(lerpWin(start, 0.35), { opacity: 1, duration: 0.4, ease: "power2.in" }));
+        T(t + 0.4, "#r-" + nKey, { opacity: 1 }, { opacity: 0.5, duration: 0.3 });
+        T(t + 0.45, "#sel", { opacity: 1 }, { opacity: 0, duration: 0.2 });
+      }
+
+      // clip 1: espera 8 s y doble click en "Social Media Manager"
+      nextOpen(C[0] + 3.2 + 8, 5, [1012, 760]);
+      // clips 2-4
+      [2, 3, 4].forEach((i) => {
+        const c = clip(i);
+        nextOpen(c.t0 + 0.9 + 8, 4 + i, c.clickPt);
+      });
+
+      // ---------- CLIP 5: cerrar ventana y volver al escritorio ----------
+      {
+        const c = clip(5);
+        const tc = c.t0 + 0.9 + 8; // click en la X
+        const xPt = [922, 326];
+        moveCursor(tc - 1.3, c.clickPt, xPt, 1.1);
+        press(tc);
+        T(tc + 0.1, "#w-dis", winFull, { x: WX + WW * 0.04, y: WY + 980 * 0.04, scale: 0.92, duration: 0.3, ease: "power2.in" });
+        T(tc + 0.1, "#w-dis", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.in" });
+        const tf = tc + 0.3;
+        T(tf, "#bgB", { opacity: 1 }, { opacity: 0, duration: 1.0, ease: "power1.inOut" });
+        ["auto", "paid", "dmm", "smm"].forEach((k, j) => {
+          const d = DESK[k], r = ROWS[9][k], st = tf + j * 0.06;
+          T(st, "#r-" + k, Object.assign(rPos(k, r[0], r[1], 1), { opacity: 1 }),
+            Object.assign(rPos(k, d[0], d[1], 1 / SR), { opacity: 0, duration: 1.0, ease: "power3.inOut" }));
+          T(st, "#d-" + k, Object.assign(dPos(k, r[0], r[1], SR), { opacity: 0 }),
+            Object.assign(dPos(k, d[0], d[1], 1), { opacity: 1, duration: 1.0, ease: "power3.inOut" }));
+        });
+        const dd = DESK.dis;
+        T(tf + 0.2, "#d-dis", Object.assign(dPos("dis", dd[0] + 21, dd[1] + 15, 0.8), { opacity: 0 }),
+          Object.assign(dPos("dis", dd[0], dd[1], 1), { opacity: 1, duration: 0.7, ease: "back.out(1.6)" }));
+        moveCursor(tf + 0.6, xPt, [972, 275], 1.0);
+      }
+
+      // ---------- cortes negros de 3 s ----------
+      [12, 24.7, 37.4, 50.1].forEach((t) => { S(t, "#black", { opacity: 1 }); });
+
+      // banda de barrido del monitor
+      T(0, "#band", { y: -260 }, { y: 1350, duration: 5.5, ease: "none", repeat: 11 });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
