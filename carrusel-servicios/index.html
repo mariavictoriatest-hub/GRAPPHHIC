@@ -160,7 +160,7 @@
         S(t0, "#cursor", { x: clickPt[0], y: clickPt[1], scale: 1, opacity: 1 });
         T(t0, "#black", { opacity: 1 }, { opacity: 0, duration: 0.25 });
         // termina de abrirse la ventana clickeada
-        T(t0, "#w-" + key, Object.assign({}, partial, { opacity: 1 }), Object.assign({}, winFull, { duration: 0.85, ease: "power3.out" }));
+        T(t0, "#w-" + key, Object.assign({}, partial, { opacity: 1 }), Object.assign({}, winFull, { opacity: 1, duration: 0.85, ease: "power3.out" }));
         T(t0, "#r-" + key, { opacity: 0.5 }, { opacity: 0, duration: 0.2 });
         // la ventana anterior se minimiza a su nueva carpeta
         const dst = ROWS[piece][prevKey];
