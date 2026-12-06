@@ -17,7 +17,7 @@
     #root .bg { background: #ffe0ea; }
     #root .k { font-size: 56px; color: #016c7a; }
     #root .t1 { font-size: 130px; color: #016c7a; }
-    #root .t2 { font-size: 110px; color: #00c4cc; font-style: italic; }
+    #root .t2 { font-size: 130px; color: #00c4cc; }
     #root .pill { display: inline-block; padding: 22px 48px 26px; border-radius: 999px; background: #9afd7f;
       color: #016c7a; font-size: 92px; box-shadow: 0 12px 0 #016c7a; }
     #root .pill2 { display: inline-block; padding: 16px 40px 20px; border-radius: 999px; background: #00c4cc;
@@ -33,8 +33,8 @@
       <g id="s5-c-needle"><polygon points="0,-33 8,0 -8,0" fill="#00c4cc"/><polygon points="0,33 8,0 -8,0" fill="#9afd7f"/><circle r="3.6" fill="#fff"/></g>
     </svg>
     <div class="blk sans k" style="top:450px"><span class="w" id="s5-k">Creamos</span></div>
-    <div class="blk serif" style="top:515px"><span class="w t1" id="s5-t1">Brújula</span><br><span class="w t2" id="s5-t2">al 2027</span></div>
-    <div class="blk sans k" style="top:775px; font-size:50px"><span class="w" id="s5e0">y</span> <span class="w" id="s5e1">vamos</span> <span class="w" id="s5e2">a</span> <span class="w" id="s5e3">otorgar</span></div>
+    <div class="blk serif" style="top:515px; line-height:0.9"><span class="w t1" id="s5-t1">Brújula</span><br><span class="w t2" id="s5-t2">al 2027</span></div>
+    <div class="blk sans k" style="top:775px; font-size:50px"><span class="w" id="s5e0">Vamos</span> <span class="w" id="s5e1">a</span> <span class="w" id="s5e2">otorgar</span></div>
     <div class="blk disp" style="top:850px"><span class="pill" id="s5-pill">2 becas</span></div>
     <div class="blk sans k" style="top:1015px; font-size:46px"><span class="w" id="s5f0">para</span> <span class="w" id="s5f1">realizar</span> <span class="w" id="s5f2">una</span> <span class="w" id="s5f3">Sesión</span> <span class="w" id="s5f4">Brújula</span> <span class="w" id="s5f5">completa</span></div>
     <div class="blk disp" style="top:1140px"><span class="pill2" id="s5-stamp">sin costo</span></div>
@@ -55,16 +55,16 @@
     function out(sel, t) {
       tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, t);
     }
-    tl.fromTo("#s5-c-ring", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, 0.05);
-    tl.fromTo("#s5-c-ticks", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.39999999999999997);
+    tl.fromTo("#s5-c-ring", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, 0.0);
+    tl.fromTo("#s5-c-ticks", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.35);
     tl.fromTo("#s5-c-needle", { rotation: -300, scale: 0, transformOrigin: "50% 50%" },
-      { rotation: 35, scale: 1, duration: 1.1, ease: "elastic.out(1, 0.55)" }, 0.25);
-    words(["#s5-k"], 0.3, 0);
-    pop("#s5-t1", 0.6); pop("#s5-t2", 0.95);
-    words(['#s5e0', '#s5e1', '#s5e2', '#s5e3'], 2.0, 0.17);
-    pop("#s5-pill", 2.75, { rotation: -10, toRot: -3 });
-    words(['#s5f0', '#s5f1', '#s5f2', '#s5f3', '#s5f4', '#s5f5'], 3.4, 0.17);
-    pop("#s5-stamp", 4.9, { scale: 2.2, rotation: 12, toRot: 2 });
+      { rotation: 35, scale: 1, duration: 1.1, ease: "elastic.out(1, 0.55)" }, 0.2);
+    words(["#s5-k"], 0.27, 0);
+    pop("#s5-t1", 0.93); pop("#s5-t2", 1.63);
+    words(['#s5e0', '#s5e1', '#s5e2'], 3.42, 0.17);
+    pop("#s5-pill", 4.18, { rotation: -10, toRot: -3 });
+    words(['#s5f0', '#s5f1', '#s5f2', '#s5f3', '#s5f4', '#s5f5'], 5.06, 0.17);
+    pop("#s5-stamp", 7.85, { scale: 2.2, rotation: 12, toRot: 2 });
     window.__timelines["s5"] = tl;
   </script>
 </template>

@@ -56,18 +56,18 @@
     function out(sel, t) {
       tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, t);
     }
-    words(['#s7a0', '#s7a1'], 0.2, 0.2);
-    pop("#s7-emp", 0.65);
+    words(['#s7a0', '#s7a1'], 0.3, 0.2);
+    pop("#s7-emp", 0.66);
     out("#s7-g1", 1.85);
-    tl.fromTo("#s7-c-ring", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, 2.0);
-    tl.fromTo("#s7-c-ticks", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.35);
+    tl.fromTo("#s7-c-ring", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, 1.95);
+    tl.fromTo("#s7-c-ticks", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.3);
     tl.fromTo("#s7-c-needle", { rotation: -300, scale: 0, transformOrigin: "50% 50%" },
-      { rotation: 45, scale: 1, duration: 1.1, ease: "elastic.out(1, 0.55)" }, 2.2);
-    words(['#s7b0', '#s7b1', '#s7b2', '#s7b3'], 2.1, 0.18);
-    pop("#s7-bru", 2.9);
-    words(['#s7c0', '#s7c1', '#s7c2', '#s7c3'], 3.4, 0.2);
-    out("#s7-g2", 5.0);
-    pop("#s7-q1", 5.2); pop("#s7-q2", 5.45, { scale: 0.4 });
+      { rotation: 45, scale: 1, duration: 1.1, ease: "elastic.out(1, 0.55)" }, 2.15);
+    words(['#s7b0', '#s7b1', '#s7b2', '#s7b3'], 2.16, 0.18);
+    pop("#s7-bru", 3.38);
+    words(['#s7c0', '#s7c1', '#s7c2', '#s7c3'], 3.94, 0.2);
+    out("#s7-g2", 5.75);
+    pop("#s7-q1", 6.05); pop("#s7-q2", 6.3, { scale: 0.4 });
     window.__timelines["s7"] = tl;
   </script>
 </template>

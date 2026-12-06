@@ -1,22 +1,26 @@
-# Brújula al 2027 — montaje v3 (vertical 1080×1920, 30 fps, 55.16 s)
+# Brújula al 2027 — montaje v4 (vertical 1080×1920, 30 fps, 61.7 s)
 
-| # | Tiempo | Guión | Fuente |
-|---|--------|-------|--------|
-| 1 | 0.0–7.8 | "Emprender muchas veces significa hacer de todo…" | IMG_2130 (desde 1.3 s) + chips animados Vender / Comunicar / Administrar / Resolver problemas |
-| – | 7.5–8.1 | PAUSA / TRANSICIÓN | Wipe brújula |
-| 2 | 7.8–13.5 | "Y muchas veces no tenés que trabajar más horas… parar…" | IMG_2138 (desde 1.1 s), punch-in en "parar" |
-| 3 | 13.5–15.86 | "Cambiá de perspectiva" (Nati, con su audio) | IMG_2142 4.98–7.34 s; Nati recortada (`assets/cutout/nati-cambia.webm`): "cambiá" pasa detrás de su cabeza, "de perspectiva" sobre su cuerpo; salida: el texto se da vuelta |
-| 4 | 15.86–20.46 | VOZ EN OFF: "Por eso decidimos hacer algo especial…" | Animado (s4) |
-| 5 | 20.46–26.66 | VOZ EN OFF: "Creamos Brújula al 2027… dos becas… sin costo" | Animado (s5) |
-| 6 | 26.66–32.86 | VOZ EN OFF: "Dos espacios… claridad, dirección y un plan" | Animado (s6) |
-| 7 | 32.86–39.86 | VOZ EN OFF: "Si tenés un emprendimiento… queremos conocerte" | Animado (s7) |
-| 8 | 39.86–46.46 | "Las postulaciones están abiertas hasta el 14 de diciembre…" | IMG_2148 (desde 0.6 s) + tarjeta de fecha |
-| 9 | 46.46–49.66 | VOZ EN OFF: "¡Queremos ayudarte a empezar el 2027 con dirección!" | Animado (s9) |
-| 10 | 49.66–55.16 | Texto final | Animado (s10) |
+| # | Tiempo | Contenido | Fuente |
+|---|--------|-----------|--------|
+| 1 | 0.00–7.80 | "Emprender muchas veces significa hacer de todo…" | IMG_2130 (desde 1.3 s) + píldoras Vender / Comunicar / Administrar / Resolver problemas |
+| 2 | 7.80–13.55 | "Y muchas veces no tenés que trabajar más horas… parar…" | IMG_2138 (desde 1.1 s) |
+| 4 | 13.55–18.25 | VO "Por eso decidimos hacer algo especial para el próximo año." | Animado + `vo-especial` |
+| 5 | 18.25–27.15 | VO "Creamos Brújula al 2027. Vamos a otorgar dos becas…" | Animado + `vo-creamos`, `vo-becas` (sin "porque sabemos que emprender no es fácil") |
+| 6 | 27.15–36.15 | VO "Dos espacios… claridad, dirección y un plan para avanzar." | Animado + `vo-espacios` |
+| 7 | 36.15–44.05 | VO "¿Tenés un emprendimiento?… Queremos conocerte." | Animado + `vo-tenes`, `vo-sentis`, `vo-conocerte` |
+| 8 | 44.05–50.65 | "Las postulaciones están abiertas hasta el 14 de diciembre…" | IMG_2148 (desde 0.6 s) + tarjeta de fecha |
+| 9 | 50.65–53.85 | "¡Queremos ayudarte a empezar el 2027 con dirección!" (sin VO grabada) | Animado |
+| 3 | 53.85–56.21 | Nati: "Cambiá de perspectiva" | IMG_2142 4.98–7.34 s (`assets/cutout/IMG_2142-cambia.mp4`) + recorte `nati-cambia.webm` de los mismos cuadros |
+| 10 | 56.21–61.71 | Placa final | Animado |
 
-- Las escenas animadas están cronometradas a un ritmo estimado de voz en off (~2.8 palabras/s). Cuando llegue la locución, se re-cronometran en `tools/build_scenes.py`.
-- Subtítulos: `tools/build_captions.py` (tiempos por palabra de la transcripción, corregidos a mano).
-- Tipografía de títulos: **Anybody Black Expanded** como reemplazo provisorio de *Extenda 100 Yotta* (licencia comercial). Para usar la original, poner el .woff2 en `assets/fonts/` y cambiar el `src` del `@font-face "Brand Display"`.
-- Voz en cámara procesada "con micrófono" con `tools/voice_mic.sh` (limpieza de ruido, EQ, compresión, −16 LUFS): `assets/voice/*-mic.wav`; los videos van muteados.
-- Tipografías: DM Sans (texto), DM Serif Display (títulos y resaltados), Anybody Black Expanded solo en las píldoras.
-- Pendiente: voz en off, música, fecha a confirmar (en cámara dice 14/12, texto final 13/12).
+## Audio — `tools/audio_match.py`
+Todas las voces (4 clips en cámara + locución) pasan por la misma cadena: limpieza (rumble, ruido, sala; más fuerte en la toma cenital), EQ de igualación al timbre promedio de todas, presencia "de micrófono", compresión y −16 LUFS por tramo. Resultado en `assets/voice/`. Los videos van muteados.
+
+## Color — `tools/grade/*.json` (aplicado con `hyperframes media-treatment`)
+Igualación por clip (exposición, negros, temperatura medidos en el tramo usado) + look común: sombras con tinte teal de marca, altas luces crema, curva suave tipo película, verdes apenas hacia el verde de marca. La placa y el recorte de la toma cenital llevan el mismo grade.
+
+## Tipografías
+DM Sans (texto y subtítulos), DM Serif Display (títulos y resaltados), Anybody Black Expanded (reemplazo de Extenda 100 Yotta) solo en las píldoras.
+
+## Pendiente
+Música. Confirmar fecha (en cámara dice 14/12; placa final 13/12).

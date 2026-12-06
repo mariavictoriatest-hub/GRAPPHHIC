@@ -1,5 +1,5 @@
 """Generates the animated scene files (compositions/s*.html). Edit copy/timings here, then re-run.
-Timings follow an estimated voice-over pace (~2.8 words/s) until the real VO arrives."""
+Timings follow the recorded voice-over (assets/voice/vo-*.wav, word times in tools/vo.words.json)."""
 import os
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "compositions")
 TEAL, CYAN, SKY, LIME, ROSE = "#016c7a", "#00c4cc", "#90e2ff", "#9afd7f", "#ffe0ea"
@@ -75,8 +75,8 @@ def write(id_, fname, css, html, js):
 # ---------- S4 · "Por eso decidimos hacer algo especial antes de empezar el próximo año." (4.6 s)
 a, ia = wspans("s4a", "Por eso decidimos")
 b, ib = wspans("s4b", "hacer algo")
-c, ic = wspans("s4c", "antes de empezar")
-d, id_ = wspans("s4d", "el próximo año.")
+c, ic = wspans("s4c", "para el")
+d, id_ = wspans("s4d", "próximo año.")
 write("s4", "s4-especial.html", f"""
     #root .bg {{ background: {TEAL}; }}
     #root .ghost {{ position: absolute; left: 0; right: 0; top: 1130px; text-align: center; font-size: 300px;
@@ -90,24 +90,24 @@ f"""    <div class="bg"></div>
     <div class="blk serif it hero" style="top:615px"><span class="w" id="s4-hero">especial</span></div>
     <svg class="spark" id="s4-sp1" style="left:150px; top:600px" viewBox="-10 -10 20 20"><path d="M0-10 2.5-2.5 10 0 2.5 2.5 0 10-2.5 2.5-10 0-2.5-2.5Z" fill="{ROSE}"/></svg>
     <svg class="spark" id="s4-sp2" style="left:820px; top:770px" viewBox="-10 -10 20 20"><path d="M0-10 2.5-2.5 10 0 2.5 2.5 0 10-2.5 2.5-10 0-2.5-2.5Z" fill="{SKY}"/></svg>
-    <div class="blk sans l" style="top:820px">{c}<br>{d}</div>""",
+    <div class="blk sans l" style="top:820px">{c} {d}</div>""",
 f"""    tl.fromTo("#s4-ghost", {{ opacity: 0, y: 80 }}, {{ opacity: 0.55, y: 0, duration: 0.9, ease: "expo.out" }}, 0.1);
-    words({ia}, 0.25, 0.2);
-    words({ib}, 0.85, 0.2);
-    pop("#s4-hero", 1.3);
-    tl.fromTo(["#s4-sp1","#s4-sp2"], {{ scale: 0, rotation: -90 }}, {{ scale: 1, rotation: 0, duration: 0.4, stagger: 0.08, ease: "back.out(2.5)" }}, 1.45);
-    words({ic}, 2.1, 0.2);
-    words({id_}, 2.75, 0.22);
-    tl.fromTo("#s4-ghost", {{ webkitTextStrokeColor: "{CYAN}" }}, {{ webkitTextStrokeColor: "{LIME}", duration: 0.3 }}, 3.2);""")
+    words({ia}, 0.33, 0.2);
+    words({ib}, 1.58, 0.2);
+    pop("#s4-hero", 2.27);
+    tl.fromTo(["#s4-sp1","#s4-sp2"], {{ scale: 0, rotation: -90 }}, {{ scale: 1, rotation: 0, duration: 0.4, stagger: 0.08, ease: "back.out(2.5)" }}, 2.42);
+    words({ic}, 2.75, 0.2);
+    words({id_}, 3.6, 0.22);
+    tl.fromTo("#s4-ghost", {{ webkitTextStrokeColor: "{CYAN}" }}, {{ webkitTextStrokeColor: "{LIME}", duration: 0.3 }}, 3.85);""")
 
 # ---------- S5 · "Creamos Brújula al 2027 y vamos a otorgar dos becas para realizar una Sesión Brújula completa, sin costo" (6.2 s)
-e, ie = wspans("s5e", "y vamos a otorgar")
+e, ie = wspans("s5e", "Vamos a otorgar")
 f_, if_ = wspans("s5f", "para realizar una Sesión Brújula completa")
 write("s5", "s5-brujula.html", f"""
     #root .bg {{ background: {ROSE}; }}
     #root .k {{ font-size: 56px; color: {TEAL}; }}
     #root .t1 {{ font-size: 130px; color: {TEAL}; }}
-    #root .t2 {{ font-size: 110px; color: {CYAN}; font-style: italic; }}
+    #root .t2 {{ font-size: 130px; color: {CYAN}; }}
     #root .pill {{ display: inline-block; padding: 22px 48px 26px; border-radius: 999px; background: {LIME};
       color: {TEAL}; font-size: 92px; box-shadow: 0 12px 0 {TEAL}; }}
     #root .pill2 {{ display: inline-block; padding: 16px 40px 20px; border-radius: 999px; background: {CYAN};
@@ -115,20 +115,21 @@ write("s5", "s5-brujula.html", f"""
 f"""    <div class="bg"></div>
     {compass("s5-c", 200, TEAL, CYAN, LIME, 540, 330)}
     <div class="blk sans k" style="top:450px"><span class="w" id="s5-k">Creamos</span></div>
-    <div class="blk serif" style="top:515px"><span class="w t1" id="s5-t1">Brújula</span><br><span class="w t2" id="s5-t2">al 2027</span></div>
+    <div class="blk serif" style="top:515px; line-height:0.9"><span class="w t1" id="s5-t1">Brújula</span><br><span class="w t2" id="s5-t2">al 2027</span></div>
     <div class="blk sans k" style="top:775px; font-size:50px">{e}</div>
     <div class="blk disp" style="top:850px"><span class="pill" id="s5-pill">2 becas</span></div>
     <div class="blk sans k" style="top:1015px; font-size:46px">{f_}</div>
     <div class="blk disp" style="top:1140px"><span class="pill2" id="s5-stamp">sin costo</span></div>""",
-compass_js("s5-c", 0.05) + f"""
-    words(["#s5-k"], 0.3, 0);
-    pop("#s5-t1", 0.6); pop("#s5-t2", 0.95);
-    words({ie}, 2.0, 0.17);
-    pop("#s5-pill", 2.75, {{ rotation: -10, toRot: -3 }});
-    words({if_}, 3.4, 0.17);
-    pop("#s5-stamp", 4.9, {{ scale: 2.2, rotation: 12, toRot: 2 }});""")
+compass_js("s5-c", 0.0) + f"""
+    words(["#s5-k"], 0.27, 0);
+    pop("#s5-t1", 0.93); pop("#s5-t2", 1.63);
+    words({ie}, 3.42, 0.17);
+    pop("#s5-pill", 4.18, {{ rotation: -10, toRot: -3 }});
+    words({if_}, 5.06, 0.17);
+    pop("#s5-stamp", 7.85, {{ scale: 2.2, rotation: 12, toRot: 2 }});""")
 
 # ---------- S6 · "Dos espacios para acompañar a dos emprendimientos que hoy necesitan claridad, dirección y un plan para avanzar" (6.2 s)
+S6_ROWS = [4.98, 5.98, 7.44]  # claridad · dirección · un plan (vo-espacios + 0.2 s)
 g, ig = wspans("s6g", "para acompañar a dos emprendimientos")
 h, ih = wspans("s6h", "que hoy necesitan")
 items = [("Claridad", LIME), ("Dirección", ROSE), ("Un plan para avanzar", "#ffffff")]
@@ -155,13 +156,13 @@ f"""    <div class="bg"></div>
     <div class="list"><div>
 {rows}
     </div></div>""",
-f"""    pop("#s6-t", 0.15);
-    words({ig}, 0.7, 0.16);
-    tl.fromTo("#s6-c1", {{ opacity: 0, y: 120, rotation: -8 }}, {{ opacity: 1, y: 0, rotation: -3, duration: 0.5, ease: "back.out(1.6)" }}, 1.2);
-    tl.fromTo("#s6-c2", {{ opacity: 0, y: 120, rotation: 8 }}, {{ opacity: 1, y: 0, rotation: 3, duration: 0.5, ease: "back.out(1.6)" }}, 1.38);
-    words({ih}, 2.5, 0.17);
-""" + "\n".join(f"""    tl.fromTo("#s6-r{i}", {{ opacity: 0, x: -60 }}, {{ opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }}, {3.2 + i*0.55});
-    tl.fromTo("#s6-ck{i}", {{ strokeDashoffset: 1 }}, {{ strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }}, {3.35 + i*0.55});""" for i in range(3)))
+f"""    pop("#s6-t", 0.26);
+    words({ig}, 1.18, 0.16);
+    tl.fromTo("#s6-c1", {{ opacity: 0, y: 120, rotation: -8 }}, {{ opacity: 1, y: 0, rotation: -3, duration: 0.5, ease: "back.out(1.6)" }}, 2.38);
+    tl.fromTo("#s6-c2", {{ opacity: 0, y: 120, rotation: 8 }}, {{ opacity: 1, y: 0, rotation: 3, duration: 0.5, ease: "back.out(1.6)" }}, 2.6);
+    words({ih}, 3.76, 0.17);
+""" + "\n".join(f"""    tl.fromTo("#s6-r{i}", {{ opacity: 0, x: -60 }}, {{ opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }}, {t});
+    tl.fromTo("#s6-ck{i}", {{ strokeDashoffset: 1 }}, {{ strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }}, {t + 0.15});""" for i, t in enumerate(S6_ROWS)))
 
 # ---------- S7 · "Si tenés un emprendimiento y sentís que necesitás una brújula para arrancar el 2027, queremos conocerte." (7.0 s)
 p1, ip1 = wspans("s7a", "¿Tenés un")
@@ -185,15 +186,15 @@ f"""    <div class="bg"></div>
       <div class="blk sans q" style="top:810px; font-size:58px">{p3}</div>
     </div>
     <div class="blk serif" style="top:580px"><span class="w rose" id="s7-q1">queremos</span><br><span class="w big" id="s7-q2" style="font-size:130px; font-style:italic">conocerte</span></div>""",
-f"""    words({ip1}, 0.2, 0.2);
-    pop("#s7-emp", 0.65);
+f"""    words({ip1}, 0.3, 0.2);
+    pop("#s7-emp", 0.66);
     out("#s7-g1", 1.85);
-""" + compass_js("s7-c", 2.0, 45) + f"""
-    words({ip2}, 2.1, 0.18);
-    pop("#s7-bru", 2.9);
-    words({ip3}, 3.4, 0.2);
-    out("#s7-g2", 5.0);
-    pop("#s7-q1", 5.2); pop("#s7-q2", 5.45, {{ scale: 0.4 }});""")
+""" + compass_js("s7-c", 1.95, 45) + f"""
+    words({ip2}, 2.16, 0.18);
+    pop("#s7-bru", 3.38);
+    words({ip3}, 3.94, 0.2);
+    out("#s7-g2", 5.75);
+    pop("#s7-q1", 6.05); pop("#s7-q2", 6.3, {{ scale: 0.4 }});""")
 
 # ---------- S9 · "¡Queremos ayudarte a empezar el 2027 con dirección!" (3.2 s)
 q1, iq1 = wspans("s9a", "¡Queremos ayudarte")
@@ -217,7 +218,7 @@ write("s10", "s10-cierre.html", f"""
     #root .bg {{ background: {TEAL}; }}
     #root .flood {{ position: absolute; inset: 0; background: {LIME}; }}
     #root .t1 {{ font-size: 140px; color: {LIME}; }}
-    #root .t2 {{ font-size: 110px; color: #fff; font-style: italic; }}
+    #root .t2 {{ font-size: 140px; color: #fff; }}
     #root .l {{ font-size: 54px; color: #fff; font-weight: 800; }}
     #root .s {{ font-size: 44px; color: {SKY}; font-weight: 600; }}
     #root .pill {{ display: inline-block; padding: 20px 38px 24px; border-radius: 999px; background: {ROSE}; color: {TEAL};
@@ -225,7 +226,7 @@ write("s10", "s10-cierre.html", f"""
 f"""    <div class="bg"></div>
     <div class="flood" id="s10-flood"></div>
     {compass("s10-c", 190, CYAN, LIME, ROSE, 540, 400)}
-    <div class="blk serif" style="top:520px"><span class="w t1" id="s10-t1">Brújula</span><br><span class="w t2" id="s10-t2">al 2027</span></div>
+    <div class="blk serif" style="top:520px; line-height:0.9"><span class="w t1" id="s10-t1">Brújula</span><br><span class="w t2" id="s10-t2">al 2027</span></div>
     <div class="blk sans l" style="top:790px"><span class="w" id="s10-l1">2 becas completas.</span></div>
     <div class="blk sans s" style="top:875px"><span class="w" id="s10-l2">Postulaciones abiertas hasta el 13/12.</span></div>
     <div class="blk sans" style="top:1000px"><span class="pill" id="s10-pill">Postulate desde el link de nuestra bio.</span></div>""",

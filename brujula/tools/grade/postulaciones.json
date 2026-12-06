@@ -1,0 +1,67 @@
+{
+ "adjust": {
+  "contrast": 0.14,
+  "vibrance": 0.08,
+  "saturation": -0.06,
+  "exposure": -0.1,
+  "blacks": -0.14,
+  "temperature": -0.03
+ },
+ "wheels": {
+  "shadows": {
+   "hue": 190,
+   "amount": 0.07,
+   "level": 0
+  },
+  "highlights": {
+   "hue": 38,
+   "amount": 0.05,
+   "level": 0
+  }
+ },
+ "curves": {
+  "master": [
+   [
+    0,
+    0.03
+   ],
+   [
+    0.25,
+    0.22
+   ],
+   [
+    0.75,
+    0.8
+   ],
+   [
+    1,
+    0.98
+   ]
+  ]
+ },
+ "secondaries": [
+  {
+   "key": {
+    "hue": {
+     "center": 95,
+     "range": 30,
+     "softness": 15
+    },
+    "saturation": {
+     "min": 0.12,
+     "max": 1,
+     "softness": 0.08
+    },
+    "luma": {
+     "min": 0.05,
+     "max": 0.95,
+     "softness": 0.08
+    }
+   },
+   "correction": {
+    "hueShift": 10,
+    "saturation": -0.08
+   }
+  }
+ ]
+}
