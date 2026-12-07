@@ -10,7 +10,7 @@ SR = 48000
 UNITS = {  # id: (source, start, end, cleanup strength)
   "cam-emprender":     ("assets/raw/IMG_2130.mp4", 1.3, 9.1, "std"),
   "cam-parar":         ("assets/raw/IMG_2138.mp4", 1.1, 6.85, "std"),
-  "cam-cambia":        ("assets/raw/IMG_2142.mp4", 4.98, 7.34, "far"),
+  "cam-cambia":        ("assets/raw/IMG_2142.mp4", 4.64, 7.00, "far"),
   "cam-postulaciones": ("assets/raw/IMG_2148.mp4", 0.6, 7.2, "std"),
   "vo-full":           ("assets/vo/vo-original.m4a", 0.0, 35.9, "std"),
 }
