@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passion Catering · Cena Porsche</title>
+<meta name="claude:search" content="Propuesta de contenido para Instagram de un catering: tres carruseles y dos reels armados con fotos y videos de una cena de fin de año en un showroom de autos. Cada pieza muestra sus slides o tomas en marcos de teléfono que se deslizan, con el texto en pantalla, el archivo de origen, la duración y el copy listo para copiar. Funciona como storyboard, guion de reels o plan de contenidos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, elegant: a catering brand's own storyboard, few hues, air
+   IDEA the shot list a studio hands a client: phone frames in the order they will be swiped
+   PICTURE each piece as a horizontal strip of real frames (4:5 carousels, 9:16 reels) with overlay copy
+   COLOUR white ground, charcoal ink, Passion's logo red-orange as accent, warm apron grey as support
+   TYPE Cormorant Garamond for titles and overlay copy, Manrope for text
+   LAYOUT title and summary on top, piece index, then one band per piece: brief left, strip full width */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161413);--ink:light-dark(#1d1b1a,#f1ece8);--mute:light-dark(#6b625b,#b3a9a1);--line:light-dark(#e6e0db,#332e2b);--soft:light-dark(#f6f2ef,#201d1b);--acc:#e2472b;--acc-ink:light-dark(#c13a20,#ff7a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.ov{font-family:"Cormorant Garamond",Georgia,serif}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.05;letter-spacing:-.01em;margin:4px 0 10px;text-wrap:balance;font-weight:700}
+h3{font-size:16px;margin:18px 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:17px}
+.mute{color:var(--mute)}
+.top{border-bottom:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.facts div{background:var(--bg);padding:12px 14px}
+.facts b{display:block;font-size:22px;font-family:"Cormorant Garamond",serif;line-height:1.1}
+.facts span{font-size:13px;color:var(--mute)}
+.idx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}
+.idx a{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;text-decoration:none;color:inherit;padding:8px;border:1px solid var(--line);border-radius:10px;min-height:44px}
+.idx a:hover,.idx a:focus-visible{border-color:var(--acc);outline:none}
+.idx img{width:56px;height:70px;object-fit:cover;border-radius:6px}
+.idx a.r img{height:84px}
+.idx small{display:block;color:var(--acc-ink);font-weight:700;font-size:13px}
+.idx strong{font-size:14px;line-height:1.3;display:block}
+.piece{border-bottom:1px solid var(--line)}
+.piece:nth-of-type(even){background:var(--soft)}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,48px)}
+.tag{display:inline-block;background:var(--acc);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0}
+dt{color:var(--mute);font-size:14px}
+dd{margin:0;font-size:15px}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 2px 12px;scrollbar-width:thin}
+.fr{flex:none;width:min(250px,70vw);scroll-snap-align:start}
+.r .fr{width:min(200px,56vw)}
+.ph-img{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#222;box-shadow:0 0 0 1px var(--line)}
+.r .ph-img{aspect-ratio:9/16}
+.ph-img img{width:100%;height:100%;object-fit:cover}
+.ph-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.0) 40%,rgba(0,0,0,.72))}
+.ov{position:absolute;left:12px;right:12px;bottom:12px;z-index:1;color:#fff;font-size:21px;line-height:1.1;font-weight:700;text-wrap:balance}
+.ov.top-t{top:12px;bottom:auto}
+.num{position:absolute;top:10px;right:10px;z-index:1;background:rgba(0,0,0,.55);color:#fff;font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.fr p{font-size:14px;margin:8px 0 0}
+.fr code{font-size:13px;color:var(--acc-ink);font-family:ui-monospace,Menlo,monospace}
+.ctl{display:flex;gap:8px;justify-content:flex-end}
+.ctl button,.copy{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font:600 15px Manrope,sans-serif;cursor:pointer;padding:0 14px}
+.ctl button:hover,.copy:hover,.ctl button:focus-visible,.copy:focus-visible{border-color:var(--acc);outline:none}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg);margin-top:8px}
+.cap pre{margin:0;white-space:pre-wrap;font:15px/1.55 Manrope,sans-serif}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.notes ul{margin:0;padding-left:18px}
+.notes li{margin-bottom:8px}
+.cal{width:100%;border-collapse:collapse;font-size:15px}
+.cal th,.cal td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.cal th{font-size:13px;color:var(--mute);font-weight:600}
+@media(max-width:900px){.idx{grid-template-columns:repeat(2,minmax(0,1fr))}.notes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.head,.ph{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.idx{grid-template-columns:minmax(0,1fr)}.cap{grid-template-columns:minmax(0,1fr)}.cal{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
+@media(prefers-reduced-motion:no-preference){.strip{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h1>Passion Catering en la cena de fin de año del Club Porsche</h1>
+    <p class="lead">Tres carruseles y dos reels hechos solo con el material en crudo del evento. Cada pieza cuenta una cara distinta de la noche: el montaje, los bocados y la experiencia del invitado. Los reels están pensados para atraer y los carruseles para que te guarden y te consulten.</p>
+   </div>
+   <div class="facts">
+    <div><b>3/12/2026</b><span>Cena de fin de año, Club Porsche</span></div>
+    <div><b>40 invitados</b><span>Showroom Porsche, Car One</span></div>
+    <div><b>225 archivos</b><span>Fotos HEIC y videos MOV revisados</span></div>
+    <div><b>5 piezas</b><span>3 carruseles 4:5 · 2 reels 9:16</span></div>
+   </div>
+  </div>
+  <nav class="idx" id="idx"></nav>
+ </div>
+</header>
+<main id="pieces"></main>
+<section class="band" id="notas">
+ <div class="wrap">
+  <h2>Antes de producir</h2>
+  <div class="notes">
+   <div>
+    <h3>Material que falta</h3>
+    <ul>
+     <li>No hay tomas del plato principal (petit entrecot en salsa de Malbec), de los postres ni del café con petit fours. Por eso ninguna pieza los muestra.</li>
+     <li>Casi no hay planos de invitados disfrutando. Si existen fotos del fotógrafo del evento, sirven para el cierre del carrusel 3.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Marcas y permisos</h3>
+    <ul>
+     <li>Antes de publicar, confirmar con Car One y el Club Porsche que se puede mostrar la marca, y ofrecerles un post colaborativo (Collab).</li>
+     <li>Etiquetar a Black River Caviar, Pulenta Estate y al florista o artista de las obras si corresponde. Confirmar los usuarios exactos de Instagram.</li>
+     <li>Las caras de invitados solo con consentimiento. Si no, usar planos de manos, copas y espalda.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Edición</h3>
+    <ul>
+     <li>Los HEIC se exportan a JPG antes de diseñar. Tratar todo con el mismo color: negros profundos y el rojo de las flores saturado.</li>
+     <li>Texto en pantalla en blanco, con la tipografía de la marca, siempre dentro de la zona segura (sin tapar el borde de abajo en los reels).</li>
+     <li>Cerrar cada pieza con el sello de la marca, &ldquo;Pasión por lo que hacemos&rdquo; (IMG_5273).</li>
+    </ul>
+   </div>
+  </div>
+  <h3>Orden de publicación sugerido</h3>
+  <table class="cal stack">
+   <thead><tr><th>Orden</th><th>Pieza</th><th>Por qué en ese lugar</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Orden">1</td><td data-l="Pieza">Reel 2: Del showroom a la cena</td><td data-l="Por qué">Abre la historia del evento con el antes y después, que es lo que más alcance trae.</td></tr>
+    <tr><td data-l="Orden">2</td><td data-l="Pieza">Carrusel 1: El montaje</td><td data-l="Por qué">Profundiza en lo que el reel mostró rápido.</td></tr>
+    <tr><td data-l="Orden">3</td><td data-l="Pieza">Reel 1: Una por una</td><td data-l="Por qué">Cambia el foco a la cocina y al equipo.</td></tr>
+    <tr><td data-l="Orden">4</td><td data-l="Pieza">Carrusel 2: Los bocados</td><td data-l="Por qué">Muestra el menú en detalle, pensado para guardar.</td></tr>
+    <tr><td data-l="Orden">5</td><td data-l="Pieza">Carrusel 3: La noche del invitado</td><td data-l="Por qué">Cierra con la experiencia y las alianzas, ideal como post colaborativo.</td></tr>
+   </tbody>
+  </table>
+  <p class="mute" style="margin-top:14px">Los nombres de archivo corresponden a la carpeta de Drive. Las duraciones de los reels son sugeridas: ajustarlas al largo real de cada clip.</p>
+ </div>
+</section>
+<script>
+{
+const P=[
+{id:"carrusel-1",kind:"Carrusel 1",fmt:"c",title:"Así se transforma un showroom en un salón de fiesta",goal:"Mostrar la capacidad de producción integral: no solo comida, también ambientación y mesa. Público: empresas que organizan su cierre de año.",angle:"El proceso de montaje, antes y después, en el orden en que pasó.",cta:"Guardar y consultar por mensaje directo.",len:"7 slides",
+s:[
+["5345","Una cena de fin de año para 40 en el showroom de Porsche","Portada. Plano general con el cartel PORSCHE y las mesas armadas. Que se lea el contraste entre lugar y propuesta."],
+["5232","Así estaba el showroom unas horas antes","Antes. Autos en exhibición, piso con líneas naranjas, sin mesas."],
+["5250","Primero, la base: fundas blancas y mantel negro","Vestido de sillas. Alternativa: IMG_5229 (vista general con fundas puestas)."],
+["5230","Cada servilleta, doblada a mano","Detalle de manos del equipo armando el puesto."],
+["5242","Rosas y anturios rojos para acompañar la Navidad","Centro de mesa con el árbol de fondo. Alternativas: IMG_5240, IMG_5241."],
+["5338","El menú en cada plato, con la marca de los anfitriones","Cenital del puesto: bajo plato dorado, servilleta negra y menú impreso."],
+["5342","Listo para recibir a los invitados","Plano final del salón. Texto chico abajo: pedí tu propuesta por mensaje directo."]
+],
+cap:`De showroom a salón en una tarde.
+
+Para la cena de fin de año del Club Porsche transformamos el showroom de Car One en un salón para 40 invitados: mantelería, centros de mesa con rosas rojas, menú impreso en cada puesto y el servicio completo de la noche.
+
+¿Tu empresa está pensando su cierre de año? Escribinos por mensaje directo y armamos la propuesta.
+
+Pasión por lo que hacemos.`},
+{id:"carrusel-2",kind:"Carrusel 2",fmt:"c",title:"Los bocados de bienvenida de la noche",goal:"Mostrar la cocina y el nivel de detalle con nombres reales del menú. Pieza para guardar: funciona como catálogo.",angle:"Un bocado por slide, con su nombre completo. Fondo limpio y foto cerrada.",cta:"Guardar para el próximo evento.",len:"7 slides",
+s:[
+["5368","4 bocados de bienvenida para una noche Porsche","Portada. Fuente en forma de estrella con los cuatro bocados. Muy fuerte para el feed."],
+["5298","Canastitas de roquefort y peras caramelizadas con chip de bondiola","La toma con flor violeta. Alternativa más limpia: IMG_5279."],
+["5306","Cucharita de gambas al ajillo y guacamole","Primer plano con la hoja de remolacha. Alternativas: IMG_5302, IMG_5303."],
+["5317","Trufa de queso de cabra en frutos secos, sobre crocante de jamón crudo","Alternativas: IMG_5318, IMG_5319 (con cuchara)."],
+["5384","Triplecitos de pollo y almendras tostadas en dos mostazas","No hay una toma solo de los triplecitos: usar esta fuente y recortar sobre ellos."],
+["5399","Y de entrada, tartar de salmón y cangrejo siri","Slide extra que adelanta la cena. Alternativas: IMG_5389 (copa entera), IMG_5446."],
+["5441","¿Cuál elegirías para tu evento?","Cierre con pregunta para comentarios. Fuente terminada en manos del chef."]
+],
+cap:`Cuatro bocados para recibir a los invitados del Club Porsche:
+
+1. Canastitas de roquefort y peras caramelizadas con chip de bondiola
+2. Cucharita de gambas al ajillo y guacamole
+3. Trufa de queso de cabra en frutos secos sobre crocante de jamón crudo
+4. Triplecitos de pollo y almendras tostadas en dos mostazas
+
+¿Con cuál empezarías vos? Contanos en comentarios y guardá el post para tu próximo evento.`},
+{id:"carrusel-3",kind:"Carrusel 3",fmt:"c",title:"La noche, contada desde el lugar del invitado",goal:"Vender la experiencia completa y lucir las alianzas (Black River Caviar y Pulenta Estate). Ideal como post colaborativo con Car One o el Club Porsche.",angle:"El recorrido real del invitado siguiendo el horario del evento: barra, caviar, mesa.",cta:"Seguir la cuenta y consultar por eventos corporativos.",len:"8 slides",
+s:[
+["5361","Una degustación de caviar bajo el cartel de Porsche","Portada. Lata de Black River Caviar abierta sobre hielo, con las llantas de fondo."],
+["5427","20:30. Bienvenida en la barra","Copas alineadas y vino servido. Alternativa: IMG_5418 (botella Pulenta)."],
+["5428","Bocados de pie, mientras llegan todos","Servicio de bandeja. Si no hay permiso de imagen, usar IMG_5437 (solo manos)."],
+["5356","Después, la degustación de Black River Caviar","Cuchara de nácar sobre la lata. Alternativa: IMG_5357."],
+["5366","Con blinis y crème fraîche","Mesa de caviar completa. Alternativa: IMG_5339 (bandeja de blinis)."],
+["5348","Y recién entonces, a la mesa","Mesa con rosas, gerberas y obra en caballete."],
+["5389","Entrada: tartar de salmón y cangrejo siri","Copa sobre fondo gris. Alternativa cenital: IMG_5399."],
+["5422","Gracias, Club Porsche y Car One, por la confianza","Cierre con el equipo de servicio y el logo bordado en el delantal."]
+],
+cap:`Así fue la noche del Club Porsche.
+
+Recibimos a los invitados en la barra con vinos de Pulenta Estate y bocados de pie. Después, la degustación de Black River Caviar bajo el cartel de Porsche, y recién ahí, la cena a la mesa.
+
+Gracias a Car One y al Club Porsche por confiarnos su cierre de año.
+
+Organizamos eventos corporativos de punta a punta. Escribinos.`},
+{id:"reel-1",kind:"Reel 1",fmt:"r",title:"Una por una: el armado de las cucharitas de gambas",goal:"Alcance y retención con contenido de proceso, del que da gusto mirar. Mostrar al equipo y la mano artesanal.",angle:"Una cucharita desde la base vacía hasta la fuente servida, en planos cerrados y cortes al ritmo de la música.",cta:"Seguir la cuenta. Texto final: Pasión por lo que hacemos.",len:"18 a 22 s · sonido original de la cocina más un beat suave",
+s:[
+["5257","Una por una.","0:00–0:02 · Gancho. Mano rellenando la cuchara amarilla con guacamole, sin introducción."],
+["5282","Gambas al ajillo","0:02–0:05 · Colocando las gambas, plano cenital."],
+["5286","Tomate","0:05–0:07 · Corte del tomate cherry sobre cada cuchara."],
+["5300","Brote de remolacha","0:07–0:10 · Pinza colocando la hoja. Ralentizar al 70%."],
+["5305","","0:10–0:13 · Recorrido lento sobre la bandeja terminada, sin texto."],
+["5372","Para la cena del Club Porsche","0:13–0:16 · La fuente en estrella armada."],
+["5435","","0:16–0:19 · La fuente sale al salón."],
+["5273","Pasión por lo que hacemos","0:19–0:21 · Cierre con el logo bordado en el delantal."]
+],
+cap:`Una por una, a mano, para los 40 invitados del Club Porsche.
+
+Cucharita de gambas al ajillo y guacamole, uno de los bocados de bienvenida de la noche.
+
+Pasión por lo que hacemos.`},
+{id:"reel-2",kind:"Reel 2",fmt:"r",title:"Del showroom vacío a la cena de fin de año",goal:"Pieza de mayor alcance: el contraste antes y después engancha en el primer segundo. Primera pieza en publicarse.",angle:"Transición con corte limpio en el beat, del showroom con autos al salón armado, y después un recorrido rápido por la noche.",cta:"Escribinos para tu evento de fin de año.",len:"15 a 18 s · audio en tendencia con un golpe marcado al segundo 2",
+s:[
+["5232","Esto era un showroom de Porsche","0:00–0:02 · Gancho. Autos y piso naranja. Corte seco en el golpe del audio."],
+["5345","Y esto, unas horas después","0:02–0:04 · Mismo encuadre aproximado con las mesas armadas."],
+["5247","","0:04–0:06 · Centro de mesa. Cortes de 1 s a partir de acá."],
+["5326","","0:06–0:07 · Cartel PORSCHE iluminado."],
+["5339","Caviar","0:07–0:09 · Blinis y caviar en la mesa de degustación."],
+["5413","Vino","0:09–0:11 · Botella de Pulenta servida por el equipo."],
+["5333","Mesa para 40","0:11–0:13 · Detalle del puesto con flores."],
+["5236","Cena de fin de año del Club Porsche","0:13–0:16 · El equipo cruzando el salón. Cierre con logo."]
+],
+cap:`De showroom a salón de fiesta.
+
+Cena de fin de año del Club Porsche en Car One: 40 invitados, degustación de caviar, vinos y bocados de autor.
+
+¿Ya pensaste el cierre de año de tu empresa? Escribinos.`}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('idx').innerHTML=P.map(p=>`<a href="#${p.id}" class="${p.fmt}"><img src="img/${p.s[0][0]}.jpg" alt=""><span><small>${p.kind}</small><strong>${esc(p.title)}</strong></span></a>`).join('');
+document.getElementById('pieces').innerHTML=P.map(p=>`
+<section class="band piece ${p.fmt}" id="${p.id}"><div class="wrap">
+ <div class="ph">
+  <div><span class="tag">${p.kind} · ${p.fmt=='c'?'4:5':'9:16'}</span><h2>${esc(p.title)}</h2><p class="mute">${esc(p.len)}</p></div>
+  <dl><dt>Objetivo</dt><dd>${esc(p.goal)}</dd><dt>Concepto</dt><dd>${esc(p.angle)}</dd><dt>Llamado a la acción</dt><dd>${esc(p.cta)}</dd></dl>
+ </div>
+ <div class="strip" id="st-${p.id}" tabindex="0" aria-label="${p.kind}">
+  ${p.s.map((x,i)=>`<figure class="fr" style="margin:0"><div class="ph-img"><img src="img/${x[0]}.jpg" alt="IMG_${x[0]}" loading="lazy"><span class="num">${p.fmt=='c'?i+1+' / '+p.s.length:x[2].split(' · ')[0]}</span>${x[1]?`<span class="ov">${esc(x[1])}</span>`:''}</div><p><code>IMG_${x[0]}</code> · ${esc(p.fmt=='r'?x[2].split(' · ').slice(1).join(' · '):x[2])}</p></figure>`).join('')}
+ </div>
+ <div class="ctl"><button data-s="st-${p.id}" data-d="-1" aria-label="Anterior">←</button><button data-s="st-${p.id}" data-d="1" aria-label="Siguiente">→</button></div>
+ <h3>Copy</h3>
+ <div class="cap"><pre id="cap-${p.id}">${esc(p.cap)}</pre><button class="copy" data-c="cap-${p.id}">Copiar</button></div>
+</div></section>`).join('');
+const move=(el,d)=>{const f=el.querySelector('.fr');const w=f?f.getBoundingClientRect().width+14:240;el.scrollBy({left:d*w})};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.s)move(document.getElementById(b.dataset.s),+b.dataset.d);
+ if(b.dataset.c){const t=document.getElementById(b.dataset.c).textContent;try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1600)},()=>{b.textContent='No se pudo'})}catch(err){b.textContent='No se pudo'}}
+});
+document.addEventListener('keydown',e=>{const s=e.target.closest&&e.target.closest('.strip');if(!s)return;if(e.key=='ArrowRight'){e.preventDefault();move(s,1)}if(e.key=='ArrowLeft'){e.preventDefault();move(s,-1)}});
+}
+</script>
+</body>
+</html>
