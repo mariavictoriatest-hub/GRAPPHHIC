@@ -228,7 +228,7 @@ f"""    <div class="bg"></div>
     {compass("s10-c", 190, CYAN, LIME, ROSE, 540, 400)}
     <div class="blk serif" style="top:520px; line-height:0.9"><span class="w t1" id="s10-t1">Brújula</span><br><span class="w t2" id="s10-t2">al 2027</span></div>
     <div class="blk sans l" style="top:790px"><span class="w" id="s10-l1">2 becas completas.</span></div>
-    <div class="blk sans s" style="top:875px"><span class="w" id="s10-l2">Postulaciones abiertas hasta el 13/12.</span></div>
+    <div class="blk sans s" style="top:875px"><span class="w" id="s10-l2">Postulaciones abiertas hasta el 14/12.</span></div>
     <div class="blk sans" style="top:1000px"><span class="pill" id="s10-pill">Postulate desde el link de nuestra bio.</span></div>""",
 f"""    tl.fromTo("#s10-flood", {{ clipPath: "circle(100% at 50% 50%)" }}, {{ clipPath: "circle(0% at 50% 50%)", duration: 0.45, ease: "power2.inOut" }}, 0);
 """ + compass_js("s10-c", 0.25, 30) + f"""
