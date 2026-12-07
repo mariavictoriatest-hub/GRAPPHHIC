@@ -1,4 +1,4 @@
-# Brújula al 2027 — montaje v4 (vertical 1080×1920, 30 fps, 61.7 s)
+# Brújula al 2027 — montaje v5 (vertical 1080×1920, 30 fps, 61.7 s)
 
 | # | Tiempo | Contenido | Fuente |
 |---|--------|-----------|--------|
@@ -10,7 +10,7 @@
 | 7 | 36.15–44.05 | VO "¿Tenés un emprendimiento?… Queremos conocerte." | Animado + `vo-tenes`, `vo-sentis`, `vo-conocerte` |
 | 8 | 44.05–50.65 | "Las postulaciones están abiertas hasta el 14 de diciembre…" | IMG_2148 (desde 0.6 s) + tarjeta de fecha |
 | 9 | 50.65–53.85 | "¡Queremos ayudarte a empezar el 2027 con dirección!" (sin VO grabada) | Animado |
-| 3 | 53.85–56.21 | Nati: "Cambiá de perspectiva" | IMG_2142 4.98–7.34 s (`assets/cutout/IMG_2142-cambia.mp4`) + recorte `nati-cambia.webm` de los mismos cuadros |
+| 3 | 53.85–56.21 | Nati: "Cambiá de perspectiva" | IMG_2142 4.98–7.34 s, pre-encuadrada y enfocada a 1080×1920 (`assets/cutout/cambia-plate.mp4`) + recorte de borde firme `cambia-cut.webm` de los mismos cuadros |
 | 10 | 56.21–61.71 | Placa final | Animado |
 
 ## Audio — `tools/audio_match.py`
