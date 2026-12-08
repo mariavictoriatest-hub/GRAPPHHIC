@@ -51,11 +51,11 @@ A(t){
   letters('a-h',t,1.15,.025);
 },
 B(t){
-  const dirs=['inset(0 100% 0 0)','inset(100% 0 0 0)','inset(0 0 100% 0)','inset(0 0 0 100%)','inset(0 100% 0 0)'];
-  document.querySelectorAll('#B .ic').forEach((el,i)=>{const p=inout(seg(t,.05+i*.17,.75+i*.17));
-    const m=dirs[i].match(/[\d.]+%?/g);const f=v=>v==='100%'?(100*(1-p))+'%':'0';
-    el.style.clipPath=`inset(${f(m[0])} ${f(m[1])} ${f(m[2])} ${f(m[3])})`;
-    el.style.transform=`translateY(${Math.sin(t*1.6+i)*8}px) rotate(${Math.sin(t*1.1+i*2)*2}deg)`});
+  const rot=[-14,12,-10,14,-8];
+  document.querySelectorAll('#B .ic').forEach((el,i)=>{const a=.05+i*.14,q=seg(t,a,a+.85),e=out3(q),b=back(seg(t,a,a+.8));
+    const fl=Math.sin(t*1.6+i)*8*seg(t,a+.6,a+1.2),sw=Math.sin(t*1.1+i*2)*2*seg(t,a+.6,a+1.2);
+    el.style.opacity=out3(seg(t,a,a+.5));el.style.filter=`blur(${(1-e)*10}px)`;
+    el.style.transform=`translateY(${(1-e)*50+fl}px) scale(${.7+.3*b}) rotate(${rot[i]*(1-e)+sw}deg)`});
   const d=back(seg(t,.75,1.25));$('b-disc').style.transform=`scale(${d})`;
   const p=back(seg(t,.95,1.5));$('b-seal').style.transform=`scale(${p*(1+.02*seg(t,1.5,3))})`;$('b-seal').style.opacity=seg(t,.95,1.15);
   letters('b-h',t,1.45,.022);
