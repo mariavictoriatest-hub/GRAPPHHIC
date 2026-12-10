@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+.L{position:absolute;overflow:hidden;background:url(postre.png) center/cover no-repeat}
+.L.i{box-shadow:0 10px 40px rgba(0,0,0,.45)}
+</style></head><body>
+<div id="l0" class="L"></div><div id="l1" class="L i"></div><div id="l2" class="L i"></div>
+<script>
+const cl=x=>Math.max(0,Math.min(1,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4;
+const W=1080,H=1920;
+// [start, final width ratio, final height ratio, final y-center offset]
+const S=[[0,1,1],[1.3,.89,.85],[2.7,.71,.59]];
+const $=i=>document.getElementById('l'+i);
+window.show=t=>{
+  S.forEach(([a,rw,rh],k)=>{const el=$(k);
+    if(k===0){const z=1.08-0.08*seg(t,0,5);el.style.left='0px';el.style.top='0px';el.style.width=W+'px';el.style.height=H+'px';el.style.backgroundSize=(W*z)+'px auto';return}
+    if(t<a){el.style.display='none';return}el.style.display='block';
+    const p=out(seg(t,a,a+.55));
+    const w=W*(1+(rw-1)*p),h=H*(1+(rh-1)*p);
+    el.style.width=w+'px';el.style.height=h+'px';el.style.left=(W-w)/2+'px';el.style.top=(H-h)/2+'px';
+    // contenido: la foto ajustada al ancho del recuadro, con un leve empuje
+    const z=1.04-0.04*seg(t,a,5);el.style.backgroundSize=(w*z)+'px auto';
+  })};
+</script></body></html>

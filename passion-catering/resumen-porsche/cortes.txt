@@ -1,17 +1,16 @@
-Resumen Club Porsche (23s, 1080x1920, 30fps, sin audio: sumar música en IG)
-Orden: llegada > ambientación > bocados > servicio > cena > cierre
- 1  5326.mov       0.3s  3.4s   Cartel PORSCHE de noche + título
- 2  original       15.2s 0.85s  Muro Ferry Porsche + Cayenne (cámara lenta 0.8x)
- 3  5341.mov       1.0s  2.0s   Salón con árbol
- 4  5333.mov       0.8s  2.2s   Detalle de mesa con flores
- 5  original       12.3s 1.7s   Obras en caballete
- 6  5304.mov       1.4s  1.8s   Cucharitas de gambas
- 7  5316.mov       3.4s  1.7s   Trufas con pinza
- 8  5419.mov       4.0s  2.2s   Pulenta servido
- 9  5361.mov       0.8s  2.2s   Caviar
-10  5428.mov       2.0s  1.8s   Servicio de bocados
-11  5373.mov       2.0s  1.7s   Fuente en estrella
-12  original       11.55s 0.65s Postre (cámara lenta 0.75x)
-13  original       16.05s 1.75s Invitados cenando + "Gracias por la confianza, Club Porsche"
-Placa final oscura con sello (19.35s a 23s)
-Fundidos de 0.4s, acercamiento lento de 6% por toma, color: contraste +7%, saturación -10%, tono cálido, viñeta.
+Resumen Club Porsche v2 (27.6s, 1080x1920, 30fps, sin audio: sumar musica en IG)
+Cortes directos, sin fundidos. Flash de foto en 3.0s (muro Ferry Porsche) y en 24.0s (placa final).
+ 0.0  5326.mov  Cartel PORSCHE + titulo
+ 3.0  original  Muro Ferry Porsche + Cayenne (flash)
+ 4.0  5341.mov  Salon con arbol
+ 5.5  5333.mov  Mesa con flores
+ 7.1  original  Obras en caballete
+ 8.5  5304.mov  Cucharitas de gambas
+ 9.9  5316.mov  Trufas con pinza
+11.3  5419.mov  Pulenta
+12.9  5361.mov  Caviar
+14.5  5428.mov  Servicio de bocados
+15.9  5373.mov  Fuente en estrella
+17.3  postre    5s: foto fija, recuadros que se achican en 1.3s y 2.7s
+22.3  original  Invitados cenando + "Gracias por la confianza, Club Porsche"
+24.0  placa final oscura con sello (flash)
