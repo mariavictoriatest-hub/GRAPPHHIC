@@ -1,0 +1,17 @@
+Resumen Club Porsche (23s, 1080x1920, 30fps, sin audio: sumar música en IG)
+Orden: llegada > ambientación > bocados > servicio > cena > cierre
+ 1  5326.mov       0.3s  3.4s   Cartel PORSCHE de noche + título
+ 2  original       15.2s 0.85s  Muro Ferry Porsche + Cayenne (cámara lenta 0.8x)
+ 3  5341.mov       1.0s  2.0s   Salón con árbol
+ 4  5333.mov       0.8s  2.2s   Detalle de mesa con flores
+ 5  original       12.3s 1.7s   Obras en caballete
+ 6  5304.mov       1.4s  1.8s   Cucharitas de gambas
+ 7  5316.mov       3.4s  1.7s   Trufas con pinza
+ 8  5419.mov       4.0s  2.2s   Pulenta servido
+ 9  5361.mov       0.8s  2.2s   Caviar
+10  5428.mov       2.0s  1.8s   Servicio de bocados
+11  5373.mov       2.0s  1.7s   Fuente en estrella
+12  original       11.55s 0.65s Postre (cámara lenta 0.75x)
+13  original       16.05s 1.75s Invitados cenando + "Gracias por la confianza, Club Porsche"
+Placa final oscura con sello (19.35s a 23s)
+Fundidos de 0.4s, acercamiento lento de 6% por toma, color: contraste +7%, saturación -10%, tono cálido, viñeta.
