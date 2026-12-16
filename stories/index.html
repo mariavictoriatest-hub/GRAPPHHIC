@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Brújula al 2027 — stories "¿Cómo trabajamos?"</title>
+<style>
+  @font-face { font-family: "Brand Display"; src: url("fonts/anybody-900-150.woff2") format("woff2"); font-weight: 900; }
+  @font-face { font-family: "DM Sans"; src: url("fonts/dmsans.woff2") format("woff2"); font-weight: 100 1000; }
+  @font-face { font-family: "DM Serif"; src: url("fonts/dmserif.woff2") format("woff2"); }
+  @font-face { font-family: "DM Serif"; src: url("fonts/dmserif-italic.woff2") format("woff2"); font-style: italic; }
+  :root { --sky: #90e2ff; --lime: #9afd7f; --rose: #ffe0ea; --teal: #016c7a; --cyan: #00c4cc; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #222; font-family: "DM Sans", sans-serif; color: var(--teal); }
+  .slide { position: relative; width: 1080px; height: 1920px; overflow: hidden; margin: 0 auto 40px;
+    background:
+      radial-gradient(70% 35% at 85% 6%, rgba(255,255,255,.85), transparent 70%),
+      radial-gradient(60% 30% at 8% 94%, rgba(255,255,255,.55), transparent 70%),
+      linear-gradient(112deg, transparent 30%, rgba(255,255,255,.42) 38%, transparent 47%),
+      linear-gradient(112deg, transparent 58%, rgba(255,255,255,.32) 63%, transparent 70%),
+      linear-gradient(170deg, #e4f7fd 0%, #b9ebfb 40%, #cdf1fc 65%, #9fdcf2 100%); }
+  .slide::after, .paper::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.05  0 0 0 0 0.2  0 0 0 0 0.25  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: .16; mix-blend-mode: multiply; }
+  .slide::after { opacity: .12; z-index: 50; }
+  .abs { position: absolute; }
+  .paper { position: absolute; background: #fbfaf5; }
+  .lift { box-shadow: 0 1px 2px rgba(1,60,70,.18), 0 8px 14px -6px rgba(1,60,70,.22), 0 40px 70px -30px rgba(1,70,90,.55); }
+  .disp { font-family: "Brand Display", sans-serif; font-weight: 900; line-height: .92; text-transform: uppercase; white-space: nowrap; }
+  .serif { font-family: "DM Serif", serif; }
+  .it { font-style: italic; }
+  .body { font-size: 46px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; }
+  .body b { font-weight: 800; }
+  .mark { background: linear-gradient(transparent 52%, var(--lime) 52%, var(--lime) 92%, transparent 92%); padding: 0 .08em; }
+  .mark.rose { background: linear-gradient(transparent 50%, #ffc3d5 50%, #ffc3d5 92%, transparent 92%); }
+  .pill { display: inline-block; font-family: "Brand Display"; font-weight: 900; text-transform: uppercase; font-size: 30px; letter-spacing: .02em;
+    padding: 14px 26px 12px; border-radius: 999px; line-height: 1; }
+  .meta { position: absolute; bottom: 175px; font-size: 32px; font-weight: 600; color: var(--teal); z-index: 40; }
+  .meta.l { left: 90px; } .meta.r { right: 90px; font-weight: 700; }
+  .tape { position: absolute; height: 74px; background: rgba(255,224,234,.82);
+    clip-path: polygon(0 6%, 4% 0, 8% 7%, 13% 1%, 18% 5%, 100% 0, 97% 50%, 100% 100%, 92% 95%, 86% 100%, 80% 94%, 0 100%, 3% 50%);
+    box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+  .tape.lime { background: rgba(154,253,127,.78); } .tape.sky { background: rgba(144,226,255,.85); }
+  svg.ico { position: absolute; overflow: visible; }
+  /* ruta de pasos */
+  .route { position: absolute; left: 150px; right: 150px; top: 205px; height: 80px; z-index: 30; }
+  .route .line { position: absolute; left: 30px; right: 30px; top: 38px; height: 0; border-top: 5px dashed rgba(1,108,122,.45); }
+  .route .stop { position: absolute; top: 10px; width: 62px; height: 62px; margin-left: -31px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-family: "Brand Display"; font-weight: 900; font-size: 26px;
+    background: #fbfaf5; color: var(--teal); border: 4px solid var(--teal); }
+  .route .stop.done { background: var(--teal); color: #fff; }
+  .route .stop.now { background: var(--lime); transform: scale(1.32); box-shadow: 0 8px 16px -6px rgba(1,60,70,.45); }
+  .step { display: flex; align-items: center; gap: 18px; }
+  .num { font-family: "Brand Display"; font-weight: 900; font-size: 34px; width: 74px; height: 74px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; background: var(--lime); color: var(--teal); line-height: 1; padding-top: 3px; }
+  .dia { display: inline-block; width: 26px; height: 26px; background: var(--cyan); transform: rotate(45deg); border-radius: 4px; flex: 0 0 26px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="sparkle" viewBox="-50 -50 100 100"><path d="M0-50 C6-12 12-6 50 0 C12 6 6 12 0 50 C-6 12-12 6-50 0 C-12-6-6-12 0-50Z"/></symbol>
+    <symbol id="compass" viewBox="-50 -50 100 100">
+      <circle r="44" fill="none" stroke="currentColor" stroke-width="4"/>
+      <g stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="0" y1="-44" x2="0" y2="-36"/><line x1="44" y1="0" x2="36" y2="0"/><line x1="0" y1="44" x2="0" y2="36"/><line x1="-44" y1="0" x2="-36" y2="0"/></g>
+      <g transform="rotate(35)"><polygon points="0,-31 8,0 -8,0" fill="var(--n, #00c4cc)"/><polygon points="0,31 8,0 -8,0" fill="currentColor"/><circle r="3.6" fill="#fff"/></g>
+    </symbol>
+    <symbol id="check" viewBox="0 0 100 100"><path d="M14 54 C24 60 32 70 40 82 C52 56 70 32 92 12" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="arrowdown" viewBox="0 0 80 160"><path d="M40 6 C30 50 48 90 40 140 M18 116 C28 126 34 134 40 148 C46 134 54 124 64 114" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="clip" viewBox="0 0 60 170"><path d="M42 40 V130 a16 16 0 0 1 -32 0 V22 a12 12 0 0 1 24 0 V120 a4 4 0 0 1 -8 0 V40" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></symbol>
+    <symbol id="mail" viewBox="0 0 100 72"><rect x="4" y="4" width="92" height="64" rx="8" fill="none" stroke="currentColor" stroke-width="7"/><path d="M8 10 L50 42 L92 10" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ 1 · INTRO ============ -->
+<section class="slide" id="s1">
+  <div class="route" data-now="0"></div>
+  <div class="paper lift" style="left:110px; top:520px; width:860px; height:780px; border-radius:8px; transform: rotate(-1.6deg);">
+    <svg class="ico" style="left:80px; top:90px; width:120px; height:120px; color:var(--teal); --n:#9afd7f;"><use href="#compass"/></svg>
+    <div class="abs disp fit" data-w="560" style="left:80px; top:250px; font-size:150px; color:var(--teal);">¿Cómo</div>
+    <div class="abs serif it" style="left:76px; top:395px; font-size:138px; line-height:1; color:var(--cyan);">trabajamos?</div>
+    <div class="abs body" style="left:80px; top:585px; width:700px; font-size:58px;">Así te acompañamos, <span class="mark">paso a paso.</span></div>
+  </div>
+  <div class="tape" style="left:380px; top:488px; width:320px; transform: rotate(2deg);"></div>
+  <svg class="ico" style="left:500px; top:1390px; width:80px; height:160px; color:var(--teal);"><use href="#arrowdown"/></svg>
+  <svg class="ico" style="left:880px; top:400px; width:80px; height:80px; fill:#fff;"><use href="#sparkle"/></svg>
+  <svg class="ico" style="left:140px; top:1400px; width:56px; height:56px; fill:var(--lime);"><use href="#sparkle"/></svg>
+  <svg class="ico" style="left:860px; top:1440px; width:44px; height:44px; fill:var(--teal);"><use href="#sparkle"/></svg>
+  <div class="meta l">@nattesuy</div><div class="meta r">1/6</div>
+</section>
+
+<!-- ============ 2 · PASO 1 ============ -->
+<section class="slide" id="s2">
+  <div class="route" data-now="1"></div>
+  <div class="abs lift" style="left:95px; top:380px; width:890px; height:1300px; border-radius:34px; transform: rotate(-1.2deg);
+       background: radial-gradient(120% 80% at 20% 10%, rgba(255,255,255,.12), transparent 60%), repeating-linear-gradient(8deg, rgba(255,255,255,.035) 0 3px, transparent 3px 9px), #016c7a;">
+    <div class="paper" style="left:45px; top:105px; width:800px; height:1150px; border-radius:6px; box-shadow: 0 2px 4px rgba(0,0,0,.2);">
+      <div class="abs" style="left:70px; top:120px;"><span class="pill" style="background:var(--rose); color:var(--teal);">Paso 1</span></div>
+      <div class="abs disp fit" data-w="660" style="left:70px; top:215px; font-size:110px; color:var(--teal);">Pre-diagnóstico</div>
+      <div class="abs body" style="left:70px; top:345px; width:470px;">Completás un <b>formulario breve</b>:</div>
+      <div class="abs" id="s2-form" style="left:70px; top:500px; width:660px;"></div>
+    </div>
+    <div class="abs" style="left:295px; top:-20px; width:300px; height:150px; border-radius:26px 26px 18px 18px;
+         background: linear-gradient(180deg,#f4f7f8 0%,#bfc9cc 35%,#e9eef0 55%,#9eabaf 100%); box-shadow: 0 10px 18px -6px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.8);"></div>
+    <div class="abs" style="left:385px; top:-58px; width:120px; height:70px; border-radius:40px 40px 0 0; border:14px solid #b8c3c6; border-bottom:none;"></div>
+  </div>
+  <!-- cronómetro 15 min -->
+  <div class="abs" style="left:740px; top:800px; width:210px; height:210px; transform: rotate(8deg); filter: drop-shadow(0 16px 18px rgba(1,60,70,.35));">
+    <div class="abs" style="left:95px; top:-22px; width:40px; height:34px; border-radius:8px; background:var(--teal);"></div>
+    <div class="paper" style="inset:0; border-radius:50%; background:var(--lime); display:flex; flex-direction:column; align-items:center; justify-content:center;">
+      <div class="disp" style="font-size:78px; color:var(--teal);">15</div>
+      <div class="serif it" style="font-size:40px; color:var(--teal); margin-top:4px;">min</div>
+    </div>
+  </div>
+  <!-- post-it -->
+  <div class="paper" style="left:500px; top:1420px; width:440px; height:280px; background:var(--rose); transform: rotate(3deg);
+       box-shadow: 0 2px 2px rgba(0,0,0,.08), 0 24px 26px -14px rgba(1,60,70,.45);">
+    <div class="abs" style="left:40px; right:40px; top:40px; font-size:34px; line-height:1.3; font-weight:500;">Así, cuando nos sentamos juntas, el tiempo es</div>
+    <div class="abs disp fit" data-w="360" style="left:40px; top:178px; font-size:64px; color:var(--teal);">100% valor.</div>
+  </div>
+  <div class="tape sky" style="left:640px; top:1392px; width:160px; height:58px; transform: rotate(-6deg);"></div>
+  <div class="meta l">@nattesuy</div><div class="meta r">2/6</div>
+</section>
+
+<!-- ============ 3 · PASO 2 ============ -->
+<section class="slide" id="s3">
+  <div class="route" data-now="2"></div>
+  <div class="paper lift" style="left:150px; top:370px; width:830px; height:1300px; border-radius:6px 16px 16px 6px; background:#fbf8ef;
+       background-image: repeating-linear-gradient(180deg, transparent 0 63px, rgba(0,196,204,.22) 63px 65px); background-position: 0 30px;">
+    <div class="abs" style="left:118px; top:0; bottom:0; width:3px; background:rgba(255,150,180,.55);"></div>
+    <div class="abs" style="left:160px; top:96px;"><span class="pill" style="background:var(--teal); color:#fff;">Paso 2</span></div>
+    <div class="abs disp fit" data-w="560" style="left:160px; top:196px; font-size:110px; color:var(--teal);">Sesión</div>
+    <div class="abs disp fit" data-w="590" style="left:160px; top:300px; font-size:110px; color:var(--cyan);">Brújula</div>
+    <div class="abs" style="left:160px; top:420px; display:flex; align-items:baseline; gap:18px;">
+      <span class="serif it" style="font-size:96px; color:var(--cyan); line-height:1;">3 horas</span>
+      <span class="body" style="font-size:46px;">en las que:</span>
+    </div>
+    <div class="abs" id="s3-list" style="left:160px; top:550px; width:600px;"></div>
+  </div>
+  <div class="abs" id="s3-rings" style="left:118px; top:400px; width:80px; height:1240px;"></div>
+  <!-- documento -->
+  <div class="paper" style="left:500px; top:1370px; width:460px; height:330px; border-radius:6px; transform: rotate(-4deg);
+       box-shadow: 0 2px 3px rgba(1,60,70,.2), 0 26px 40px -16px rgba(1,60,70,.5); clip-path: polygon(0 0, 84% 0, 100% 16%, 100% 100%, 0 100%);">
+    <div class="abs" style="right:0; top:0; width:16%; height:16%; background: linear-gradient(225deg, transparent 50%, #dfe9ea 50%);"></div>
+    <div class="abs" style="left:42px; top:56px; font-size:34px; font-weight:600;">Te vas con un documento</div>
+    <div class="abs serif" style="left:42px; top:112px; font-size:66px; line-height:1.02; color:var(--teal);">claro y<br><span class="it" style="color:var(--cyan)">accionable.</span></div>
+    <div class="abs" style="left:42px; top:250px; width:340px; display:none;">
+      <div style="height:12px; border-radius:6px; background:#d8eef2; margin-bottom:20px; width:100%"></div>
+      <div style="height:12px; border-radius:6px; background:var(--lime); margin-bottom:20px; width:72%"></div>
+      <div style="height:12px; border-radius:6px; background:#d8eef2; width:88%"></div>
+    </div>
+  </div>
+  <div class="tape lime" style="left:640px; top:1342px; width:180px; height:56px; transform: rotate(-8deg);"></div>
+  <svg class="ico" style="left:930px; top:330px; width:70px; height:70px; fill:#fff;"><use href="#sparkle"/></svg>
+  <div class="meta l">@nattesuy</div><div class="meta r">3/6</div>
+</section>
+
+<!-- ============ 4 · PASO 3 ============ -->
+<section class="slide" id="s4">
+  <div class="route" data-now="3"></div>
+  <div class="paper lift" style="left:110px; top:390px; width:860px; height:560px; border-radius:8px; transform: rotate(1.2deg);">
+    <div class="abs" style="left:80px; top:90px;"><span class="pill" style="background:var(--lime); color:var(--teal);">Paso 3</span></div>
+    <div class="abs disp fit" data-w="700" style="left:80px; top:190px; font-size:110px; color:var(--teal);">Elegís tu</div>
+    <div class="abs disp fit" data-w="700" style="left:80px; top:300px; font-size:110px; color:var(--cyan);">camino</div>
+    <div class="abs body" style="left:80px; top:440px; width:700px;">Con el plan en mano, <span class="mark">vos decidís:</span></div>
+  </div>
+  <div class="abs" id="s4-cards" style="left:110px; top:1000px; width:860px;"></div>
+  <svg class="ico" style="left:70px; top:960px; width:58px; height:58px; fill:var(--teal);"><use href="#sparkle"/></svg>
+  <div class="meta l">@nattesuy</div><div class="meta r">4/6</div>
+</section>
+
+<!-- ============ 5 · PASO 4 ============ -->
+<section class="slide" id="s5">
+  <div class="route" data-now="4"></div>
+  <div class="paper lift" style="left:100px; top:380px; width:880px; height:660px; border-radius:8px; transform: rotate(-1deg);
+       clip-path: polygon(0 1.2%, 3% .3%, 6% 1.4%, 9% .2%, 13% 1.2%, 17% .2%, 21% 1.1%, 25% .4%, 29% 1.3%, 33% .2%, 37% 1%, 41% .3%, 45% 1.3%, 49% .2%, 53% 1.2%, 57% .3%, 61% 1.3%, 65% .2%, 69% 1.1%, 73% .4%, 77% 1.3%, 81% .2%, 85% 1.1%, 89% .3%, 93% 1.3%, 97% .2%, 100% 1%, 100% 100%, 0 100%);">
+    <div class="abs" style="left:80px; top:80px;"><span class="pill" style="background:var(--teal); color:#fff;">Paso 4</span></div>
+    <div class="abs disp fit" data-w="720" style="left:80px; top:175px; font-size:100px; color:var(--teal);">Acompañamiento</div>
+    <div class="abs disp fit" data-w="440" style="left:80px; top:270px; font-size:100px; color:var(--cyan);">continuo</div>
+    <div class="abs body" style="left:80px; top:395px; width:720px; font-size:42px;"><b>Mes a mes</b> revisamos avances, desbloqueamos obstáculos y ajustamos la estrategia según lo que va pasando en <span class="mark">tu negocio real.</span></div>
+  </div>
+  <!-- calendario -->
+  <div class="abs" style="left:120px; top:1110px; width:720px; height:560px; transform: rotate(2.4deg); filter: drop-shadow(0 30px 34px rgba(1,70,90,.42)) drop-shadow(0 2px 2px rgba(1,60,70,.2));">
+    <div class="paper" style="inset:0; border-radius:10px; overflow:hidden;">
+      <div class="abs" style="left:0; right:0; top:0; height:110px; background:var(--teal);"></div>
+      <div class="abs disp" style="left:44px; top:40px; font-size:40px; color:#fff;">2027</div>
+      <div class="abs" id="s5-cal" style="left:40px; top:140px; right:40px; bottom:30px;"></div>
+    </div>
+    <div class="abs" id="s5-rings" style="left:50px; top:-26px; right:50px; height:56px;"></div>
+  </div>
+  <!-- post-it -->
+  <div class="paper" style="left:640px; top:1330px; width:350px; height:330px; background:var(--lime); transform: rotate(-6deg);
+       box-shadow: 0 2px 2px rgba(0,0,0,.08), 0 24px 26px -14px rgba(1,60,70,.45);">
+    <div class="abs" style="left:30px; right:16px; top:56px; font-size:31px; line-height:1.25; font-weight:600; white-space:nowrap;">No es un plan fijo.</div>
+    <div class="abs serif it" style="left:36px; right:20px; top:160px; font-size:66px; line-height:1; color:var(--teal);">Es un plan vivo.</div>
+  </div>
+  <div class="tape" style="left:740px; top:1305px; width:160px; height:58px; transform: rotate(8deg);"></div>
+  <div class="meta l">@nattesuy</div><div class="meta r">5/6</div>
+</section>
+
+<!-- ============ 6 · PASO 5 + CTA ============ -->
+<section class="slide" id="s6">
+  <div class="route" data-now="5"></div>
+  <div class="paper lift" style="left:110px; top:380px; width:860px; height:960px; border-radius:8px; transform: rotate(1deg);">
+    <div class="abs" style="left:80px; top:80px;"><span class="pill" style="background:var(--rose); color:var(--teal);">Paso 5</span></div>
+    <div class="abs disp fit" data-w="700" style="left:80px; top:175px; font-size:110px; color:var(--teal);">Resultados</div>
+    <div class="abs disp fit" data-w="520" style="left:80px; top:285px; font-size:110px; color:var(--cyan);">medibles</div>
+    <div class="abs body" style="left:80px; top:420px; width:700px; font-size:44px;">Reportes claros, métricas que importan, y un negocio que empieza a <span class="mark">moverse de verdad.</span></div>
+    <!-- gráfico de reporte -->
+    <div class="abs" style="left:80px; top:640px; width:700px; height:250px; border-left:4px solid rgba(1,108,122,.4); border-bottom:4px solid rgba(1,108,122,.4);">
+      <div id="s6-bars" class="abs" style="left:30px; right:20px; bottom:0; top:0;"></div>
+      <svg class="ico" style="left:0; top:0; width:700px; height:250px;" viewBox="0 0 700 250"><path d="M40 210 C140 190 200 170 280 150 C380 120 440 90 540 60 L600 40" fill="none" stroke="#016c7a" stroke-width="7" stroke-linecap="round"/><path d="M570 26 L612 36 L590 74" fill="none" stroke="#016c7a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <!-- CTA -->
+  <div class="abs" style="left:150px; top:1400px; width:780px; height:250px; transform: rotate(-2deg); filter: drop-shadow(0 26px 30px rgba(1,70,90,.42));">
+    <div class="paper" style="inset:0; border-radius:28px; background: radial-gradient(90% 80% at 20% 0%, rgba(255,255,255,.14), transparent 60%), #016c7a;">
+      <svg class="ico" style="left:56px; top:82px; width:120px; height:86px; color:var(--lime);"><use href="#mail"/></svg>
+      <div class="abs disp fit" data-w="520" style="left:210px; top:62px; font-size:64px; color:#fff;">¿Arrancamos?</div>
+      <div class="abs serif it" style="left:212px; top:138px; font-size:56px; color:var(--lime);">Escribinos.</div>
+    </div>
+  </div>
+  <svg class="ico" style="left:900px; top:1360px; width:70px; height:70px; fill:var(--lime);"><use href="#sparkle"/></svg>
+  <svg class="ico" style="left:80px; top:1330px; width:48px; height:48px; fill:#fff;"><use href="#sparkle"/></svg>
+  <div class="meta l">@nattesuy</div><div class="meta r">6/6</div>
+</section>
+
+<script>
+  // ruta de 5 pasos
+  document.querySelectorAll(".route").forEach(r => {
+    const now = +r.dataset.now;
+    r.innerHTML = '<div class="line"></div>' + [1,2,3,4,5].map(i =>
+      `<div class="stop ${i < now ? "done" : i === now ? "now" : ""}" style="left:${30 + (i - 1) * ((780 - 60) / 4)}px">${i}</div>`).join("");
+  });
+  // formulario (paso 1)
+  const fields = ["tu negocio", "tus canales", "tus objetivos", "qué ya intentaste"];
+  document.getElementById("s2-form").innerHTML = fields.map((f, i) => `
+    <div style="position:relative; display:flex; align-items:flex-end; gap:26px; height:104px; border-bottom:4px solid rgba(1,108,122,.28);">
+      <div style="position:relative; flex:0 0 64px; height:64px; border:5px solid #016c7a; border-radius:12px; margin-bottom:20px; transform: rotate(${[-3,2,-1,3][i]}deg);">
+        <svg style="position:absolute; left:-4px; top:-28px; width:84px; height:84px; color:#00c4cc; overflow:visible"><use href="#check"/></svg>
+      </div>
+      <div class="body" style="font-size:48px; font-weight:600; padding-bottom:22px;">${f}</div>
+    </div>`).join("");
+  // lista sesión (paso 2)
+  const items = ["Diagnosticamos tu negocio", "Armamos en vivo tu <span class='mark'>plan de marketing 360°</span>", "Definimos tu plan de acción priorizado"];
+  document.getElementById("s3-list").innerHTML = items.map((t, i) => `
+    <div class="step" style="align-items:flex-start; margin-bottom:38px;">
+      <div class="num" style="flex:0 0 74px;">${i + 1}</div>
+      <div class="body" style="font-size:42px; font-weight:600; padding-top:8px;">${t}</div>
+    </div>`).join("");
+  // anillos espiral (paso 2)
+  document.getElementById("s3-rings").innerHTML = Array.from({ length: 25 }, (_, i) => `
+    <div style="position:absolute; left:0; top:${i * 50}px; width:80px; height:30px;">
+      <div style="position:absolute; left:52px; top:8px; width:16px; height:16px; border-radius:50%; background:#5b7d84; box-shadow: inset 0 2px 3px rgba(0,0,0,.5);"></div>
+      <div style="position:absolute; left:6px; top:4px; width:62px; height:20px; border-radius:12px; border:6px solid #3d4446; border-right-color:transparent; border-bottom-color:transparent; transform: rotate(-8deg); box-shadow: -1px 2px 2px rgba(0,0,0,.2);"></div>
+    </div>`).join("");
+  // separadores de carpeta (paso 3)
+  const opts = [
+    ["Ejecutar sola + seguimiento mensual", "#9afd7f"],
+    ["Que gestionemos nosotras tu marketing", "#90e2ff"],
+    ["Sumar pauta paga", "#ffe0ea"],
+    ["Usar el Kit de Acción", "#fbfaf5"],
+  ];
+  document.getElementById("s4-cards").innerHTML = opts.map(([t, c], i) => `
+    <div style="position:relative; height:150px; margin-top:${i ? 0 : 0}px; transform: rotate(${[-1.4, 1, -0.6, 1.4][i]}deg) translateX(${[0, 14, -10, 8][i]}px);">
+      <div style="position:absolute; left:${60 + i * 150}px; top:-34px; width:200px; height:52px; border-radius:16px 16px 0 0; background:${c}; box-shadow: 0 -3px 6px rgba(1,60,70,.12);"></div>
+      <div class="paper" style="left:0; right:0; top:0; height:150px; border-radius:6px 14px 14px 14px; background:${c};
+           box-shadow: 0 1px 2px rgba(1,60,70,.18), 0 18px 26px -14px rgba(1,60,70,.45); display:flex; align-items:center; gap:28px; padding:0 50px;">
+        <span class="dia"></span><span class="body" style="font-size:44px; font-weight:700;">${t}</span>
+      </div>
+    </div>`).join('<div style="height:26px"></div>');
+  // calendario (paso 4)
+  const cal = document.getElementById("s5-cal");
+  let html = "";
+  for (let d = 0; d < 28; d++) {
+    const r = Math.floor(d / 7), c = d % 7;
+    const tick = [3, 10, 17, 24].includes(d);
+    html += `<div style="position:absolute; left:${c * 14.28}%; top:${r * 25}%; width:14.28%; height:25%; border:2px solid rgba(1,108,122,.15); padding:8px 10px; font-size:24px; font-weight:600; color:rgba(1,108,122,.6);">${d + 1}
+      ${tick ? `<svg style="position:absolute; left:16px; top:20px; width:62px; height:62px; color:#00c4cc; overflow:visible"><use href="#check"/></svg>` : ""}
+      ${d === 24 ? `<div style="position:absolute; inset:2px; border:5px solid #9afd7f; border-radius:50%; transform: rotate(-8deg);"></div>` : ""}</div>`;
+  }
+  cal.innerHTML = html;
+  document.getElementById("s5-rings").innerHTML = Array.from({ length: 12 }, (_, i) => `
+    <div style="position:absolute; left:${i * 9}%; top:0; width:18px; height:56px; border-radius:9px; border:6px solid #3d4446; background:transparent;"></div>`).join("");
+  // barras del reporte (paso 5)
+  document.getElementById("s6-bars").innerHTML = [28, 40, 52, 66, 82].map((h, i) => `
+    <div style="position:absolute; bottom:0; left:${i * 20 + 3}%; width:12%; height:${h}%; border-radius:10px 10px 0 0; background:${i === 4 ? "#9afd7f" : "#bfeff4"};"></div>`).join("");
+  // ajusta títulos al ancho
+  document.fonts.ready.then(() => {
+    document.querySelectorAll(".fit").forEach(el => {
+      const target = +el.dataset.w; let fs = parseFloat(getComputedStyle(el).fontSize);
+      for (let k = 0; k < 4; k++) { const w = el.scrollWidth; if (!w) break; fs = Math.min(fs * target / w, 170); el.style.fontSize = fs + "px"; }
+      if (el.dataset.pair) document.getElementById(el.dataset.pair).style.fontSize = fs + "px";
+    });
+    document.body.dataset.ready = "1";
+  });
+</script>
+</body>
+</html>
